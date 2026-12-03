@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
 import urllib.error
 from unittest.mock import patch
@@ -12,6 +13,19 @@ from deploy.lightsail import publish
 
 
 class LightsailPublishTests(unittest.TestCase):
+    def test_aws_errors_report_only_safe_categories(self):
+        for stderr, category in [
+            ('An error occurred (AccessDeniedException): fictional-secret', 'AccessDeniedException'),
+            ('Parameter validation failed: fictional-secret', 'parameter validation failed'),
+            ('An error occurred (fictionalSecret): fictional-secret', 'unknown error'),
+        ]:
+            with self.subTest(category=category), patch.object(
+                    publish.subprocess, 'run', return_value=SimpleNamespace(returncode=1, stderr=stderr)):
+                with self.assertRaises(RuntimeError) as error:
+                    publish.aws('lightsail', 'create-container-service-deployment', payload={})
+                self.assertIn(category, str(error.exception))
+                self.assertNotIn('fictional', str(error.exception))
+
     def test_github_trust_is_restricted_to_main_and_production(self):
         path = Path('deploy/lightsail/github-oidc-trust.json')
         statement = json.loads(path.read_text())['Statement'][0]
