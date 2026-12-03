@@ -47,4 +47,7 @@ RUN python -m faq_search.knowledge_release validate /knowledge/current
 FROM nginx:1.30.8-alpine AS gateway
 COPY deploy/gateway/nginx.conf /etc/nginx/conf.d/default.conf
 
+FROM nginx:1.30.8-alpine AS lightsail-gateway
+COPY deploy/lightsail/nginx.conf /etc/nginx/conf.d/default.conf
+
 FROM app AS local-app
