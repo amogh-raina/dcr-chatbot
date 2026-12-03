@@ -66,5 +66,7 @@ jobs:
       - run: docker build --platform linux/amd64 --provenance=false --sbom=false --build-context "release_bundle=$RUNNER_TEMP/fixture-knowledge" --target app-release -t dcr-pilot-app:ci .
       - run: docker build --platform linux/amd64 --provenance=false --sbom=false --build-context "release_bundle=$RUNNER_TEMP/fixture-knowledge" --target retrieval-release -t dcr-pilot-retrieval:ci .
       - run: docker build --platform linux/amd64 --target gateway -t dcr-pilot-gateway:ci .
+      - run: docker build --platform linux/amd64 --target lightsail-gateway -t dcr-lightsail-gateway:ci .
+      - run: docker run --rm dcr-lightsail-gateway:ci nginx -t
       - name: Verify local release, rollback and restart
         run: python -m evals.runners.container_smoke --bundle "$RUNNER_TEMP/fixture-knowledge"

@@ -1,0 +1,46 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LightsailReadAndRegistryLogin",
+      "Effect": "Allow",
+      "Action": [
+        "lightsail:GetContainerServices",
+        "lightsail:GetContainerServiceDeployments",
+        "lightsail:CreateContainerServiceRegistryLogin"
+      ],
+      "Resource": "*",
+      "Condition": {"StringEquals": {"aws:RequestedRegion": "eu-north-1"}}
+    },
+    {
+      "Sid": "DeployOnlyThisService",
+      "Effect": "Allow",
+      "Action": ["lightsail:RegisterContainerImage", "lightsail:CreateContainerServiceDeployment"],
+      "Resource": "${LIGHTSAIL_SERVICE_ARN}"
+    },
+    {
+      "Sid": "ReadReviewedBundles",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::${BUNDLE_BUCKET}/bundles/*"
+    },
+    {
+      "Sid": "ReadPinnedRuntimeParameter",
+      "Effect": "Allow",
+      "Action": "ssm:GetParameter",
+      "Resource": "${PARAMETER_ARN}"
+    },
+    {
+      "Sid": "DecryptOnlyRuntimeParameterThroughSSM",
+      "Effect": "Allow",
+      "Action": "kms:Decrypt",
+      "Resource": "${SSM_KEY_ARN}",
+      "Condition": {
+        "StringEquals": {
+          "kms:ViaService": "ssm.eu-north-1.amazonaws.com",
+          "kms:EncryptionContext:PARAMETER_ARN": "${PARAMETER_ARN}"
+        }
+      }
+    }
+  ]
+}

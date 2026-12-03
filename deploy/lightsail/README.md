@@ -27,3 +27,37 @@ Update the Portal's two retrieval Robot bindings to the stable HTTPS endpoint,
 then verify fictional FAQ and Application Help conversations. Start a new chat
 after changing a graph or effect. Session state is process-local and a deployment
 can interrupt conversations.
+
+## GitHub release workflow
+
+The proposed GitHub workflow in `.github/workflows/deploy.yml` runs checks on
+the exact main commit before invoking `python -m deploy.lightsail.publish` in
+the restricted `production` environment. It reads a version-pinned bootstrap
+SecureString and verifies a SHA-256-pinned private S3 bundle before building the
+three images. Lightsail registers immutable image versions. After activation,
+the publisher verifies both public health identities and checks that the UI and
+retrieval endpoint deny unauthenticated requests. If a newly activated release
+fails those checks, it redeploys the complete previous configuration and verifies
+its identity. Lightsail retains the prior active release when activation fails.
+An interrupted or uncertain deployment requires an operator to inspect the
+service before retrying; this workflow is not a substitute for a verified
+recovery procedure.
+
+Configure these GitHub environment variables after provisioning the scoped
+role and reviewed bundle: `AWS_DEPLOY_ROLE_ARN`, `KNOWLEDGE_BUNDLE_URI`,
+`KNOWLEDGE_BUNDLE_SHA256`, and `RUNTIME_PARAMETER_VERSION`. The URI must be in
+the authorized private bucket under `bundles/`, and the parameter version must
+be an exact positive integer. Bundle URI, hash and version can also be supplied
+as workflow-dispatch overrides. Never put credential values in GitHub variables.
+The identity and trust policy templates alongside this file are deliberately
+separate from the application runtime. The trust requires the repository's
+`production` environment and `main` branch. Some Lightsail read and registry
+login actions do not support resource-level restrictions; their `*` scope is
+limited to the Stockholm region. Deployment and image registration are scoped
+to the one Lightsail service.
+
+The release workflow and the exact role still require a real GitHub-to-Lightsail
+test before automatic deployment is considered verified. Do not merge the draft
+release until the owner has reviewed it, checks pass, and its prerequisites are
+confirmed. No release process can preserve in-memory chat sessions through a
+container replacement.

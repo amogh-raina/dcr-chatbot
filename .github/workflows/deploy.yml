@@ -5,16 +5,13 @@ on:
   workflow_dispatch:
     inputs:
       bundle_uri:
-        description: S3 URI of the prepared knowledge bundle tar
-        required: true
-      bundle_sha256:
-        description: SHA-256 of the bundle tar
-        required: true
-      app_runtime_parameter_version:
-        description: Optional pinned app SecureString version override
+        description: Reviewed bundle S3 URI override
         required: false
-      retrieval_runtime_parameter_version:
-        description: Optional pinned retrieval SecureString version override
+      bundle_sha256:
+        description: Reviewed bundle SHA-256 override
+        required: false
+      runtime_parameter_version:
+        description: Pinned runtime parameter version override
         required: false
 permissions:
   contents: read
@@ -28,22 +25,16 @@ jobs:
     needs: checks
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 115
+    timeout-minutes: 60
     environment: production
     permissions:
       contents: read
       id-token: write
     env:
-      REPOSITORY: ${{ vars.ECR_REPOSITORY_URI }}
-      BUCKET: ${{ vars.RELEASE_BUCKET }}
-      INSTANCE_ID: ${{ vars.INSTANCE_ID }}
-      APP_RUNTIME_PARAMETER_NAME: ${{ vars.APP_RUNTIME_PARAMETER_NAME }}
-      APP_RUNTIME_PARAMETER_VERSION: ${{ inputs.app_runtime_parameter_version || vars.APP_RUNTIME_PARAMETER_VERSION }}
-      RETRIEVAL_RUNTIME_PARAMETER_NAME: ${{ vars.RETRIEVAL_RUNTIME_PARAMETER_NAME }}
-      RETRIEVAL_RUNTIME_PARAMETER_VERSION: ${{ inputs.retrieval_runtime_parameter_version || vars.RETRIEVAL_RUNTIME_PARAMETER_VERSION }}
-      BUNDLE_URI: ${{ inputs.bundle_uri || vars.KNOWLEDGE_BUNDLE_URI }}
-      BUNDLE_SHA: ${{ inputs.bundle_sha256 || vars.KNOWLEDGE_BUNDLE_SHA256 }}
       AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+      KNOWLEDGE_BUNDLE_URI: ${{ inputs.bundle_uri || vars.KNOWLEDGE_BUNDLE_URI }}
+      KNOWLEDGE_BUNDLE_SHA256: ${{ inputs.bundle_sha256 || vars.KNOWLEDGE_BUNDLE_SHA256 }}
+      RUNTIME_PARAMETER_VERSION: ${{ inputs.runtime_parameter_version || vars.RUNTIME_PARAMETER_VERSION }}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -52,8 +43,7 @@ jobs:
       - name: Verify deployment settings
         shell: bash
         run: |
-          required=(REPOSITORY BUCKET INSTANCE_ID APP_RUNTIME_PARAMETER_NAME APP_RUNTIME_PARAMETER_VERSION RETRIEVAL_RUNTIME_PARAMETER_NAME RETRIEVAL_RUNTIME_PARAMETER_VERSION BUNDLE_URI BUNDLE_SHA AWS_DEPLOY_ROLE_ARN)
-          for setting in "${required[@]}"; do
+          for setting in AWS_DEPLOY_ROLE_ARN KNOWLEDGE_BUNDLE_URI KNOWLEDGE_BUNDLE_SHA256 RUNTIME_PARAMETER_VERSION; do
             if [[ -z "${!setting}" ]]; then
               echo "::error::Missing production environment setting: $setting"
               exit 1
@@ -62,7 +52,7 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ env.AWS_DEPLOY_ROLE_ARN }}
-          role-duration-seconds: 7200
+          role-duration-seconds: 3600
           aws-region: eu-north-1
-      - name: Build immutable images and deploy
-        run: bash deploy/publish.sh
+      - name: Build, deploy and verify Lightsail release
+        run: python -m deploy.lightsail.publish
