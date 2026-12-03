@@ -1,6 +1,5 @@
-"""Spec 03 T5: writing the outcome into DCR (code, shadow, dcr) against a fake DCR. No model, no network."""
+"""Spec 03 T5: writing the outcome into DCR (current release) against a fake DCR. No model, no network."""
 import copy
-import os
 import unittest
 from unittest.mock import patch
 
@@ -72,10 +71,9 @@ class FakeDCR:
         return [x[0] for x in self.executed]
 
 
-def run(fake, decision, mode='code', state=None, interface='chat'):
+def run(fake, decision, state=None, interface='chat'):
     state = {} if state is None else state
-    with patch.dict(os.environ, {'OUTCOME_MODE': mode}), \
-            patch('dcrai.dcr.dcr_repository.execute_raw_event', fake.execute), \
+    with patch('dcrai.dcr.dcr_repository.execute_raw_event', fake.execute), \
             patch('dcrai.dcr.dcr_repository.get_raw_events', fake.read):
         return ort.settle(state, fake.read(), decision, interface)
 
@@ -84,105 +82,71 @@ def confirm_decision(**kw):
     return oc.decide('in_scope', 'clarify_match', ['answers'], **kw)       # row 6
 
 
-class SettleModes(unittest.TestCase):
-    def test_code_mode_writes_only_turnoutcome(self):
-        fake = FakeDCR()
-        settled = run(fake, confirm_decision())
-        self.assertEqual(fake.executed, [('TurnOutcome', 'confirm', 'row 6; source code; misses 0')])
-        self.assertEqual((settled.source, settled.mismatch, settled.event_id, settled.dcr_result),
-                         ('code', False, 'Outcome_Confirm', None))
-        self.assertEqual(settled.decision.outcome, 'confirm')
-        self.assertEqual(settled.text, '<p>Outcome_Confirm text.</p>')
-
-    def test_default_mode_is_code(self):
-        with patch.dict(os.environ, {}, clear=False):
-            os.environ.pop('OUTCOME_MODE', None)
-            self.assertEqual(ort.mode(), 'code')
-
-    def test_unknown_mode_is_code_with_a_warning(self):
-        with patch.dict(os.environ, {'OUTCOME_MODE': 'both'}):
-            with self.assertLogs(ort.log, 'WARNING'):
-                self.assertEqual(ort.mode(), 'code')
-
-    def test_shadow_runs_table_and_keeps_code_result(self):
-        fake = FakeDCR()
-        settled = run(fake, confirm_decision(), 'shadow')
-        self.assertEqual(fake.executed, [
-            ('TurnStart', '', ''), ('GateScope', 'in_scope', ''), ('GateSearch', 'list', ''),
-            ('GateRelevance', 'one_answers', ''), ('GateClarified', '0', ''),
-            ('TurnOutcome', 'confirm', 'row 6; source code; misses 0')])
-        self.assertEqual((settled.mismatch, settled.source, settled.dcr_result), (False, 'code', (6, 'confirm')))
-        self.assertEqual(settled.decision.outcome, 'confirm')
-
-    def test_shadow_mismatch_is_logged_and_code_wins(self):
+class SettleInDcrTests(unittest.TestCase):
+    def test_mismatch_is_logged_and_live_table_wins(self):
         fake = FakeDCR(result='result 4:answer')
         with self.assertLogs(ort.log, 'WARNING') as logs:
-            settled = run(fake, confirm_decision(), 'shadow')
+            settled = run(fake, confirm_decision())
         self.assertTrue(settled.mismatch)
         self.assertEqual(settled.dcr_result, (4, 'answer'))
-        self.assertEqual(settled.decision.outcome, 'confirm')
-        self.assertEqual(fake.executed[-1][:2], ('TurnOutcome', 'confirm'))
+        self.assertEqual(settled.decision.outcome, 'answer')
+        self.assertEqual(fake.executed[-1][:2], ('TurnOutcome', 'answer'))
         self.assertTrue(any('mismatch' in line for line in logs.output))
 
     def test_clarified_is_sent_as_text(self):
         fake = FakeDCR()
-        run(fake, oc.decide('in_scope', 'clarify_match', ['answers', 'answers'], clarified=1), 'shadow')
+        run(fake, oc.decide('in_scope', 'clarify_match', ['answers', 'answers'], clarified=1))
         self.assertIn(('GateClarified', '1', ''), fake.executed)
         self.assertEqual(fake.executed[-1][:2], ('TurnOutcome', 'offer'))
 
-    def test_dcr_mode_agreeing_result_has_source_dcr(self):
+    def test_dcr_agreeing_result_has_source_dcr(self):
         fake = FakeDCR()
-        settled = run(fake, confirm_decision(), 'dcr')
+        settled = run(fake, confirm_decision())
         self.assertEqual((settled.source, settled.mismatch, settled.decision.outcome), ('dcr', False, 'confirm'))
         self.assertEqual(fake.executed[-1], ('TurnOutcome', 'confirm', 'row 6; source dcr; misses 0'))
 
-    def test_dcr_mode_uses_table_result(self):
+    def test_dcr_uses_table_result(self):
         fake = FakeDCR(result='result 7:clarify')
-        settled = run(fake, confirm_decision(), 'dcr')
+        settled = run(fake, confirm_decision())
         self.assertEqual(fake.executed[-1], ('TurnOutcome', 'clarify', 'row 7; source dcr; misses 0'))
         self.assertEqual((settled.source, settled.mismatch), ('dcr', True))
         self.assertEqual((settled.decision.outcome, settled.decision.row, settled.decision.clarify_kind),
                          ('clarify', 7, 'candidates'))
         self.assertEqual(settled.event_id, 'Outcome_Clarify')
 
-    def test_dcr_mode_applies_the_handover_rule_to_the_table_result(self):
+    def test_dcr_applies_the_handover_rule_to_the_table_result(self):
         fake = FakeDCR(result='result 3:not_covered')
         state = {'outcome': {'clarified': 0, 'misses': 1, 'handover_shown': False}}
-        settled = run(fake, confirm_decision(), 'dcr', state)
+        settled = run(fake, confirm_decision(), state)
         self.assertEqual((settled.decision.outcome, settled.decision.row, settled.decision.handover_reason),
                          ('handover', 3, 2))
         self.assertEqual(fake.executed[-1], ('TurnOutcome', 'handover', 'row 3; source dcr; misses 1'))
         self.assertEqual(settled.event_id, 'Help_Handover')
 
-    def test_dcr_mode_falls_back_when_unreadable(self):
+    def test_dcr_falls_back_when_unreadable(self):
         for bad in ('', 'garbage', 'result 12:answer', 'result 4:nonsense', 'result 4:handover'):
             with self.subTest(result=bad):
                 fake = FakeDCR(result=bad)
-                settled = run(fake, confirm_decision(), 'dcr')
+                settled = run(fake, confirm_decision())
                 self.assertEqual((settled.source, settled.mismatch, settled.dcr_result), ('code', False, None))
                 self.assertEqual(settled.decision.outcome, 'confirm')
                 self.assertEqual(fake.executed[-1], ('TurnOutcome', 'confirm', 'row 6; source code; misses 0'))
 
-    def test_dcr_mode_falls_back_when_a_gate_cannot_be_executed(self):
+    def test_dcr_falls_back_when_a_gate_cannot_be_executed(self):
         fake = FakeDCR(fail={'GateSearch'})
-        settled = run(fake, confirm_decision(), 'dcr')
+        settled = run(fake, confirm_decision())
         self.assertEqual((settled.source, settled.decision.outcome), ('code', 'confirm'))
         self.assertEqual(fake.names()[-1], 'TurnOutcome')
 
-    def test_shadow_with_a_graph_without_the_table_events_still_writes_turnoutcome(self):
+    def test_graph_without_table_still_writes_turnoutcome(self):
         fake = FakeDCR(table=False)
-        settled = run(fake, confirm_decision(), 'shadow')
+        settled = run(fake, confirm_decision())
         self.assertEqual(fake.names(), ['TurnOutcome'])
-        self.assertEqual((settled.source, settled.mismatch, settled.dcr_result), ('code', False, None))
-
-    def test_dcr_mode_with_a_graph_without_the_table_events_uses_code(self):
-        fake = FakeDCR(table=False)
-        settled = run(fake, confirm_decision(), 'dcr')
         self.assertEqual((settled.source, settled.decision.outcome), ('code', 'confirm'))
 
     def test_explicit_request_for_a_person_does_not_run_the_table(self):
         fake = FakeDCR()
-        settled = run(fake, oc.decide('in_scope', None, [], asked_person=True), 'shadow')
+        settled = run(fake, oc.decide('in_scope', None, [], asked_person=True))
         self.assertEqual(fake.executed, [('TurnOutcome', 'handover', 'row none; source code; misses 0')])
         self.assertEqual((settled.decision.handover_reason, settled.event_id), (1, 'Help_Handover'))
 
@@ -197,14 +161,14 @@ class SettleModes(unittest.TestCase):
     def test_comment_carries_the_miss_count(self):
         fake = FakeDCR()
         state = {'outcome': {'clarified': 0, 'misses': 3, 'handover_shown': True}}
-        run(fake, oc.decide('in_scope', 'no_match', [], misses=3, handover_shown=True), 'code', state)
-        self.assertEqual(fake.executed[-1], ('TurnOutcome', 'not_covered', 'row 3; source code; misses 3'))
+        run(fake, oc.decide('in_scope', 'no_match', [], misses=3, handover_shown=True), state)
+        self.assertEqual(fake.executed[-1], ('TurnOutcome', 'not_covered', 'row 3; source dcr; misses 3'))
 
     def test_other_events_pending_before_the_turn_are_not_a_problem_when_dcr_clears_them(self):
         fake = FakeDCR()
         fake.events['Outcome_Offer']['pending'] = True   # left over from the previous turn
         settled = run(fake, confirm_decision())
-        self.assertEqual(settled.source, 'code')
+        self.assertEqual(settled.source, 'dcr')
 
 
 class FailClosed(unittest.TestCase):
@@ -240,19 +204,17 @@ class FailClosed(unittest.TestCase):
 
 class OldGraphs(unittest.TestCase):
     def test_graph_without_turnoutcome_is_untouched(self):
-        for mode in ort.MODES:
-            with self.subTest(mode=mode):
-                fake = FakeDCR(turn_outcome=False)
-                decision = confirm_decision()
-                settled = run(fake, decision, mode)
-                self.assertEqual(fake.executed, [])
-                self.assertEqual(settled, ort.Settled(decision, 'code', None, None, False))
+        fake = FakeDCR(turn_outcome=False)
+        decision = confirm_decision()
+        settled = run(fake, decision)
+        self.assertEqual(fake.executed, [])
+        self.assertEqual(settled, ort.Settled(decision, 'code', None, None, False))
 
     def test_turnoutcome_with_wrong_dictionary_is_ignored(self):
         fake = FakeDCR(dictionary=list(oc.OUTCOMES[:-1]))
         decision = confirm_decision()
         with self.assertLogs(ort.log, 'ERROR'):
-            settled = run(fake, decision, 'dcr')
+            settled = run(fake, decision)
         self.assertEqual(fake.executed, [])
         self.assertEqual(settled, ort.Settled(decision, 'code', None, None, False))
 
@@ -349,20 +311,6 @@ class Handover(unittest.TestCase):
         with patch('dcrai.dcr.dcr_repository.execute_raw_event', fake.execute):
             self.assertTrue(ort.acknowledge({}, 'Outcome_Confirm'))
         self.assertFalse(fake.events['Outcome_Confirm']['pending'])
-
-
-class Patterns(unittest.TestCase):
-    def test_person_and_urgent_match_what_the_panel_uses(self):
-        import dcrai.application.application_runtime as ar
-        self.assertEqual(ort.PERSON.pattern, ar.PERSON.pattern)
-        self.assertEqual(ort.URGENT.pattern, ar.URGENT.pattern)
-        self.assertEqual(ort.PERSON.flags, ar.PERSON.flags)
-
-    def test_person_examples(self):
-        self.assertTrue(ort.PERSON.search('Can I talk to a real person?'))
-        self.assertTrue(ort.PERSON.search('I want to speak with a caseworker'))
-        self.assertFalse(ort.PERSON.search('Who can apply for the supplement?'))
-        self.assertTrue(ort.URGENT.search('I missed the 4-week deadline'))
 
 
 if __name__ == '__main__':

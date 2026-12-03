@@ -1,65 +1,25 @@
-# Architecture
+# Demo 1.0.0 architecture
 
-## Runtime flow
+The React UI calls the Flask application with `X-Session-ID` and one operation ID per user action. Waitress uses one process with multiple threads; conversation and simulated application sessions remain process-local. Native HTTP Basic access protects the demo separately from simulated MitID.
 
-The React client (`demo-ui/src/`) talks to Flask (`app.py`) with an `X-Session-ID`. Flask stores chat and
-application state in memory. Application operations are serialized per session, so another session
-can continue while one session waits for a model or DCR request. `/` redirects to `/demo`; `/demo`, `/mitid`, `/application` serve the same built
-React application. The old `templates/index.html` / `static/script.js` client is retained for reference.
+## Conversation and DCR
 
-`/init` creates a DCR simulation. Graphs with `FAQ_UserQuestion` use `dcrai/chat/retrieval_runtime.py`;
-other supported FAQ graphs use `faq_runtime.py`. DCR controls enabled events and pending navigation.
-The repository adapter uses `/api/graphs/{id}/simulation` and event roles; it does not use `/sims/`.
+FAQ chat and Application Help use one interpreter in `dcrai/chat/conversation_runtime.py`. The model proposes a grounded question, clarification or reply. DCR remains authoritative for enabled events, pending state, answer outcomes and navigation. The repository adapter uses the live `/api/graphs/{id}/simulation` API with event roles. It never routes FAQs from local XML.
 
-In the retrieval flow the host executes triage and question events. DCR runs a retrieval Robot, which calls
-the separate `faq_search.api` service. This service embeds the query with the model named in the checked-in
-metadata, searches the FAQ vectors, and returns a flat payload for the effect continuation. Model classifiers
-judge relevance, context and follow-ups; the host returns reviewed answer text rather than generating policy.
+Chat and Help have separate question events, retrieval Robots and continuation events. DCR invokes the authenticated retrieval endpoint `/api/faq/search/v3`; the suffix is an existing transport path, not a selectable application version. Retrieval returns compact candidate IDs, scores and catalogue/index versions. The app validates and hydrates that exact bundle and checks answerability before returning mapped FAQ content and citations. It does not generate eligibility-policy answers.
 
-## Application and Help
+Help shares the application simulation and persists context in `Panel_Context`. Its interpretation does not change application answers or marking. Follow-up determinations appear only in the Help panel. `outcome.py` is the pure outcome specification; `outcome_runtime.py` executes the live DCR table and outcome events. There are no code/shadow mode selectors. Existing unreadable-table handling remains covered by tests; actual repeated Robot execution still needs live verification.
 
-`dcrai/application/application_runtime.py` creates an independent simulation for the application, driven by
-live form events. The form thread supports typed/chosen answers, interpretation with confirmation, editing
-and review. Login and document upload are simulated; filenames are stored, files are not uploaded.
+## Models and recovery
 
-The Help panel shares the application simulation while using its own search events (`Help_UserQuestion`,
-`Help_Retrieve`, `Help_Retrieval*`). `panel_context.py` reads/writes `Panel_Context` when available. The
-graph's `Session_Chat` / `Session_Panel` gates separate the two surfaces. Follow-up determinations default
-to the panel (`FOLLOWUP_SURFACE=panel`).
+[config/release.json](../../config/release.json) owns the semantic version, OpenRouter routes, deadlines and retrieval pool. The five active prompt files are listed in [the prompt guide](../../prompts/README.md). Earlier pipeline flags, direct-OpenAI calls and unused classifiers have been removed. Configuration and prompt digests remain on diagnostics and evaluation evidence.
 
-## Outcomes, configuration and traces
+FAQ and Help operations share a 45-second budget, bounded model attempts and conservative recovery. An uncertain DCR write pauses the session and is not automatically replayed. The browser retains visible progress while checking status. Read-only recovery requires positive execution evidence; local HTTP cancellation cannot prove a remote write or model request stopped. Field interpretation also shares one bounded metadata/generation stage, and operational logs omit form replies and interpreted values.
 
-`dcrai/chat/outcome.py` defines the outcome table. `outcome_runtime.py` executes its outcome in DCR;
-`OUTCOME_MODE=code` is the default, `shadow` compares the DMN, and `dcr` requires live acceptance checks.
-The graph builder defaults to including DMN machinery, which does not itself enable DCR decision mode.
-See [spec 03](../specs/03-graph-split-outcome-table-dmn.md).
+## Packaging and operation
 
-`dcrai/registry.py` owns typed settings and versions prompts/configuration/data digests. `dcrai/prompts.py`
-loads text from `prompts/`; routing policy also lives in the graph builder. `dcrai/paths.py` defines folders.
-Structured interaction records and per-request turn records are documented in
-[traces/README.md](../../traces/README.md). Registry snapshots contain no secrets.
+The app and retrieval images are non-root Python 3.12 processes with the same immutable five-file knowledge bundle. A small Nginx image routes retrieval calls and app traffic; it refreshes Docker DNS so backend restarts do not strand cached addresses. Shared login is enforced by the app, and the search API checks its separate FAQ key.
 
-## Endpoint groups
+The prepared AWS path uses one Stockholm EC2 host with a private CloudFront origin and a separate outbound interface. GitHub checks PRs; the exact merged main commit passes the same checks before image publishing and SSM deployment. The manifest binds three image digests, the source commit, bundle hashes, Compose checksum and separate credential parameter versions. A host lock and verified whole-set rollback protect release changes. No hosted activation has been verified in this session.
 
-| Endpoint | Purpose |
-|---|---|
-| `POST /init`, `POST /chat` | Initialize and continue a FAQ/chat simulation |
-| `POST /application/init`, `/application/answer`, `/application/edit` | Start, answer and revise the simulated form |
-| `POST /application/interpret` | Interpret a typed form answer before confirmation |
-| `POST /application/ask`, `/application/confirm` | Ask Help, then select/confirm a FAQ |
-| `POST /application/determination`, `/application/handover` | Determination reply and human handover |
-| `GET /api/validate-graph/<id>`, `/api/parsed-graph/<id>` | Graph access check and optional cached review output |
-| Separate service: `GET/POST /api/faq/search`, `GET /health` | Authenticated retrieval and unauthenticated liveness |
-
-Request/response shape and implementation details are covered by the endpoint tests in `tests/`.
-The service is a pilot with no real login and no shared/durable sessions. It is not a production applicant backend.
-See [deployment](../guides/DEPLOY.md) and [the repository review](../guides/REPOSITORY_REVIEW.md) for limits.
-
-## Reproducible inputs
-
-Graph generation uses `tools/clean_graph/` and the Structured source graph. FAQ generation reads the DOCX and
-practical FAQ markdown under `docs/sources/`, then applies `faq_search/answer_edits.json`. Records and vectors
-are versioned together. Historical graph exports remain reference material, not deployment selection.
-
-See [the root setup](../../README.md), [shared guide](../../AGENTS.md), [spec index](../specs/README.md), and
-[historical architecture](../handoffs/ARCHITECTURE_before_2026-11-13.md).
+`tests/`, `evals/`, documentation, old work and model weights are excluded from production images. [evals/support](../../evals/README.md) supplies development/CI helpers, not serving code. Graph and catalogue build inputs remain distributed for reproducibility. [The current handoff](../handoffs/DEMO_V1_CURRENT.md), [local setup](../guides/LOCAL_DEVELOPMENT.md), and [deployment runbook](../../deploy/README.md) describe exact operation and remaining external checks.

@@ -184,11 +184,11 @@ class TestAuth(unittest.TestCase):
         self.assertEqual(client.get("/api/faq/search?q=x", headers={"X-DCR-AuthToken": KEY}).status_code, 200)
         self.assertEqual(client.get("/api/faq/search?q=x", headers={"X-DCR-AuthToken": "wrong"}).status_code, 401)
 
-    def test_extra_key_from_env_accepted(self):
+    def test_retired_extra_key_from_env_is_not_accepted(self):
         client, _ = make_client([result("a", 0.9)])
         with mock.patch.dict(os.environ, {"FAQ_API_EXTRA_KEYS": "portal-token, other"}):
             r = client.get("/api/faq/search?q=x", headers={"X-DCR-AuthToken": "portal-token"})
-            self.assertEqual(r.status_code, 200)
+            self.assertEqual(r.status_code, 401)
             r = client.get("/api/faq/search?q=x", headers={"X-DCR-AuthToken": "nope"})
             self.assertEqual(r.status_code, 401)
         r = client.get("/api/faq/search?q=x", headers={"X-DCR-AuthToken": "portal-token"})

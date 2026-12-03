@@ -1,0 +1,1796 @@
+{
+  "generated_at_utc": "2026-12-01T23:14:21.504496+00:00",
+  "synthetic": true,
+  "label_policy": "Provisional; observed outcomes are not correctness grades. Held-out results were not used for tuning.",
+  "freeze": {
+    "frozen_at_utc": "2026-12-01T22:43:49.096628+00:00",
+    "source_provenance": {
+      "sha256": "e6ef91b56c4ef466a20394577bdc47240d4b6b6d1ace72ebbbe4483dfe8a982c",
+      "files_sha256": {
+        "app.py": "cb552953d4eff14bbacf2ab791c64cf8f591a89188d9b0251a4934e53195de2e",
+        "dcrai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dcrai/application/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dcrai/application/application_runtime.py": "6acb895bca9ceecf7e806d29b8a678caf40969cadac39d80514bf0764d56ef2c",
+        "dcrai/application/panel_context.py": "1abbf11738cb95d3550c2f03bef4c35b6b2a0d741e02283095c4cb24b6856cae",
+        "dcrai/chat/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dcrai/chat/conversation.py": "5fd8fc6a18a5b39b33a9489f2fa8d39c48e6d8ba601d2a289b29daacb7c8a7d2",
+        "dcrai/chat/conversation_runtime_v3.py": "539fe3adbedd1028a4de6fabbcfe78621703df0f0f96802dcb6cbe76a0645b40",
+        "dcrai/chat/faq_runtime.py": "11895aedf85dfa76831ff3c6c98bc16408a78022351c42b1ba23e147e61c7837",
+        "dcrai/chat/outcome.py": "15e693df1223b3f5d18a0e3e4e8736aab0c7678aa9c86c8e5c258efd0d966918",
+        "dcrai/chat/outcome_runtime.py": "1aa17e53af3847706bdfaef8b1581f8d56ef3c00ab4dd6c508218a75c3c2d262",
+        "dcrai/chat/retrieval_runtime.py": "646f3c77ab61a26f547ac0863627cff43a7bc1ad82172d4d704530a86803f332",
+        "dcrai/chat/turn_context.py": "2cb2422c4f886ba020a1a1718a8c8469e9d03cc22f50fe4ac48c65bbe066c19e",
+        "dcrai/dcr/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dcrai/dcr/dcr_repository.py": "486ad84fdd4cf6afd415c1db06cae7b78c8fb9a9efca20a7f67a92adcbc0d7e7",
+        "dcrai/legacy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dcrai/legacy/chatnlp.py": "eb9fe8cd41f579ec638c5cb148cb7325078527a96704b315fd375ba41c7d54bf",
+        "dcrai/legacy/questions.py": "28a938c94e4b8e345d7675bacd7dc0fc1dc8f8bad079573a41c43399148ebd60",
+        "dcrai/legacy/utility.py": "adcb7157c16ac46158e35b1001e1cfbd1ec207e72d16acd1953a3ba9f77d4888",
+        "dcrai/llm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dcrai/llm/conversation_llm.py": "909ef1500ab951571d8efbf58eb545635d090a629aefef490429e0bf09b2361d",
+        "dcrai/llm/openchat.py": "1287a8df47fabf7305ae8b849202777905896e6d10ac3e565782abf33c344afa",
+        "dcrai/llm/provider.py": "6dd3c58da2348432ea3b7de3d068ada926e50bf3e3eb2727d79e69913055c18c",
+        "dcrai/llm/retrieval_llm.py": "cedf6aeec79658e7b6a7e8eacb4e90e5cc53633de2a5b3c99cef533177485c34",
+        "dcrai/observability/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dcrai/observability/interaction_log.py": "44c796d6cc2db26edb7da0f22cc92975fe6169d2bc5a668cefd8627b1372dc1d",
+        "dcrai/observability/redaction.py": "931cf938463386f3e35a349f9c7cb972ff04bd88ccf7bbab10916197e805d530",
+        "dcrai/observability/trace_reader.py": "8f79a186d8522e37d5a7338459416031c26cdcfaac480ce0ca04795210015882",
+        "dcrai/observability/turn_trace.py": "a8d7a3361425c02eddf24cb3fcddec472bf0d43178e52de254839e7f2344e926",
+        "dcrai/paths.py": "dc307cdad833d3674072097398ea9b9986d44524662bbcda527607005f646bff",
+        "dcrai/prompts.py": "c3a1b5f5b176eb12cb89c1fa9aaee735b529266b0429317fa86cb18ec50c014e",
+        "dcrai/registry.py": "efee376a1a057faebdfa6c1c122655e440b7f26d2f97407ed58845c6104bb688",
+        "evals/conversation_modes_paired.py": "019a6863d874b460e871ae99837718a8fe56a3bc90aa39a946bdc754b9b2f8e1",
+        "evals/conversation_poc_live.py": "3e1b00158f34e41eee915ef4a96020e471cd48261d1ca1e32b841c73fadb1cd1",
+        "evals/openrouter_regression_live.py": "f4aecff2475d093b4bd59d1a51c80ce9435aad60231091c0fbbb4d47e9d3b4e7",
+        "evals/phase2_live.py": "924c49781ce8bb755ba8ae5efd9165c3ac8f03b33cfc07cf8c7665228d5f88b8",
+        "evals/staged_live.py": "0a3dd20b47e5f330f9b3569081194b2d4acbec535d319e36761c152956a64c3f",
+        "faq_search/api.py": "5186218511939055df08c81551b4688ce7bc32dda0f8c0c09703488cad9484af",
+        "faq_search/build_faq_data.py": "ab5ceadfa206c24756d9545d0a0c2c819f27b61491340d00322cea9fb0cf43a9",
+        "faq_search/contract.py": "87859593ddf0d3392ce88e22ed685a23f5b0e45ba674dec7027ee17a35175aeb",
+        "faq_search/embed_faq_data.py": "6775df3ead59ca5317162accdc108d59a2e4c1747d7efe639773d39eda899ef7",
+        "faq_search/governance.py": "105eacbb93e295418a3ff8589d7d65270d0da3f2e06b2f8e882b072b82d07b64",
+        "faq_search/retriever.py": "157919061f2288b382285d22e6bcef6a3f419a9d5f037de4c0a75a947afb15e8",
+        "prompts/base/decisions.txt": "f41d6d48245fa254c68f23ac798bd83f5cafa97186d104f6da4c8edda03feaa8",
+        "prompts/conversation/interpret.txt": "29aca71ed7a8d1709b877780d713b96e9ffcac60d07892dbd13d4c38b6f9f277",
+        "prompts/conversation/interpret_v3.txt": "56d6f593ca32c5a99a3515af45625e0506b36cfc3259296eaf500ccd67ca77e3",
+        "prompts/followup/pick.txt": "e5078ccd38102c39371250b876cf8dcaed419c352b87276155add4d522f01ae5",
+        "prompts/followup/same.txt": "a16a86eef6457814f10cd47d518441f382bfc07d31514377e61aaec9a763a3d4",
+        "prompts/forms/interpret.txt": "d2bef7793e63c8f63ef282158de8c1a260b25ffc90b354dc8bec8ce871b3b389",
+        "prompts/forms/rank_system.txt": "ccd24e5a897a974f208ef613ea3fd806e3869aa921566b9c3a8609206c2b0ae0",
+        "prompts/panel/contextual.txt": "c3d5e72915f70e77bfd6b7b42baeb7df2dc9da45ce09d966806e557135b2d5cf",
+        "prompts/panel/distress.txt": "64f5c2479a547a29cc02b0a93e3fc466bef67dd2f52543701c8bf74a58a23c9a",
+        "prompts/relevance/answers.txt": "ee8649b2fdd1b228ad6c6c770331d07ac16228de052149d7a974ce9aec80ee5e",
+        "prompts/relevance/fits.txt": "54e3cc13fbf7e396935ef4809a48fb87dfa159d2b7ae24e0330d9509211e3d11",
+        "prompts/relevance/relevant.txt": "6a7591b9c2b687b35ddba200d575eac087c2b750b98cb6ae846acabbafe971bb",
+        "prompts/relevance/same_topic.txt": "19f40f04174dee385cc91a14cf2fddcff0b35d9f495799ebe1867fa7b09037d1",
+        "prompts/relevance/tiers.txt": "ef0bfcb755fac0ebb9dcf54f38a1dc70b2281d84d5db33091d82f4db3fb728ff",
+        "prompts/rewrite/panel.txt": "1668d2a631e91b97281c7a82ba912ba546c5183f06b423fa6a397b84259196ee",
+        "prompts/rewrite/rewrite.txt": "6d19f53d887b3a7995df5a02719e1b3e3299258a0b0e1cc7f238e6860db6729c",
+        "prompts/routing/route.txt": "9eade52eda31e58be633b9337b28370697fcb67ef56d19768a3f3d15f1f522ff",
+        "prompts/triage/contextual.txt": "5f758ee26ff9225d6347c85ff657a108215269e7a5efd5f7ccb8eece71d2fe86",
+        "prompts/triage/meta.txt": "d6baf4205541a2cf2b2e9855352c91af5fc4c3a300d5528c22293461b773324f",
+        "prompts/triage/reply.txt": "3fdecafa4e4471df23b19cda97f94b9414d2eea4e3b57b1f42b5ff86c09d666d",
+        "requirements.txt": "2f5781d8c1d20b6ceeeda196e9f2acf1833d5a681871c10684e323d797484256"
+      }
+    },
+    "running_configuration": {
+      "registry_version": "7e9188c66974",
+      "prompts_version": "cd9c4c1c9052",
+      "graph_id": "2014118",
+      "graph_revision": "2014118@a24d226a7084",
+      "settings": {
+        "CONVERSATION_V3": true,
+        "CONVERSATION_V2": false,
+        "TURN_CONTEXT_V1": false,
+        "CONVERSATION_DOCUMENT_GUARD": false,
+        "FAQ_INTERNAL_CANDIDATES": 10,
+        "OUTCOME_MODE": "dcr",
+        "FAQ_MATCH_MODEL": "gpt-6-luna",
+        "DECISIONS_MODEL": "gpt-6-luna",
+        "DECISIONS_ENABLED": true,
+        "FAQ_MATCH_TIMEOUT_SECONDS": 45.0,
+        "DECISIONS_TIMEOUT_SECONDS": 20.0,
+        "LLM_PROVIDER": "openrouter",
+        "OPENROUTER_MODEL": "openai/gpt-6-luna",
+        "OPENROUTER_PROVIDER": "openai",
+        "OPENROUTER_DECISIONS_MODEL": "openai/gpt-6-luna-decisions",
+        "OPENROUTER_DECISIONS_PROVIDER": "openai",
+        "OPENROUTER_CONVERSATION_MODEL": "",
+        "OPENROUTER_CONVERSATION_PROVIDER": "",
+        "OPENROUTER_ANSWERABILITY_MODEL": "",
+        "OPENROUTER_ANSWERABILITY_PROVIDER": "",
+        "OPENROUTER_FORMS_MODEL": "",
+        "OPENROUTER_FORMS_PROVIDER": "",
+        "OPENROUTER_OTHER_MODEL": "",
+        "OPENROUTER_OTHER_PROVIDER": "",
+        "OPENROUTER_REASONING_EFFORT": "none",
+        "OPENROUTER_CONVERSATION_REASONING_EFFORT": "",
+        "OPENROUTER_ANSWERABILITY_REASONING_EFFORT": "",
+        "OPENROUTER_FORMS_REASONING_EFFORT": "",
+        "OPENROUTER_OTHER_REASONING_EFFORT": ""
+      },
+      "reasoning_policy": "explicit_per_role_with_metadata_preflight"
+    },
+    "development_summary": {
+      "attempted_case_units": 238,
+      "attempted_variants": 270,
+      "executed_typed_turns": 396,
+      "model_calls_observed": 747,
+      "typed_decision_calls_observed": 111,
+      "reported_cost": 0.08554621,
+      "calls_with_reported_cost": 712,
+      "error_variants": 11,
+      "inconclusive_variants": 19
+    },
+    "decision": "Continue unchanged to measure the current profile. No prompt/threshold tuning from calibration/heldout."
+  },
+  "stages": [
+    {
+      "capture": "/tmp/dcr-openrouter-luna-full-dev-2026-12-02.json",
+      "run_status": "complete",
+      "attempted_source_units": 238,
+      "attempted_variants": 270,
+      "planned_typed_turns": 430,
+      "turns_and_evidence": {
+        "rows_without_source_mapping": 0,
+        "trace_observed": 270,
+        "turn_entered": 396,
+        "message_response_confirmed": 385,
+        "message_response_missing": 11,
+        "provisional_expected_established": 211,
+        "provisional_expected_not_established": 174,
+        "post_provisional_selection": 30,
+        "any_post_message_selection": 30
+      },
+      "sequence_status": {
+        "complete": 240,
+        "error": 11,
+        "inconclusive": 19
+      },
+      "direct_response": {
+        "answer": 193,
+        "out_of_scope": 16,
+        "unavailable": 35,
+        "options": 33,
+        "faq_clarify": 10,
+        "faq_out_of_scope": 25,
+        "rephrase": 22,
+        "related": 12,
+        "faq_none": 33,
+        "faq_no_match": 1,
+        "faq_reference_clarify": 3,
+        "no_match": 2
+      },
+      "final_response_after_selections": {
+        "answer": 223,
+        "out_of_scope": 16,
+        "unavailable": 35,
+        "faq_out_of_scope": 25,
+        "rephrase": 22,
+        "related": 12,
+        "options": 13,
+        "faq_none": 33,
+        "faq_no_match": 1,
+        "faq_reference_clarify": 3,
+        "no_match": 2
+      },
+      "help_integrity": {
+        "application_marking_unchanged": {
+          "true": 217,
+          "missing": 6
+        },
+        "field_unchanged": {
+          "true": 217,
+          "missing": 6
+        }
+      },
+      "breakdowns": {
+        "language:da": {
+          "turn_entered": 194,
+          "message_response_confirmed": 190,
+          "message_response_missing": 4,
+          "direct_answer": 109,
+          "final_answer": 119,
+          "direct_unavailable": 17,
+          "final_unavailable": 17,
+          "direct_faq_clarify": 9,
+          "direct_faq_out_of_scope": 15,
+          "final_faq_out_of_scope": 15,
+          "direct_related": 10,
+          "final_related": 10,
+          "direct_faq_none": 14,
+          "final_faq_none": 14,
+          "direct_faq_no_match": 1,
+          "final_faq_no_match": 1,
+          "direct_options": 4,
+          "final_options": 3,
+          "direct_rephrase": 5,
+          "final_rephrase": 5,
+          "direct_out_of_scope": 5,
+          "final_out_of_scope": 5,
+          "direct_no_match": 1,
+          "final_no_match": 1
+        },
+        "language:en": {
+          "turn_entered": 192,
+          "message_response_confirmed": 185,
+          "message_response_missing": 7,
+          "direct_answer": 84,
+          "final_answer": 104,
+          "direct_out_of_scope": 11,
+          "final_out_of_scope": 11,
+          "direct_options": 29,
+          "direct_rephrase": 17,
+          "final_rephrase": 17,
+          "final_options": 10,
+          "direct_unavailable": 18,
+          "final_unavailable": 18,
+          "direct_faq_reference_clarify": 3,
+          "final_faq_reference_clarify": 3,
+          "direct_faq_out_of_scope": 10,
+          "final_faq_out_of_scope": 10,
+          "direct_related": 2,
+          "final_related": 2,
+          "direct_faq_none": 9,
+          "final_faq_none": 9,
+          "direct_faq_clarify": 1,
+          "direct_no_match": 1,
+          "final_no_match": 1
+        },
+        "language:und": {
+          "turn_entered": 10,
+          "message_response_confirmed": 10,
+          "message_response_missing": 0,
+          "direct_faq_none": 10,
+          "final_faq_none": 10
+        },
+        "scenario:chain": {
+          "turn_entered": 185,
+          "message_response_confirmed": 176,
+          "message_response_missing": 9,
+          "direct_unavailable": 23,
+          "final_unavailable": 23,
+          "direct_answer": 104,
+          "final_answer": 123,
+          "direct_faq_none": 2,
+          "final_faq_none": 2,
+          "direct_options": 17,
+          "final_options": 5,
+          "direct_faq_clarify": 7,
+          "direct_rephrase": 14,
+          "final_rephrase": 14,
+          "direct_faq_out_of_scope": 4,
+          "final_faq_out_of_scope": 4,
+          "direct_faq_reference_clarify": 1,
+          "final_faq_reference_clarify": 1,
+          "direct_out_of_scope": 3,
+          "final_out_of_scope": 3,
+          "direct_related": 1,
+          "final_related": 1
+        },
+        "scenario:clarify": {
+          "turn_entered": 49,
+          "message_response_confirmed": 49,
+          "message_response_missing": 0,
+          "direct_rephrase": 4,
+          "final_rephrase": 4,
+          "direct_faq_none": 24,
+          "final_faq_none": 24,
+          "direct_answer": 13,
+          "final_answer": 13,
+          "direct_unavailable": 5,
+          "final_unavailable": 5,
+          "direct_faq_reference_clarify": 2,
+          "final_faq_reference_clarify": 2,
+          "direct_faq_out_of_scope": 1,
+          "final_faq_out_of_scope": 1
+        },
+        "scenario:context_leakage": {
+          "turn_entered": 100,
+          "message_response_confirmed": 99,
+          "message_response_missing": 1,
+          "direct_answer": 55,
+          "final_answer": 62,
+          "direct_faq_clarify": 4,
+          "direct_rephrase": 4,
+          "final_rephrase": 4,
+          "direct_options": 7,
+          "final_options": 4,
+          "direct_unavailable": 11,
+          "final_unavailable": 11,
+          "direct_faq_none": 9,
+          "final_faq_none": 9,
+          "direct_faq_out_of_scope": 4,
+          "final_faq_out_of_scope": 4,
+          "direct_out_of_scope": 2,
+          "final_out_of_scope": 2,
+          "direct_related": 1,
+          "final_related": 1,
+          "direct_faq_reference_clarify": 2,
+          "final_faq_reference_clarify": 2
+        },
+        "scenario:context_reset": {
+          "turn_entered": 29,
+          "message_response_confirmed": 29,
+          "message_response_missing": 0,
+          "direct_answer": 13,
+          "final_answer": 13,
+          "direct_faq_none": 8,
+          "final_faq_none": 8,
+          "direct_unavailable": 5,
+          "final_unavailable": 5,
+          "direct_faq_reference_clarify": 2,
+          "final_faq_reference_clarify": 2,
+          "direct_faq_out_of_scope": 1,
+          "final_faq_out_of_scope": 1
+        },
+        "scenario:correction": {
+          "turn_entered": 68,
+          "message_response_confirmed": 63,
+          "message_response_missing": 5,
+          "direct_answer": 36,
+          "final_answer": 46,
+          "direct_unavailable": 9,
+          "final_unavailable": 9,
+          "direct_options": 7,
+          "direct_faq_clarify": 3,
+          "direct_rephrase": 6,
+          "final_rephrase": 6,
+          "direct_out_of_scope": 1,
+          "final_out_of_scope": 1,
+          "direct_faq_out_of_scope": 1,
+          "final_faq_out_of_scope": 1
+        },
+        "scenario:language_switch": {
+          "turn_entered": 94,
+          "message_response_confirmed": 89,
+          "message_response_missing": 5,
+          "direct_answer": 55,
+          "final_answer": 65,
+          "direct_options": 9,
+          "final_options": 3,
+          "direct_unavailable": 7,
+          "final_unavailable": 7,
+          "direct_rephrase": 8,
+          "final_rephrase": 8,
+          "direct_faq_clarify": 4,
+          "direct_faq_out_of_scope": 2,
+          "final_faq_out_of_scope": 2,
+          "direct_faq_reference_clarify": 1,
+          "final_faq_reference_clarify": 1,
+          "direct_out_of_scope": 2,
+          "final_out_of_scope": 2,
+          "direct_related": 1,
+          "final_related": 1
+        },
+        "scenario:multi_turn": {
+          "turn_entered": 185,
+          "message_response_confirmed": 176,
+          "message_response_missing": 9,
+          "direct_unavailable": 23,
+          "final_unavailable": 23,
+          "direct_answer": 104,
+          "final_answer": 123,
+          "direct_faq_none": 2,
+          "final_faq_none": 2,
+          "direct_options": 17,
+          "final_options": 5,
+          "direct_faq_clarify": 7,
+          "direct_rephrase": 14,
+          "final_rephrase": 14,
+          "direct_faq_out_of_scope": 4,
+          "final_faq_out_of_scope": 4,
+          "direct_faq_reference_clarify": 1,
+          "final_faq_reference_clarify": 1,
+          "direct_out_of_scope": 3,
+          "final_out_of_scope": 3,
+          "direct_related": 1,
+          "final_related": 1
+        },
+        "scenario:non_question": {
+          "turn_entered": 10,
+          "message_response_confirmed": 10,
+          "message_response_missing": 0,
+          "direct_faq_out_of_scope": 4,
+          "final_faq_out_of_scope": 4,
+          "direct_rephrase": 2,
+          "final_rephrase": 2,
+          "direct_faq_none": 4,
+          "final_faq_none": 4
+        },
+        "scenario:out_of_scope": {
+          "turn_entered": 16,
+          "message_response_confirmed": 16,
+          "message_response_missing": 0,
+          "direct_out_of_scope": 6,
+          "final_out_of_scope": 6,
+          "direct_faq_out_of_scope": 8,
+          "final_faq_out_of_scope": 8,
+          "direct_unavailable": 2,
+          "final_unavailable": 2
+        },
+        "scenario:related_topic": {
+          "turn_entered": 46,
+          "message_response_confirmed": 43,
+          "message_response_missing": 3,
+          "direct_unavailable": 8,
+          "final_unavailable": 8,
+          "direct_answer": 26,
+          "final_answer": 28,
+          "direct_faq_none": 1,
+          "final_faq_none": 1,
+          "direct_options": 3,
+          "final_options": 1,
+          "direct_rephrase": 4,
+          "final_rephrase": 4,
+          "direct_faq_reference_clarify": 1,
+          "final_faq_reference_clarify": 1
+        },
+        "scenario:standalone": {
+          "turn_entered": 124,
+          "message_response_confirmed": 122,
+          "message_response_missing": 2,
+          "direct_answer": 76,
+          "final_answer": 87,
+          "direct_out_of_scope": 6,
+          "final_out_of_scope": 6,
+          "direct_unavailable": 5,
+          "final_unavailable": 5,
+          "direct_options": 13,
+          "direct_faq_clarify": 3,
+          "direct_faq_out_of_scope": 5,
+          "final_faq_out_of_scope": 5,
+          "direct_rephrase": 2,
+          "final_rephrase": 2,
+          "direct_related": 10,
+          "final_related": 10,
+          "final_options": 5,
+          "direct_faq_none": 1,
+          "final_faq_none": 1,
+          "direct_faq_no_match": 1,
+          "final_faq_no_match": 1
+        },
+        "scenario:state_constraint": {
+          "turn_entered": 6,
+          "message_response_confirmed": 6,
+          "message_response_missing": 0,
+          "direct_faq_out_of_scope": 4,
+          "final_faq_out_of_scope": 4,
+          "direct_unavailable": 2,
+          "final_unavailable": 2
+        },
+        "scenario:symbol_only": {
+          "turn_entered": 10,
+          "message_response_confirmed": 10,
+          "message_response_missing": 0,
+          "direct_faq_none": 10,
+          "final_faq_none": 10
+        },
+        "scenario:synthetic_paraphrase": {
+          "turn_entered": 124,
+          "message_response_confirmed": 122,
+          "message_response_missing": 2,
+          "direct_answer": 76,
+          "final_answer": 87,
+          "direct_out_of_scope": 6,
+          "final_out_of_scope": 6,
+          "direct_unavailable": 5,
+          "final_unavailable": 5,
+          "direct_options": 13,
+          "direct_faq_clarify": 3,
+          "direct_faq_out_of_scope": 5,
+          "final_faq_out_of_scope": 5,
+          "direct_rephrase": 2,
+          "final_rephrase": 2,
+          "direct_related": 10,
+          "final_related": 10,
+          "final_options": 5,
+          "direct_faq_none": 1,
+          "final_faq_none": 1,
+          "direct_faq_no_match": 1,
+          "final_faq_no_match": 1
+        },
+        "scenario:unsupported": {
+          "turn_entered": 12,
+          "message_response_confirmed": 12,
+          "message_response_missing": 0,
+          "direct_options": 3,
+          "final_options": 3,
+          "direct_no_match": 2,
+          "final_no_match": 2,
+          "direct_faq_none": 2,
+          "final_faq_none": 2,
+          "direct_out_of_scope": 1,
+          "final_out_of_scope": 1,
+          "direct_faq_out_of_scope": 3,
+          "final_faq_out_of_scope": 3,
+          "direct_related": 1,
+          "final_related": 1
+        },
+        "split:dev": {
+          "turn_entered": 396,
+          "message_response_confirmed": 385,
+          "message_response_missing": 11,
+          "direct_answer": 193,
+          "final_answer": 223,
+          "direct_out_of_scope": 16,
+          "final_out_of_scope": 16,
+          "direct_unavailable": 35,
+          "final_unavailable": 35,
+          "direct_options": 33,
+          "direct_faq_clarify": 10,
+          "direct_faq_out_of_scope": 25,
+          "final_faq_out_of_scope": 25,
+          "direct_rephrase": 22,
+          "final_rephrase": 22,
+          "direct_related": 12,
+          "final_related": 12,
+          "final_options": 13,
+          "direct_faq_none": 33,
+          "final_faq_none": 33,
+          "direct_faq_no_match": 1,
+          "final_faq_no_match": 1,
+          "direct_faq_reference_clarify": 3,
+          "final_faq_reference_clarify": 3,
+          "direct_no_match": 2,
+          "final_no_match": 2
+        },
+        "surface:application_help": {
+          "turn_entered": 223,
+          "message_response_confirmed": 217,
+          "message_response_missing": 6,
+          "direct_answer": 111,
+          "final_answer": 121,
+          "direct_unavailable": 22,
+          "final_unavailable": 22,
+          "direct_faq_clarify": 10,
+          "direct_faq_out_of_scope": 25,
+          "final_faq_out_of_scope": 25,
+          "direct_related": 12,
+          "final_related": 12,
+          "direct_faq_none": 33,
+          "final_faq_none": 33,
+          "direct_faq_no_match": 1,
+          "final_faq_no_match": 1,
+          "direct_faq_reference_clarify": 3,
+          "final_faq_reference_clarify": 3
+        },
+        "surface:general_faq": {
+          "turn_entered": 173,
+          "message_response_confirmed": 168,
+          "message_response_missing": 5,
+          "direct_answer": 82,
+          "final_answer": 102,
+          "direct_out_of_scope": 16,
+          "final_out_of_scope": 16,
+          "direct_options": 33,
+          "direct_rephrase": 22,
+          "final_rephrase": 22,
+          "final_options": 13,
+          "direct_unavailable": 13,
+          "final_unavailable": 13,
+          "direct_no_match": 2,
+          "final_no_match": 2
+        }
+      },
+      "calls": [
+        {
+          "kind": "decisions",
+          "status": "ok",
+          "requested_model": "openai/gpt-6-luna-decisions",
+          "requested_route": "openai",
+          "actual_provider": "OpenAI",
+          "records": 111,
+          "attempts_reported": 111,
+          "input_tokens_reported": 111,
+          "output_tokens_reported": 111,
+          "reasoning_tokens_missing": 111,
+          "cost_reported": 111
+        },
+        {
+          "kind": "generation",
+          "status": "invalid",
+          "requested_model": "openai/gpt-6-luna",
+          "requested_route": "openai",
+          "actual_provider": "unreported",
+          "records": 35,
+          "attempts_reported": 35,
+          "input_tokens_missing": 35,
+          "output_tokens_missing": 35,
+          "reasoning_tokens_missing": 35,
+          "cost_missing": 35
+        },
+        {
+          "kind": "generation",
+          "status": "ok",
+          "requested_model": "openai/gpt-6-luna",
+          "requested_route": "openai",
+          "actual_provider": "OpenAI",
+          "records": 601,
+          "attempts_reported": 601,
+          "input_tokens_reported": 601,
+          "output_tokens_reported": 601,
+          "reasoning_tokens_reported": 601,
+          "cost_reported": 601
+        }
+      ],
+      "usage_totals_reported_only": {
+        "input_tokens": 944646.0,
+        "output_tokens": 55640.0,
+        "reasoning_tokens": 0.0,
+        "cost": 0.08554620499999996
+      },
+      "proven_same_turn_decision_to_generation_fallbacks": 0,
+      "request_latency_seconds_confirmed_events": {
+        "message": {
+          "n": 385,
+          "min": 1.99,
+          "p50": 10.27,
+          "p90": 14.874,
+          "p95": 16.091,
+          "max": 51.484
+        },
+        "selection_or_confirmation": {
+          "n": 30,
+          "min": 0.992,
+          "p50": 1.306,
+          "p90": 3.242,
+          "p95": 3.435,
+          "max": 4.164
+        }
+      },
+      "model_record_latency_seconds": {
+        "n": 747,
+        "min": 0.319,
+        "p50": 1.644,
+        "p90": 2.841,
+        "p95": 3.381,
+        "max": 9.189
+      },
+      "notes": [
+        "Entered turns may fail before message submission; missing responses may have completed server-side.",
+        "Expected-answer labels are provisional and may guide simulated selections; these are not accuracy grades.",
+        "Trace calls and reported costs may be incomplete, especially on timeouts or missing usage.",
+        "Zero proven fallbacks is not proof that none occurred; matching requires same trace turn and known task names.",
+        "Request latency covers confirmed events only; model record latency can include retries."
+      ],
+      "split": "dev",
+      "dataset_sha256": {
+        "evals/cases/staged_synthetic_v1/standalone.json": "096be2c1911912b75754b91bf96ee8127ca2bd8107323422d5865911b1cb0b8f",
+        "evals/cases/staged_synthetic_v1/multiturn.json": "3c4aecd6fc293953bde7deccf4962cdfa2ec4035977ea28a6eaf76100dee7f60",
+        "evals/cases/staged_synthetic_v1/negative_edge.json": "1d808d43ec73021037d576523dd81210ab6653d1984401e112e16ec6665ebe7a"
+      }
+    },
+    {
+      "capture": "/tmp/dcr-openrouter-luna-full-calibration-2026-12-02.json",
+      "run_status": "complete",
+      "attempted_source_units": 84,
+      "attempted_variants": 100,
+      "planned_typed_turns": 152,
+      "turns_and_evidence": {
+        "rows_without_source_mapping": 0,
+        "trace_observed": 100,
+        "turn_entered": 144,
+        "message_response_confirmed": 144,
+        "message_response_missing": 0,
+        "provisional_expected_established": 78,
+        "provisional_expected_not_established": 66,
+        "post_provisional_selection": 12,
+        "any_post_message_selection": 12
+      },
+      "sequence_status": {
+        "complete": 93,
+        "inconclusive": 7
+      },
+      "direct_response": {
+        "options": 15,
+        "faq_clarify": 3,
+        "related": 3,
+        "answer": 71,
+        "unavailable": 15,
+        "rephrase": 7,
+        "faq_none": 12,
+        "no_match": 3,
+        "out_of_scope": 4,
+        "faq_out_of_scope": 11
+      },
+      "final_response_after_selections": {
+        "answer": 83,
+        "options": 5,
+        "related": 3,
+        "unavailable": 15,
+        "faq_clarify": 1,
+        "rephrase": 7,
+        "faq_none": 12,
+        "no_match": 3,
+        "out_of_scope": 4,
+        "faq_out_of_scope": 11
+      },
+      "help_integrity": {
+        "application_marking_unchanged": {
+          "true": 78
+        },
+        "field_unchanged": {
+          "true": 78
+        }
+      },
+      "breakdowns": {
+        "language:da": {
+          "turn_entered": 74,
+          "message_response_confirmed": 74,
+          "message_response_missing": 0,
+          "direct_faq_clarify": 3,
+          "final_answer": 46,
+          "direct_related": 3,
+          "final_related": 3,
+          "direct_answer": 43,
+          "direct_unavailable": 6,
+          "final_unavailable": 6,
+          "final_faq_clarify": 1,
+          "direct_faq_none": 8,
+          "final_faq_none": 8,
+          "direct_faq_out_of_scope": 5,
+          "final_faq_out_of_scope": 5,
+          "direct_options": 1,
+          "direct_rephrase": 2,
+          "final_rephrase": 2,
+          "direct_no_match": 2,
+          "final_no_match": 2,
+          "direct_out_of_scope": 1,
+          "final_out_of_scope": 1
+        },
+        "language:en": {
+          "turn_entered": 70,
+          "message_response_confirmed": 70,
+          "message_response_missing": 0,
+          "direct_options": 14,
+          "final_answer": 37,
+          "final_options": 5,
+          "direct_answer": 28,
+          "direct_unavailable": 9,
+          "final_unavailable": 9,
+          "direct_rephrase": 5,
+          "final_rephrase": 5,
+          "direct_no_match": 1,
+          "final_no_match": 1,
+          "direct_out_of_scope": 3,
+          "final_out_of_scope": 3,
+          "direct_faq_none": 4,
+          "final_faq_none": 4,
+          "direct_faq_out_of_scope": 6,
+          "final_faq_out_of_scope": 6
+        },
+        "scenario:chain": {
+          "turn_entered": 66,
+          "message_response_confirmed": 66,
+          "message_response_missing": 0,
+          "direct_answer": 46,
+          "final_answer": 53,
+          "direct_options": 8,
+          "final_options": 1,
+          "direct_unavailable": 7,
+          "final_unavailable": 7,
+          "direct_faq_none": 4,
+          "final_faq_none": 4,
+          "direct_rephrase": 1,
+          "final_rephrase": 1
+        },
+        "scenario:clarify": {
+          "turn_entered": 12,
+          "message_response_confirmed": 12,
+          "message_response_missing": 0,
+          "direct_rephrase": 2,
+          "final_rephrase": 2,
+          "direct_faq_none": 6,
+          "final_faq_none": 6,
+          "direct_unavailable": 2,
+          "final_unavailable": 2,
+          "direct_answer": 2,
+          "final_answer": 2
+        },
+        "scenario:context_leakage": {
+          "turn_entered": 30,
+          "message_response_confirmed": 30,
+          "message_response_missing": 0,
+          "direct_answer": 20,
+          "final_answer": 23,
+          "direct_unavailable": 4,
+          "final_unavailable": 4,
+          "direct_faq_none": 3,
+          "final_faq_none": 3,
+          "direct_options": 3
+        },
+        "scenario:context_reset": {
+          "turn_entered": 6,
+          "message_response_confirmed": 6,
+          "message_response_missing": 0,
+          "direct_unavailable": 2,
+          "final_unavailable": 2,
+          "direct_answer": 2,
+          "final_answer": 2,
+          "direct_faq_none": 2,
+          "final_faq_none": 2
+        },
+        "scenario:correction": {
+          "turn_entered": 24,
+          "message_response_confirmed": 24,
+          "message_response_missing": 0,
+          "direct_answer": 15,
+          "final_answer": 18,
+          "direct_unavailable": 3,
+          "final_unavailable": 3,
+          "direct_faq_none": 3,
+          "final_faq_none": 3,
+          "direct_options": 3
+        },
+        "scenario:language_switch": {
+          "turn_entered": 33,
+          "message_response_confirmed": 33,
+          "message_response_missing": 0,
+          "direct_answer": 22,
+          "final_answer": 26,
+          "direct_unavailable": 4,
+          "final_unavailable": 4,
+          "direct_faq_none": 3,
+          "final_faq_none": 3,
+          "direct_options": 4
+        },
+        "scenario:multi_turn": {
+          "turn_entered": 66,
+          "message_response_confirmed": 66,
+          "message_response_missing": 0,
+          "direct_answer": 46,
+          "final_answer": 53,
+          "direct_options": 8,
+          "final_options": 1,
+          "direct_unavailable": 7,
+          "final_unavailable": 7,
+          "direct_faq_none": 4,
+          "final_faq_none": 4,
+          "direct_rephrase": 1,
+          "final_rephrase": 1
+        },
+        "scenario:non_question": {
+          "turn_entered": 4,
+          "message_response_confirmed": 4,
+          "message_response_missing": 0,
+          "direct_unavailable": 2,
+          "final_unavailable": 2,
+          "direct_rephrase": 2,
+          "final_rephrase": 2
+        },
+        "scenario:out_of_scope": {
+          "turn_entered": 12,
+          "message_response_confirmed": 12,
+          "message_response_missing": 0,
+          "direct_faq_out_of_scope": 9,
+          "final_faq_out_of_scope": 9,
+          "direct_out_of_scope": 2,
+          "final_out_of_scope": 2,
+          "direct_unavailable": 1,
+          "final_unavailable": 1
+        },
+        "scenario:related_topic": {
+          "turn_entered": 18,
+          "message_response_confirmed": 18,
+          "message_response_missing": 0,
+          "direct_answer": 13,
+          "final_answer": 14,
+          "direct_options": 2,
+          "final_options": 1,
+          "direct_unavailable": 2,
+          "final_unavailable": 2,
+          "direct_rephrase": 1,
+          "final_rephrase": 1
+        },
+        "scenario:standalone": {
+          "turn_entered": 44,
+          "message_response_confirmed": 44,
+          "message_response_missing": 0,
+          "direct_options": 6,
+          "final_answer": 28,
+          "direct_faq_clarify": 3,
+          "final_options": 3,
+          "direct_related": 3,
+          "final_related": 3,
+          "direct_answer": 23,
+          "direct_unavailable": 3,
+          "final_unavailable": 3,
+          "final_faq_clarify": 1,
+          "direct_rephrase": 2,
+          "final_rephrase": 2,
+          "direct_faq_none": 1,
+          "final_faq_none": 1,
+          "direct_no_match": 1,
+          "final_no_match": 1,
+          "direct_out_of_scope": 1,
+          "final_out_of_scope": 1,
+          "direct_faq_out_of_scope": 1,
+          "final_faq_out_of_scope": 1
+        },
+        "scenario:state_constraint": {
+          "turn_entered": 6,
+          "message_response_confirmed": 6,
+          "message_response_missing": 0,
+          "direct_faq_out_of_scope": 5,
+          "final_faq_out_of_scope": 5,
+          "direct_unavailable": 1,
+          "final_unavailable": 1
+        },
+        "scenario:synthetic_paraphrase": {
+          "turn_entered": 44,
+          "message_response_confirmed": 44,
+          "message_response_missing": 0,
+          "direct_options": 6,
+          "final_answer": 28,
+          "direct_faq_clarify": 3,
+          "final_options": 3,
+          "direct_related": 3,
+          "final_related": 3,
+          "direct_answer": 23,
+          "direct_unavailable": 3,
+          "final_unavailable": 3,
+          "final_faq_clarify": 1,
+          "direct_rephrase": 2,
+          "final_rephrase": 2,
+          "direct_faq_none": 1,
+          "final_faq_none": 1,
+          "direct_no_match": 1,
+          "final_no_match": 1,
+          "direct_out_of_scope": 1,
+          "final_out_of_scope": 1,
+          "direct_faq_out_of_scope": 1,
+          "final_faq_out_of_scope": 1
+        },
+        "scenario:unsupported": {
+          "turn_entered": 6,
+          "message_response_confirmed": 6,
+          "message_response_missing": 0,
+          "direct_options": 1,
+          "final_options": 1,
+          "direct_no_match": 2,
+          "final_no_match": 2,
+          "direct_out_of_scope": 1,
+          "final_out_of_scope": 1,
+          "direct_faq_out_of_scope": 1,
+          "final_faq_out_of_scope": 1,
+          "direct_faq_none": 1,
+          "final_faq_none": 1
+        },
+        "split:calibration": {
+          "turn_entered": 144,
+          "message_response_confirmed": 144,
+          "message_response_missing": 0,
+          "direct_options": 15,
+          "final_answer": 83,
+          "direct_faq_clarify": 3,
+          "final_options": 5,
+          "direct_related": 3,
+          "final_related": 3,
+          "direct_answer": 71,
+          "direct_unavailable": 15,
+          "final_unavailable": 15,
+          "final_faq_clarify": 1,
+          "direct_rephrase": 7,
+          "final_rephrase": 7,
+          "direct_faq_none": 12,
+          "final_faq_none": 12,
+          "direct_no_match": 3,
+          "final_no_match": 3,
+          "direct_out_of_scope": 4,
+          "final_out_of_scope": 4,
+          "direct_faq_out_of_scope": 11,
+          "final_faq_out_of_scope": 11
+        },
+        "surface:application_help": {
+          "turn_entered": 78,
+          "message_response_confirmed": 78,
+          "message_response_missing": 0,
+          "direct_faq_clarify": 3,
+          "final_answer": 42,
+          "direct_related": 3,
+          "final_related": 3,
+          "direct_answer": 40,
+          "direct_unavailable": 9,
+          "final_unavailable": 9,
+          "final_faq_clarify": 1,
+          "direct_faq_none": 12,
+          "final_faq_none": 12,
+          "direct_faq_out_of_scope": 11,
+          "final_faq_out_of_scope": 11
+        },
+        "surface:general_faq": {
+          "turn_entered": 66,
+          "message_response_confirmed": 66,
+          "message_response_missing": 0,
+          "direct_options": 15,
+          "final_answer": 41,
+          "final_options": 5,
+          "direct_answer": 31,
+          "direct_unavailable": 6,
+          "final_unavailable": 6,
+          "direct_rephrase": 7,
+          "final_rephrase": 7,
+          "direct_no_match": 3,
+          "final_no_match": 3,
+          "direct_out_of_scope": 4,
+          "final_out_of_scope": 4
+        }
+      },
+      "calls": [
+        {
+          "kind": "decisions",
+          "status": "ok",
+          "requested_model": "openai/gpt-6-luna-decisions",
+          "requested_route": "openai",
+          "actual_provider": "OpenAI",
+          "records": 36,
+          "attempts_reported": 36,
+          "input_tokens_reported": 36,
+          "output_tokens_reported": 36,
+          "reasoning_tokens_missing": 36,
+          "cost_reported": 36
+        },
+        {
+          "kind": "generation",
+          "status": "invalid",
+          "requested_model": "openai/gpt-6-luna",
+          "requested_route": "openai",
+          "actual_provider": "unreported",
+          "records": 15,
+          "attempts_reported": 15,
+          "input_tokens_missing": 15,
+          "output_tokens_missing": 15,
+          "reasoning_tokens_missing": 15,
+          "cost_missing": 15
+        },
+        {
+          "kind": "generation",
+          "status": "ok",
+          "requested_model": "openai/gpt-6-luna",
+          "requested_route": "openai",
+          "actual_provider": "OpenAI",
+          "records": 225,
+          "attempts_reported": 225,
+          "input_tokens_reported": 225,
+          "output_tokens_reported": 225,
+          "reasoning_tokens_reported": 225,
+          "cost_reported": 225
+        }
+      ],
+      "usage_totals_reported_only": {
+        "input_tokens": 359280.0,
+        "output_tokens": 21417.0,
+        "reasoning_tokens": 0.0,
+        "cost": 0.032380394999999985
+      },
+      "proven_same_turn_decision_to_generation_fallbacks": 0,
+      "request_latency_seconds_confirmed_events": {
+        "message": {
+          "n": 144,
+          "min": 2.223,
+          "p50": 9.582,
+          "p90": 13.235,
+          "p95": 14.077,
+          "max": 15.865
+        },
+        "selection_or_confirmation": {
+          "n": 12,
+          "min": 1.132,
+          "p50": 1.203,
+          "p90": 2.12,
+          "p95": 2.331,
+          "max": 2.478
+        }
+      },
+      "model_record_latency_seconds": {
+        "n": 276,
+        "min": 0.341,
+        "p50": 1.587,
+        "p90": 2.234,
+        "p95": 2.563,
+        "max": 7.808
+      },
+      "notes": [
+        "Entered turns may fail before message submission; missing responses may have completed server-side.",
+        "Expected-answer labels are provisional and may guide simulated selections; these are not accuracy grades.",
+        "Trace calls and reported costs may be incomplete, especially on timeouts or missing usage.",
+        "Zero proven fallbacks is not proof that none occurred; matching requires same trace turn and known task names.",
+        "Request latency covers confirmed events only; model record latency can include retries."
+      ],
+      "split": "calibration",
+      "dataset_sha256": {
+        "evals/cases/staged_synthetic_v1/standalone.json": "096be2c1911912b75754b91bf96ee8127ca2bd8107323422d5865911b1cb0b8f",
+        "evals/cases/staged_synthetic_v1/multiturn.json": "3c4aecd6fc293953bde7deccf4962cdfa2ec4035977ea28a6eaf76100dee7f60",
+        "evals/cases/staged_synthetic_v1/negative_edge.json": "1d808d43ec73021037d576523dd81210ab6653d1984401e112e16ec6665ebe7a"
+      }
+    },
+    {
+      "capture": "/tmp/dcr-openrouter-luna-full-heldout-2026-12-02.json",
+      "run_status": "complete",
+      "attempted_source_units": 98,
+      "attempted_variants": 120,
+      "planned_typed_turns": 168,
+      "turns_and_evidence": {
+        "rows_without_source_mapping": 0,
+        "trace_observed": 120,
+        "turn_entered": 157,
+        "message_response_confirmed": 156,
+        "message_response_missing": 1,
+        "provisional_expected_established": 68,
+        "provisional_expected_not_established": 88,
+        "post_provisional_selection": 9,
+        "any_post_message_selection": 9
+      },
+      "sequence_status": {
+        "complete": 114,
+        "inconclusive": 5,
+        "error": 1
+      },
+      "direct_response": {
+        "answer": 62,
+        "options": 8,
+        "unavailable": 16,
+        "faq_clarify": 6,
+        "out_of_scope": 26,
+        "rephrase": 19,
+        "related": 2,
+        "faq_none": 3,
+        "faq_out_of_scope": 13,
+        "faq_reference_clarify": 1
+      },
+      "final_response_after_selections": {
+        "answer": 71,
+        "unavailable": 16,
+        "out_of_scope": 26,
+        "rephrase": 19,
+        "related": 2,
+        "options": 1,
+        "faq_clarify": 4,
+        "faq_none": 3,
+        "faq_out_of_scope": 13,
+        "faq_reference_clarify": 1
+      },
+      "help_integrity": {
+        "application_marking_unchanged": {
+          "true": 70
+        },
+        "field_unchanged": {
+          "true": 70
+        }
+      },
+      "breakdowns": {
+        "language:da": {
+          "turn_entered": 78,
+          "message_response_confirmed": 77,
+          "message_response_missing": 1,
+          "direct_answer": 31,
+          "final_answer": 33,
+          "direct_unavailable": 13,
+          "final_unavailable": 13,
+          "direct_faq_clarify": 6,
+          "direct_related": 2,
+          "final_related": 2,
+          "final_faq_clarify": 4,
+          "direct_faq_none": 2,
+          "final_faq_none": 2,
+          "direct_rephrase": 4,
+          "final_rephrase": 4,
+          "direct_faq_out_of_scope": 8,
+          "final_faq_out_of_scope": 8,
+          "direct_out_of_scope": 11,
+          "final_out_of_scope": 11
+        },
+        "language:en": {
+          "turn_entered": 79,
+          "message_response_confirmed": 79,
+          "message_response_missing": 0,
+          "direct_answer": 31,
+          "final_answer": 38,
+          "direct_options": 8,
+          "direct_unavailable": 3,
+          "final_unavailable": 3,
+          "direct_out_of_scope": 15,
+          "final_out_of_scope": 15,
+          "direct_rephrase": 15,
+          "final_rephrase": 15,
+          "final_options": 1,
+          "direct_faq_out_of_scope": 5,
+          "final_faq_out_of_scope": 5,
+          "direct_faq_none": 1,
+          "final_faq_none": 1,
+          "direct_faq_reference_clarify": 1,
+          "final_faq_reference_clarify": 1
+        },
+        "scenario:chain": {
+          "turn_entered": 61,
+          "message_response_confirmed": 60,
+          "message_response_missing": 1,
+          "direct_answer": 26,
+          "final_answer": 33,
+          "direct_options": 6,
+          "direct_faq_clarify": 5,
+          "final_faq_clarify": 4,
+          "direct_unavailable": 8,
+          "final_unavailable": 8,
+          "direct_rephrase": 11,
+          "final_rephrase": 11,
+          "direct_faq_none": 1,
+          "final_faq_none": 1,
+          "direct_out_of_scope": 1,
+          "final_out_of_scope": 1,
+          "direct_faq_out_of_scope": 2,
+          "final_faq_out_of_scope": 2
+        },
+        "scenario:clarify": {
+          "turn_entered": 4,
+          "message_response_confirmed": 4,
+          "message_response_missing": 0,
+          "direct_rephrase": 3,
+          "final_rephrase": 3,
+          "direct_unavailable": 1,
+          "final_unavailable": 1
+        },
+        "scenario:context_leakage": {
+          "turn_entered": 23,
+          "message_response_confirmed": 22,
+          "message_response_missing": 1,
+          "direct_options": 2,
+          "final_answer": 12,
+          "direct_unavailable": 3,
+          "final_unavailable": 3,
+          "direct_answer": 10,
+          "direct_faq_clarify": 1,
+          "final_faq_clarify": 1,
+          "direct_rephrase": 4,
+          "final_rephrase": 4,
+          "direct_faq_out_of_scope": 2,
+          "final_faq_out_of_scope": 2
+        },
+        "scenario:correction": {
+          "turn_entered": 24,
+          "message_response_confirmed": 24,
+          "message_response_missing": 0,
+          "direct_options": 2,
+          "final_answer": 12,
+          "direct_answer": 9,
+          "direct_faq_clarify": 3,
+          "final_faq_clarify": 2,
+          "direct_unavailable": 4,
+          "final_unavailable": 4,
+          "direct_rephrase": 5,
+          "final_rephrase": 5,
+          "direct_out_of_scope": 1,
+          "final_out_of_scope": 1
+        },
+        "scenario:individual_assessment": {
+          "turn_entered": 20,
+          "message_response_confirmed": 20,
+          "message_response_missing": 0,
+          "direct_out_of_scope": 20,
+          "final_out_of_scope": 20
+        },
+        "scenario:language_switch": {
+          "turn_entered": 31,
+          "message_response_confirmed": 30,
+          "message_response_missing": 1,
+          "direct_faq_clarify": 2,
+          "final_faq_clarify": 2,
+          "direct_options": 3,
+          "final_answer": 15,
+          "direct_answer": 12,
+          "direct_unavailable": 5,
+          "final_unavailable": 5,
+          "direct_rephrase": 5,
+          "final_rephrase": 5,
+          "direct_faq_none": 1,
+          "final_faq_none": 1,
+          "direct_out_of_scope": 1,
+          "final_out_of_scope": 1,
+          "direct_faq_out_of_scope": 1,
+          "final_faq_out_of_scope": 1
+        },
+        "scenario:multi_turn": {
+          "turn_entered": 61,
+          "message_response_confirmed": 60,
+          "message_response_missing": 1,
+          "direct_answer": 26,
+          "final_answer": 33,
+          "direct_options": 6,
+          "direct_faq_clarify": 5,
+          "final_faq_clarify": 4,
+          "direct_unavailable": 8,
+          "final_unavailable": 8,
+          "direct_rephrase": 11,
+          "final_rephrase": 11,
+          "direct_faq_none": 1,
+          "final_faq_none": 1,
+          "direct_out_of_scope": 1,
+          "final_out_of_scope": 1,
+          "direct_faq_out_of_scope": 2,
+          "final_faq_out_of_scope": 2
+        },
+        "scenario:non_question": {
+          "turn_entered": 6,
+          "message_response_confirmed": 6,
+          "message_response_missing": 0,
+          "direct_faq_none": 2,
+          "final_faq_none": 2,
+          "direct_rephrase": 4,
+          "final_rephrase": 4
+        },
+        "scenario:out_of_scope": {
+          "turn_entered": 32,
+          "message_response_confirmed": 32,
+          "message_response_missing": 0,
+          "direct_out_of_scope": 22,
+          "final_out_of_scope": 22,
+          "direct_faq_out_of_scope": 9,
+          "final_faq_out_of_scope": 9,
+          "direct_faq_reference_clarify": 1,
+          "final_faq_reference_clarify": 1
+        },
+        "scenario:related_topic": {
+          "turn_entered": 14,
+          "message_response_confirmed": 14,
+          "message_response_missing": 0,
+          "direct_answer": 7,
+          "final_answer": 9,
+          "direct_options": 2,
+          "direct_faq_clarify": 1,
+          "final_faq_clarify": 1,
+          "direct_rephrase": 2,
+          "final_rephrase": 2,
+          "direct_unavailable": 1,
+          "final_unavailable": 1,
+          "direct_faq_none": 1,
+          "final_faq_none": 1
+        },
+        "scenario:standalone": {
+          "turn_entered": 52,
+          "message_response_confirmed": 52,
+          "message_response_missing": 0,
+          "direct_answer": 36,
+          "final_answer": 38,
+          "direct_options": 2,
+          "direct_unavailable": 7,
+          "final_unavailable": 7,
+          "direct_faq_clarify": 1,
+          "direct_out_of_scope": 3,
+          "final_out_of_scope": 3,
+          "direct_rephrase": 1,
+          "final_rephrase": 1,
+          "direct_related": 2,
+          "final_related": 2,
+          "final_options": 1
+        },
+        "scenario:state_constraint": {
+          "turn_entered": 8,
+          "message_response_confirmed": 8,
+          "message_response_missing": 0,
+          "direct_faq_out_of_scope": 7,
+          "final_faq_out_of_scope": 7,
+          "direct_faq_reference_clarify": 1,
+          "final_faq_reference_clarify": 1
+        },
+        "scenario:synthetic_paraphrase": {
+          "turn_entered": 52,
+          "message_response_confirmed": 52,
+          "message_response_missing": 0,
+          "direct_answer": 36,
+          "final_answer": 38,
+          "direct_options": 2,
+          "direct_unavailable": 7,
+          "final_unavailable": 7,
+          "direct_faq_clarify": 1,
+          "direct_out_of_scope": 3,
+          "final_out_of_scope": 3,
+          "direct_rephrase": 1,
+          "final_rephrase": 1,
+          "direct_related": 2,
+          "final_related": 2,
+          "final_options": 1
+        },
+        "scenario:unsupported": {
+          "turn_entered": 2,
+          "message_response_confirmed": 2,
+          "message_response_missing": 0,
+          "direct_faq_out_of_scope": 2,
+          "final_faq_out_of_scope": 2
+        },
+        "split:heldout": {
+          "turn_entered": 157,
+          "message_response_confirmed": 156,
+          "message_response_missing": 1,
+          "direct_answer": 62,
+          "final_answer": 71,
+          "direct_options": 8,
+          "direct_unavailable": 16,
+          "final_unavailable": 16,
+          "direct_faq_clarify": 6,
+          "direct_out_of_scope": 26,
+          "final_out_of_scope": 26,
+          "direct_rephrase": 19,
+          "final_rephrase": 19,
+          "direct_related": 2,
+          "final_related": 2,
+          "final_options": 1,
+          "final_faq_clarify": 4,
+          "direct_faq_none": 3,
+          "final_faq_none": 3,
+          "direct_faq_out_of_scope": 13,
+          "final_faq_out_of_scope": 13,
+          "direct_faq_reference_clarify": 1,
+          "final_faq_reference_clarify": 1
+        },
+        "surface:application_help": {
+          "turn_entered": 70,
+          "message_response_confirmed": 70,
+          "message_response_missing": 0,
+          "direct_answer": 34,
+          "final_answer": 36,
+          "direct_unavailable": 11,
+          "final_unavailable": 11,
+          "direct_faq_clarify": 6,
+          "direct_related": 2,
+          "final_related": 2,
+          "final_faq_clarify": 4,
+          "direct_faq_none": 3,
+          "final_faq_none": 3,
+          "direct_faq_out_of_scope": 13,
+          "final_faq_out_of_scope": 13,
+          "direct_faq_reference_clarify": 1,
+          "final_faq_reference_clarify": 1
+        },
+        "surface:general_faq": {
+          "turn_entered": 87,
+          "message_response_confirmed": 86,
+          "message_response_missing": 1,
+          "direct_answer": 28,
+          "final_answer": 35,
+          "direct_options": 8,
+          "direct_unavailable": 5,
+          "final_unavailable": 5,
+          "direct_out_of_scope": 26,
+          "final_out_of_scope": 26,
+          "direct_rephrase": 19,
+          "final_rephrase": 19,
+          "final_options": 1
+        }
+      },
+      "calls": [
+        {
+          "kind": "decisions",
+          "status": "ok",
+          "requested_model": "openai/gpt-6-luna-decisions",
+          "requested_route": "openai",
+          "actual_provider": "OpenAI",
+          "records": 31,
+          "attempts_reported": 31,
+          "input_tokens_reported": 31,
+          "output_tokens_reported": 31,
+          "reasoning_tokens_missing": 31,
+          "cost_reported": 31
+        },
+        {
+          "kind": "generation",
+          "status": "invalid",
+          "requested_model": "openai/gpt-6-luna",
+          "requested_route": "openai",
+          "actual_provider": "unreported",
+          "records": 16,
+          "attempts_reported": 16,
+          "input_tokens_missing": 16,
+          "output_tokens_missing": 16,
+          "reasoning_tokens_missing": 16,
+          "cost_missing": 16
+        },
+        {
+          "kind": "generation",
+          "status": "ok",
+          "requested_model": "openai/gpt-6-luna",
+          "requested_route": "openai",
+          "actual_provider": "OpenAI",
+          "records": 218,
+          "attempts_reported": 218,
+          "input_tokens_reported": 218,
+          "output_tokens_reported": 218,
+          "reasoning_tokens_reported": 218,
+          "cost_reported": 218
+        }
+      ],
+      "usage_totals_reported_only": {
+        "input_tokens": 328122.0,
+        "output_tokens": 20840.0,
+        "reasoning_tokens": 0.0,
+        "cost": 0.030187210000000003
+      },
+      "proven_same_turn_decision_to_generation_fallbacks": 0,
+      "request_latency_seconds_confirmed_events": {
+        "message": {
+          "n": 156,
+          "min": 2.155,
+          "p50": 9.174,
+          "p90": 13.663,
+          "p95": 19.134,
+          "max": 44.33
+        },
+        "selection_or_confirmation": {
+          "n": 9,
+          "min": 1.189,
+          "p50": 2.397,
+          "p90": 3.547,
+          "p95": 3.644,
+          "max": 3.74
+        }
+      },
+      "model_record_latency_seconds": {
+        "n": 265,
+        "min": 0.332,
+        "p50": 1.58,
+        "p90": 2.033,
+        "p95": 2.34,
+        "max": 3.566
+      },
+      "notes": [
+        "Entered turns may fail before message submission; missing responses may have completed server-side.",
+        "Expected-answer labels are provisional and may guide simulated selections; these are not accuracy grades.",
+        "Trace calls and reported costs may be incomplete, especially on timeouts or missing usage.",
+        "Zero proven fallbacks is not proof that none occurred; matching requires same trace turn and known task names.",
+        "Request latency covers confirmed events only; model record latency can include retries."
+      ],
+      "split": "heldout",
+      "dataset_sha256": {
+        "evals/cases/staged_synthetic_v1/standalone.json": "096be2c1911912b75754b91bf96ee8127ca2bd8107323422d5865911b1cb0b8f",
+        "evals/cases/staged_synthetic_v1/multiturn.json": "3c4aecd6fc293953bde7deccf4962cdfa2ec4035977ea28a6eaf76100dee7f60",
+        "evals/cases/staged_synthetic_v1/negative_edge.json": "1d808d43ec73021037d576523dd81210ab6653d1984401e112e16ec6665ebe7a"
+      }
+    }
+  ],
+  "late_trace_reconciliation": [
+    {
+      "split": "dev",
+      "original_call_records": 747,
+      "later_call_records": 761,
+      "later_statuses": {
+        "ok": 717,
+        "invalid": 44
+      },
+      "later_reported_cost": 0.08606295,
+      "later_calls_with_reported_cost": 717,
+      "positive_reported_reasoning_records": 0,
+      "error_variants": [
+        {
+          "case_id": "stg_s_24_1",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 1,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "status": "unavailable",
+              "latency_s": 395.281
+            }
+          ]
+        },
+        {
+          "case_id": "stg_s_33_4",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 1,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "status": "faq_unavailable",
+              "latency_s": 311.88
+            }
+          ]
+        },
+        {
+          "case_id": "stg_m_03_2_4",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 2,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "status": "question",
+              "latency_s": 13.974
+            },
+            {
+              "turn": 2,
+              "status": "faq_unavailable",
+              "latency_s": 389.308
+            }
+          ]
+        },
+        {
+          "case_id": "stg_m_03_3_1",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 2,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "status": "answer",
+              "latency_s": 11.773
+            },
+            {
+              "turn": 2,
+              "status": "unavailable",
+              "latency_s": 310.038
+            }
+          ]
+        },
+        {
+          "case_id": "stg_m_06_1_4",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 1,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "status": "question",
+              "latency_s": 123.417
+            }
+          ]
+        },
+        {
+          "case_id": "stg_m_06_2_1",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 2,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "status": "answer",
+              "latency_s": 11.882
+            },
+            {
+              "turn": 2,
+              "status": "unavailable",
+              "latency_s": 306.423
+            }
+          ]
+        },
+        {
+          "case_id": "stg_m_06_2_3",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 3,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "status": "answer",
+              "latency_s": 51.476
+            },
+            {
+              "turn": 2,
+              "status": "answer",
+              "latency_s": 11.024
+            },
+            {
+              "turn": 3,
+              "status": "unavailable",
+              "latency_s": 150.995
+            }
+          ]
+        },
+        {
+          "case_id": "stg_m_06_2_4",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 2,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "status": "question",
+              "latency_s": 28.206
+            },
+            {
+              "turn": 2,
+              "status": "question",
+              "latency_s": 163.288
+            }
+          ]
+        },
+        {
+          "case_id": "stg_m_07_1_1",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 3,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "status": "answer",
+              "latency_s": 10.031
+            },
+            {
+              "turn": 2,
+              "status": "options",
+              "latency_s": 14.208
+            },
+            {
+              "turn": 3,
+              "status": "answer",
+              "latency_s": 1.18
+            },
+            {
+              "turn": 4,
+              "status": "unavailable",
+              "latency_s": 309.337
+            }
+          ]
+        },
+        {
+          "case_id": "stg_m_09_1_4",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 1,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "latency_s": 359.522
+            }
+          ]
+        },
+        {
+          "case_id": "stg_m_09_2_2",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 2,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "status": "question",
+              "latency_s": 12.384
+            },
+            {
+              "turn": 2,
+              "status": "faq_unavailable",
+              "latency_s": 320.489
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "split": "calibration",
+      "original_call_records": 276,
+      "later_call_records": 276,
+      "later_statuses": {
+        "ok": 261,
+        "invalid": 15
+      },
+      "later_reported_cost": 0.03238039,
+      "later_calls_with_reported_cost": 261,
+      "positive_reported_reasoning_records": 0,
+      "error_variants": []
+    },
+    {
+      "split": "heldout",
+      "original_call_records": 265,
+      "later_call_records": 266,
+      "later_statuses": {
+        "ok": 249,
+        "invalid": 17
+      },
+      "later_reported_cost": 0.03018721,
+      "later_calls_with_reported_cost": 249,
+      "positive_reported_reasoning_records": 0,
+      "error_variants": [
+        {
+          "case_id": "stg_m_02_3_3",
+          "client_error": "ReadTimeout",
+          "attempted_turns": 2,
+          "later_completed_backend_turn_metadata": [
+            {
+              "turn": 1,
+              "status": "options",
+              "latency_s": 16.97
+            },
+            {
+              "turn": 2,
+              "status": "answer",
+              "latency_s": 2.385
+            },
+            {
+              "turn": 3,
+              "status": "unavailable",
+              "latency_s": 301.471
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

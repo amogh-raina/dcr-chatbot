@@ -1,0 +1,74 @@
+{
+  "description": "Frozen synthetic phase 1 pilot query/candidate pairs, not a reviewed benchmark. No candidate or answer is approved by inclusion.",
+  "source": "phase1 pilot preview 2026-11-27; original synthetic cases and rewrites",
+  "cases": [
+    {
+      "id": "f04",
+      "question": "How old can the medical records I attach to my handicaptillæg application be?",
+      "candidate_ids": [
+        "FAQ_P04",
+        "FAQ_09",
+        "FAQ_34"
+      ]
+    },
+    {
+      "id": "f05",
+      "question": "Is a note from my psychologist enough documentation for my handicaptillæg application?",
+      "candidate_ids": [
+        "FAQ_25",
+        "FAQ_P05",
+        "FAQ_04"
+      ]
+    },
+    {
+      "id": "f13",
+      "question": "What should my medical records describe for my handicaptillæg application?",
+      "candidate_ids": [
+        "FAQ_P05",
+        "FAQ_34",
+        "FAQ_03"
+      ]
+    },
+    {
+      "id": "n05",
+      "question": "can I pay to have it processed faster?",
+      "candidate_ids": [
+        "FAQ_P08",
+        "FAQ_42",
+        "FAQ_28"
+      ]
+    },
+    {
+      "id": "c02",
+      "question": "May I black out sensitive details in my medical records?",
+      "candidate_ids": [
+        "FAQ_P06"
+      ]
+    },
+    {
+      "id": "t01",
+      "question": "Can someone else handle my application for me?",
+      "candidate_ids": [
+        "FAQ_P07"
+      ]
+    },
+    {
+      "id": "p_da01",
+      "question": "Hvor gamle må mine lægelige dokumenter være?",
+      "candidate_ids": [
+        "FAQ_P04",
+        "FAQ_22",
+        "FAQ_21"
+      ]
+    },
+    {
+      "id": "p_correct01",
+      "question": "Does work I did before my studies affect my eligibility for handicaptillæg?",
+      "candidate_ids": [
+        "FAQ_P09",
+        "FAQ_17",
+        "FAQ_P12"
+      ]
+    }
+  ]
+}

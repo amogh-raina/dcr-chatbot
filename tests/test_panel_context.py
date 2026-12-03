@@ -66,17 +66,12 @@ class PanelContextGraphTests(unittest.TestCase):
 
 # ------------------------------------------------------------------ T8: the host side
 import json
-import os
-import shutil
-import tempfile
-from contextlib import ExitStack
 from unittest.mock import patch
 
 import dcrai.application.application_runtime as app
-import dcrai.llm.retrieval_llm as llm
 import dcrai.chat.retrieval_runtime as rt
 from dcrai.application import panel_context as pc
-from tests.test_retrieval_runtime import clarify, ev, single
+from tests.test_retrieval_runtime import clarify, ev, interpret_new_question, single
 from tests.test_trace_hooks import RealEntryCase
 
 
@@ -136,29 +131,6 @@ class PanelContextUnitTests(unittest.TestCase):
         self.assertIsNone(pc.read(payload(good, executed=None)))
         self.assertIsNone(pc.read({'events': []}))
 
-    def test_expand_returns_question_topic_and_answer_start(self):
-        folder = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, folder, True)
-        records = {'records': [
-            {'id': 'FAQ_A', 'canonical_question': 'Question A?', 'topic': 'topic_a',
-             'answer_text': 'First   line.\n\nSecond line. ' + 'x' * 400},
-            {'id': 'FAQ_B', 'canonical_question': 'Question B?', 'topic': 'topic_b', 'answer_text': 'Short.'}]}
-        with open(os.path.join(folder, 'faq_qa_records.json'), 'w', encoding='utf-8') as handle:
-            json.dump(records, handle)
-        with patch.object(pc.paths, 'FAQ_DATA', type(pc.paths.FAQ_DATA)(folder)):
-            a, b = pc.expand('FAQ_A'), pc.expand('FAQ_B')
-            self.assertIsNone(pc.expand('FAQ_ZZ'))
-            self.assertEqual(pc.last_faq({'faqs': [{'id': 'FAQ_B', 'said': 'z'}]})['question'], 'Question B?')
-        self.assertEqual((a['question'], a['topic']), ('Question A?', 'topic_a'))
-        self.assertTrue(a['answer_start'].startswith('First line. Second line. xxx'))
-        self.assertEqual(len(a['answer_start']), 300)
-        self.assertEqual(b['answer_start'], 'Short.')
-
-    def test_expand_works_on_the_real_records(self):
-        found = pc.expand('FAQ_31')
-        self.assertTrue(found is None or (found['question'] and len(found['answer_start']) <= 300))
-
-
 class PanelContextHostTests(RealEntryCase):
     def setUp(self):
         super().setUp()
@@ -171,15 +143,8 @@ class PanelContextHostTests(RealEntryCase):
         return [v for e, v in self.dcr.executed if e == 'Panel_Context']
 
     def contextual(self, rewrite):
-        """Decisions on, the panel classifier sure the message needs context, the rewrite fixed. No model call."""
-        stack = ExitStack()
-        self.addCleanup(stack.close)
-        for name, value in (('decisions_enabled', True),):
-            stack.enter_context(patch.object(llm, name, return_value=value))
-        stack.enter_context(patch.object(llm, 'relevant_decisions', side_effect=lambda m, c, **k: [x['id'] for x in c]))
-        stack.enter_context(patch.object(llm, 'panel_signals_decisions',
-                                         return_value={'contextual': 0.9, 'distress': 0.0}))
-        return stack.enter_context(patch.object(llm, 'rewrite', return_value=rewrite))
+        self.interpreter.side_effect = lambda *a, **k: interpret_new_question(
+            *a, **k, search_behavior='search_resolved', resolved_question=rewrite)
 
     def test_panel_writes_one_context_value_per_request(self):
         self.dcr.api = single()
@@ -242,16 +207,6 @@ class PanelContextHostTests(RealEntryCase):
         self.assertEqual(len(self.writes()), 1)
         self.assertEqual([r['context_write'] for r in self.turn_lines()], ['ok', 'skipped'])
 
-    def test_flag_off_writes_nothing_and_reads_session_fields(self):
-        self.dcr.api = single()
-        with patch.dict(os.environ, {'PANEL_CONTEXT_IN_DCR': '0'}):
-            app.ask(self.state, {'message': 'who can get it?'})
-            context = app.help_context(self.state, self.dcr.read(self.state))
-        self.assertEqual(self.writes(), [])
-        self.assertEqual(context['previous_question'], 'who can get it?')
-        self.assertIn('FAQ_31', context['last_answered_faq'])
-        self.assertEqual(self.turn_lines()[0]['context_write'], 'skipped')
-
     def failing_write(self, how):
         original = rt.repo.execute_raw_event.side_effect
 
@@ -290,12 +245,12 @@ class PanelContextHostTests(RealEntryCase):
         self.dcr.api = single()
         app.ask(self.state, {'message': 'who can get it?'})
         del self.state['help_last_faq'], self.state['help_last_message']
-        rewrite = self.contextual('Who can get handicaptillaeg and until when?')
+        self.contextual('Who can get handicaptillaeg and until when?')
         app.ask(self.state, {'message': 'and until when?'})
-        context = rewrite.call_args.args[1]
-        self.assertIn('FAQ_31', context['last_answered_faq'])
-        self.assertEqual(context['previous_question'], 'who can get it?')
-        self.assertEqual(self.turn_lines()[-1]['context']['source'], 'dcr')
+        self.assertEqual(self.turn_lines()[-1]['context'],
+                         {'source': 'dcr', 'faq_ids': ['FAQ_31'], 'field': 'Form0:Email'})
+        payload = self.dcr.read(self.state)
+        self.assertEqual(pc.read(payload)['faqs'][0]['id'], 'FAQ_31')
 
     def test_unreadable_value_falls_back_to_session_fields(self):
         self.dcr.api = single()
@@ -303,11 +258,10 @@ class PanelContextHostTests(RealEntryCase):
         for value in ('not json', '{"v":2}'):
             with self.subTest(value=value):
                 self.dcr.events['Panel_Context'].update(value=value)
-                payload = self.dcr.read(self.state)
-                self.assertIsNone(pc.read(payload))
-                context = app.help_context(self.state, payload)
-                self.assertEqual(context['previous_question'], 'who can get it?')
-                self.assertIn('FAQ_31', context['last_answered_faq'])
+                self.assertIsNone(pc.read(self.dcr.read(self.state)))
+                app.ask(self.state, {'message': 'who can get it?'})
+                self.assertEqual(self.turn_lines()[-1]['context'],
+                                 {'source': 'session', 'faq_ids': ['FAQ_31'], 'field': 'Form0:Email'})
 
     def test_graph_without_the_event_still_works(self):
         del self.dcr.events['Panel_Context']
@@ -325,15 +279,6 @@ class PanelContextHostTests(RealEntryCase):
         for value in self.writes():
             self.assertNotIn('Para one.', value)
             self.assertNotIn('Para two.', value)
-
-    def test_same_faq_detection_uses_the_context_record(self):
-        self.dcr.api = single()
-        app.ask(self.state, {'message': 'who can get it?'})
-        del self.state['help_last_faq']
-        self.contextual('Who can get it, exactly?')
-        result = app.ask(self.state, {'message': 'and exactly?'})
-        self.assertEqual(result['status'], 'faq_no_match')
-        self.assertTrue(result['same_faq'])
 
     def test_related_click_stores_the_title_as_what_was_said(self):
         self.dcr.api = single('FAQ_21', 'How old can a child be?')

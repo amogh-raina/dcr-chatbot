@@ -1,17 +1,9 @@
-"""DCR side of the outcome table: tell DCR which outcome a turn ended in, and read back what DCR makes pending.
+"""DCR outcome integration for the supported demo.
 
-The decision itself is made by dcrai.chat.outcome (pure code). This module writes it into the graph:
-
-  code     the function decides; only TurnOutcome is written.
-  shadow   the function decides; the DMN in DCR is also run (TurnStart, four gates) and compared.
-  dcr      the DMN result decides; the function is used only if the DMN result cannot be read.
-
-OUTCOME_MODE (environment, default `code`) selects the mode and is read at call time. A graph without TurnOutcome
-(graph 2014078 and older) is left alone: settle returns the decision unchanged.
-
-Known limit of shadow and dcr: TurnResult keeps its last value, so if the Robot did not run on a turn the previous
-turn's result is read again. A stale result that differs shows as a mismatch; one that happens to be equal does not.
-Whether the Robot runs again on every turn is Portal fixture F4 of spec 03.
+The live DMN is executed and its result reconciled with the pure outcome table;
+DCR controls which outcome event becomes pending. There are no selectable code or
+shadow modes. Existing unreadable-result behavior is retained by this cleanup;
+a clean build does not by itself prove repeated Robot execution on Portal.
 """
 import html as htmllib
 import logging
@@ -19,13 +11,11 @@ import re
 from typing import NamedTuple, Optional
 
 import dcrai.dcr.dcr_repository as repo
-from dcrai import registry
 from dcrai.chat import outcome as oc
-from dcrai.chat.faq_runtime import StateError, choices, groups
+from dcrai.dcr.choices import StateError, choices, groups
 
 log = logging.getLogger(__name__)
 
-MODES = ('code', 'shadow', 'dcr')
 GATES = ('GateScope', 'GateSearch', 'GateRelevance', 'GateClarified')   # table input events, in DMN order
 TURN_START, TABLE, RESULT, TURN_OUTCOME = 'TurnStart', 'OutcomeTable', 'TurnResult', 'TurnOutcome'
 
@@ -35,13 +25,6 @@ TEXT_EVENT = {'confirm': 'Outcome_Confirm', 'clarify': 'Outcome_Clarify', 'offer
               'rephrase': 'FAQ_Msg_Rephrase', 'not_covered': 'FAQ_NoMatch', 'out_of_scope': 'FAQ_OutOfScope',
               'handover': 'Help_Handover'}
 
-# Moved here from application_runtime.py so the chat can use them as well.
-URGENT = re.compile(r"\b(deadlines?|appeal(s|ing|ed)?|klage|frist|too late|urgent(ly)?|asap|expir(e|es|ed|ing)|"
-                    r"(4|four)[- ]weeks?)\b", re.I)
-PERSON = re.compile(r"\b(talk|speak|chat|call)\b.{0,30}\b(person|human|someone|somebody|caseworker|agent|staff)\b|"
-                    r"\b(real|actual) (person|human)\b", re.I)
-
-
 class Settled(NamedTuple):
     decision: oc.Decision              # what the host renders (the function's, or the DMN's in dcr mode)
     source: str                        # 'code', 'dcr' or 'failclosed'
@@ -49,18 +32,6 @@ class Settled(NamedTuple):
     text: Optional[str]                # that event's description as DCR holds it (HTML); None if empty or unused
     mismatch: bool                     # a readable DMN result differed from the function's (row, table outcome)
     dcr_result: Optional[tuple] = None  # (row, outcome) the DMN produced, when it ran and was readable
-
-
-# OUTCOME_MODE is a registry setting (default code), read at call time.
-MODE_ENV = 'OUTCOME_MODE'
-
-
-def mode():
-    value = str(registry.get(MODE_ENV)).strip().lower()
-    if value not in MODES:
-        log.warning('%s=%r is not one of %s; using code', MODE_ENV, value, MODES)
-        return 'code'
-    return value
 
 
 def _event(payload, eid):
@@ -159,17 +130,16 @@ def settle(state, payload, decision, interface):
     misses, shown = counters.get('misses', 0), counters.get('handover_shown', False)
 
     chosen, source, dcr_result, mismatch = decision, 'code', None, False
-    if mode() in ('shadow', 'dcr') and decision.row is not None:
+    if decision.row is not None:
         dcr_result = _run_table(state, payload, decision)
         if dcr_result is not None:
             mismatch = dcr_result != (decision.row, decision.table_outcome)
             if mismatch:
                 log.warning('Outcome mismatch on %s: function %s, DMN %s, inputs %s', interface,
                             (decision.row, decision.table_outcome), dcr_result, decision.inputs)
-            if mode() == 'dcr':
-                source = 'dcr'
-                if mismatch:
-                    chosen = oc.from_table(dcr_result[0], dcr_result[1], decision.inputs, misses, shown)
+            source = 'dcr'
+            if mismatch:
+                chosen = oc.from_table(dcr_result[0], dcr_result[1], decision.inputs, misses, shown)
 
     comment = 'row %s; source %s; misses %s' % (chosen.row if chosen.row is not None else 'none', source, misses)
     wrote = _exec(state, TURN_OUTCOME, chosen.outcome, comment)

@@ -1,0 +1,334 @@
+{
+  "source_directory": "/Users/lzp112/.codex/.chatgpt-projects/g-p-69aff9411a0081919f21b2602a5f9e93/sources",
+  "note": "Whitespace word counts include Markdown and URLs; they are not tokenizer counts. Meaningful image links, source metadata, navigation cross-links, and potentially broken substantive links are preserved. Removed text is retained here for audit.",
+  "documents": [
+    {
+      "filename": "www.su.dk_handicaptillaeg_spoergsmaal-og-svar-om-handicaptillaeg.md",
+      "source_sha256": "7d5ac4551f11c2e70bacedb64f58bc6b607b2c301b55147851d4a1c2495b57ca",
+      "cleaned_sha256": "32d37604d89efd8db29347746097021cdff56021a3bad8ad83dba03e835aa070",
+      "raw_whitespace_words": 3395,
+      "cleaned_whitespace_words": 3313,
+      "removed_blocks": [
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 12,
+          "source_end_line": 12,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 34,
+          "source_end_line": 34,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 120,
+          "source_end_line": 120,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 146,
+          "source_end_line": 146,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 229,
+          "source_end_line": 229,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 285,
+          "source_end_line": 285,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "cookie_banner",
+          "source_start_line": 313,
+          "source_end_line": 319,
+          "text": "Du bestemmer over dine data\n\nDenne hjemmeside benytter cookies fra Google for at kunne vise et interaktivt kort over uddannelsesstederne. Google Maps indlæses kun med dit samtykke. Vælger du \"Accepter alle\", giver du samtykke til at Google må gemme oplysninger om dit besøg.\n\n[Læs mere om cookies](https://www.su.dk/cookies)\n\nAccepter alleAfvis alle\n"
+        },
+        {
+          "rule": "search_footer",
+          "source_start_line": 321,
+          "source_end_line": 331,
+          "text": "SøgSøg\n\nRyd\n\nVis kun eksakte resultater\n\nAlleSiderNyhederPublikationerPDF'er\n\nSortering efter relevansSortering efter dato\n\nLoad More"
+        }
+      ],
+      "retained_image_count": 0
+    },
+    {
+      "filename": "www.su.dk_handicaptillaeg_betingelser-for-handicaptillaeg.md",
+      "source_sha256": "fb81fcf1732e29f44f90f139bd620263013f7f26b5eb244155cbebb8635260a4",
+      "cleaned_sha256": "9e10767182747467bae0218f173a18c1176c0cfbf65539cf357c4c2720b30a2e",
+      "raw_whitespace_words": 757,
+      "cleaned_whitespace_words": 576,
+      "removed_blocks": [
+        {
+          "rule": "empty_image",
+          "source_start_line": 12,
+          "source_end_line": 12,
+          "text": "![](https://cdn1.gopublic.dk/suufs/Media/638878180926545689/UFM-video1-01.png)\n"
+        },
+        {
+          "rule": "video_player",
+          "source_start_line": 14,
+          "source_end_line": 71,
+          "text": "Video Player is loading.\n\nPlay Video\n\nPlaySkip BackwardSkip Forward\n\nMute\n\nCurrent Time 0:00\n\n/\n\nDuration -:-\n\nLoaded: 0%\n\nStream Type LIVE\n\nSeek to live, currently behind liveLIVE\n\nRemaining Time -0:00\n\n1x\n\nPlayback Rate\n\nChapters\n\n- Chapters\n\nDescriptions\n\n- descriptions off, selected\n\nSubtitles\n\n- subtitles settings, opens subtitles settings dialog\n- subtitles off, selected\n\nAudio Track\n\nPicture-in-PictureFullscreen\n\nThis is a modal window.\n\nThe media could not be loaded, either because the server or network failed or because the format is not supported.\n\nBeginning of dialog window. Escape will cancel and close the window.\n\nTextColorWhiteBlackRedGreenBlueYellowMagentaCyanOpacityOpaqueSemi-TransparentText BackgroundColorBlackWhiteRedGreenBlueYellowMagentaCyanOpacityOpaqueSemi-TransparentTransparentCaption Area BackgroundColorBlackWhiteRedGreenBlueYellowMagentaCyanOpacityTransparentSemi-TransparentOpaque\n\nFont Size50%75%100%125%150%175%200%300%400%Text Edge StyleNoneRaisedDepressedUniformDrop shadowFont FamilyProportional Sans-SerifMonospace Sans-SerifProportional SerifMonospace SerifCasualScriptSmall Caps\n\nResetDone\n\nClose Modal Dialog\n\nEnd of dialog window.\n"
+        },
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 73,
+          "source_end_line": 73,
+          "text": "VIDEO\n"
+        },
+        {
+          "rule": "cookie_banner",
+          "source_start_line": 132,
+          "source_end_line": 138,
+          "text": "Du bestemmer over dine data\n\nDenne hjemmeside benytter cookies fra Google for at kunne vise et interaktivt kort over uddannelsesstederne. Google Maps indlæses kun med dit samtykke. Vælger du \"Accepter alle\", giver du samtykke til at Google må gemme oplysninger om dit besøg.\n\n[Læs mere om cookies](https://www.su.dk/cookies)\n\nAccepter alleAfvis alle\n"
+        },
+        {
+          "rule": "search_footer",
+          "source_start_line": 140,
+          "source_end_line": 150,
+          "text": "SøgSøg\n\nRyd\n\nVis kun eksakte resultater\n\nAlleSiderNyhederPublikationerPDF'er\n\nSortering efter relevansSortering efter dato\n\nLoad More"
+        }
+      ],
+      "retained_image_count": 0
+    },
+    {
+      "filename": "www.su.dk_handicaptillaeg_dit-fribeloeb-er-nedsat-naar-du-modtager-handicaptillaeg.md",
+      "source_sha256": "2e6098bc1a2b784a8686a937727cb09561a5e377f8eeb5197cf191ead952c4a5",
+      "cleaned_sha256": "1f21512022fef752b5397d785ac470990bfd0e6fe62df467ab2ae39821667778",
+      "raw_whitespace_words": 395,
+      "cleaned_whitespace_words": 331,
+      "removed_blocks": [
+        {
+          "rule": "cookie_banner",
+          "source_start_line": 26,
+          "source_end_line": 32,
+          "text": "Du bestemmer over dine data\n\nDenne hjemmeside benytter cookies fra Google for at kunne vise et interaktivt kort over uddannelsesstederne. Google Maps indlæses kun med dit samtykke. Vælger du \"Accepter alle\", giver du samtykke til at Google må gemme oplysninger om dit besøg.\n\n[Læs mere om cookies](https://www.su.dk/cookies)\n\nAccepter alleAfvis alle\n"
+        },
+        {
+          "rule": "search_footer",
+          "source_start_line": 34,
+          "source_end_line": 44,
+          "text": "SøgSøg\n\nRyd\n\nVis kun eksakte resultater\n\nAlleSiderNyhederPublikationerPDF'er\n\nSortering efter relevansSortering efter dato\n\nLoad More"
+        }
+      ],
+      "retained_image_count": 0
+    },
+    {
+      "filename": "www.su.dk_handicaptillaeg_klage-handicaptillaeg.md",
+      "source_sha256": "ff420391e4638438d35f70d8e30db79f16143d1f19de2408fb487e0b8674feb2",
+      "cleaned_sha256": "29b0383c8b3b53230b900fd664a17b2865ce8e0574e2ad336346af81ecaabd34",
+      "raw_whitespace_words": 1392,
+      "cleaned_whitespace_words": 1322,
+      "removed_blocks": [
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 18,
+          "source_end_line": 18,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 80,
+          "source_end_line": 80,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "cookie_banner",
+          "source_start_line": 154,
+          "source_end_line": 160,
+          "text": "Du bestemmer over dine data\n\nDenne hjemmeside benytter cookies fra Google for at kunne vise et interaktivt kort over uddannelsesstederne. Google Maps indlæses kun med dit samtykke. Vælger du \"Accepter alle\", giver du samtykke til at Google må gemme oplysninger om dit besøg.\n\n[Læs mere om cookies](https://www.su.dk/cookies)\n\nAccepter alleAfvis alle\n"
+        },
+        {
+          "rule": "search_footer",
+          "source_start_line": 162,
+          "source_end_line": 172,
+          "text": "SøgSøg\n\nRyd\n\nVis kun eksakte resultater\n\nAlleSiderNyhederPublikationerPDF'er\n\nSortering efter relevansSortering efter dato\n\nLoad More"
+        }
+      ],
+      "retained_image_count": 0
+    },
+    {
+      "filename": "www.su.dk_handicaptillaeg_om-dokumentation.md",
+      "source_sha256": "c54aed87babd2b0bbca67b81a89c8a37ae1bb25e762d07e34d0dbb25a4522200",
+      "cleaned_sha256": "2dcf6a3ad31cec1cf0b3b2ef93da6147e479b3415cfb52943accbf5ca17a2f1d",
+      "raw_whitespace_words": 2612,
+      "cleaned_whitespace_words": 2542,
+      "removed_blocks": [
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 58,
+          "source_end_line": 58,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 147,
+          "source_end_line": 147,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "cookie_banner",
+          "source_start_line": 274,
+          "source_end_line": 280,
+          "text": "Du bestemmer over dine data\n\nDenne hjemmeside benytter cookies fra Google for at kunne vise et interaktivt kort over uddannelsesstederne. Google Maps indlæses kun med dit samtykke. Vælger du \"Accepter alle\", giver du samtykke til at Google må gemme oplysninger om dit besøg.\n\n[Læs mere om cookies](https://www.su.dk/cookies)\n\nAccepter alleAfvis alle\n"
+        },
+        {
+          "rule": "search_footer",
+          "source_start_line": 282,
+          "source_end_line": 292,
+          "text": "SøgSøg\n\nRyd\n\nVis kun eksakte resultater\n\nAlleSiderNyhederPublikationerPDF'er\n\nSortering efter relevansSortering efter dato\n\nLoad More"
+        }
+      ],
+      "retained_image_count": 7
+    },
+    {
+      "filename": "www.su.dk_handicaptillaeg_om-dokumentation_eksempler-paa-dokumentation-paa-udvalgte-funktionsnedsaetteler.md",
+      "source_sha256": "635fccd03497da28cf56cc483589369bafaae0fbf69a6b91ca400a190a56109c",
+      "cleaned_sha256": "97426d26c2e66be05e949924ec4ecc5218e2ba25c079a93c9a5cfe1768bb5a8a",
+      "raw_whitespace_words": 1237,
+      "cleaned_whitespace_words": 1170,
+      "removed_blocks": [
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 10,
+          "source_end_line": 10,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "cookie_banner",
+          "source_start_line": 105,
+          "source_end_line": 111,
+          "text": "Du bestemmer over dine data\n\nDenne hjemmeside benytter cookies fra Google for at kunne vise et interaktivt kort over uddannelsesstederne. Google Maps indlæses kun med dit samtykke. Vælger du \"Accepter alle\", giver du samtykke til at Google må gemme oplysninger om dit besøg.\n\n[Læs mere om cookies](https://www.su.dk/cookies)\n\nAccepter alleAfvis alle\n"
+        },
+        {
+          "rule": "search_footer",
+          "source_start_line": 113,
+          "source_end_line": 123,
+          "text": "SøgSøg\n\nRyd\n\nVis kun eksakte resultater\n\nAlleSiderNyhederPublikationerPDF'er\n\nSortering efter relevansSortering efter dato\n\nLoad More"
+        }
+      ],
+      "retained_image_count": 0
+    },
+    {
+      "filename": "www.su.dk_handicaptillaeg_saadan-soeger-du-handicaptillaeg.md",
+      "source_sha256": "003878ed95c916f373a2f0e931bdb66c24c5033bb6b72113c09f5bfb8fa940a3",
+      "cleaned_sha256": "f064360d07381a35fd84c29a840432819efeae09f4efe8c8e87fb68aa032e35b",
+      "raw_whitespace_words": 1165,
+      "cleaned_whitespace_words": 1098,
+      "removed_blocks": [
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 49,
+          "source_end_line": 49,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "cookie_banner",
+          "source_start_line": 114,
+          "source_end_line": 120,
+          "text": "Du bestemmer over dine data\n\nDenne hjemmeside benytter cookies fra Google for at kunne vise et interaktivt kort over uddannelsesstederne. Google Maps indlæses kun med dit samtykke. Vælger du \"Accepter alle\", giver du samtykke til at Google må gemme oplysninger om dit besøg.\n\n[Læs mere om cookies](https://www.su.dk/cookies)\n\nAccepter alleAfvis alle\n"
+        },
+        {
+          "rule": "search_footer",
+          "source_start_line": 122,
+          "source_end_line": 132,
+          "text": "SøgSøg\n\nRyd\n\nVis kun eksakte resultater\n\nAlleSiderNyhederPublikationerPDF'er\n\nSortering efter relevansSortering efter dato\n\nLoad More"
+        }
+      ],
+      "retained_image_count": 0
+    },
+    {
+      "filename": "www.su.dk_handicaptillaeg_saadan-vurderer-vi-ansoegninger-om-handicaptillaeg.md",
+      "source_sha256": "035fb98dfd07e181e98d614843643fcc2ce06f3df19754d4ff138e7e4453ff25",
+      "cleaned_sha256": "c564fc40a743c8b7881496919bd041f7027fc9a4f5524ba163646035391f3ab1",
+      "raw_whitespace_words": 1531,
+      "cleaned_whitespace_words": 1234,
+      "removed_blocks": [
+        {
+          "rule": "video_player",
+          "source_start_line": 20,
+          "source_end_line": 77,
+          "text": "Video Player is loading.\n\nPlay Video\n\nPlaySkip BackwardSkip Forward\n\nMute\n\nCurrent Time 0:00\n\n/\n\nDuration -:-\n\nLoaded: 0%\n\nStream Type LIVE\n\nSeek to live, currently behind liveLIVE\n\nRemaining Time -0:00\n\n1x\n\nPlayback Rate\n\nChapters\n\n- Chapters\n\nDescriptions\n\n- descriptions off, selected\n\nSubtitles\n\n- subtitles settings, opens subtitles settings dialog\n- subtitles off, selected\n\nAudio Track\n\nPicture-in-PictureFullscreen\n\nThis is a modal window.\n\nThe media could not be loaded, either because the server or network failed or because the format is not supported.\n\nBeginning of dialog window. Escape will cancel and close the window.\n\nTextColorWhiteBlackRedGreenBlueYellowMagentaCyanOpacityOpaqueSemi-TransparentText BackgroundColorBlackWhiteRedGreenBlueYellowMagentaCyanOpacityOpaqueSemi-TransparentTransparentCaption Area BackgroundColorBlackWhiteRedGreenBlueYellowMagentaCyanOpacityTransparentSemi-TransparentOpaque\n\nFont Size50%75%100%125%150%175%200%300%400%Text Edge StyleNoneRaisedDepressedUniformDrop shadowFont FamilyProportional Sans-SerifMonospace Sans-SerifProportional SerifMonospace SerifCasualScriptSmall Caps\n\nResetDone\n\nClose Modal Dialog\n\nEnd of dialog window.\n"
+        },
+        {
+          "rule": "video_player",
+          "source_start_line": 81,
+          "source_end_line": 138,
+          "text": "Video Player is loading.\n\nPlay Video\n\nPlaySkip BackwardSkip Forward\n\nMute\n\nCurrent Time 0:00\n\n/\n\nDuration -:-\n\nLoaded: 0%\n\nStream Type LIVE\n\nSeek to live, currently behind liveLIVE\n\nRemaining Time -0:00\n\n1x\n\nPlayback Rate\n\nChapters\n\n- Chapters\n\nDescriptions\n\n- descriptions off, selected\n\nSubtitles\n\n- subtitles settings, opens subtitles settings dialog\n- subtitles off, selected\n\nAudio Track\n\nPicture-in-PictureFullscreen\n\nThis is a modal window.\n\nThe media could not be loaded, either because the server or network failed or because the format is not supported.\n\nBeginning of dialog window. Escape will cancel and close the window.\n\nTextColorWhiteBlackRedGreenBlueYellowMagentaCyanOpacityOpaqueSemi-TransparentText BackgroundColorBlackWhiteRedGreenBlueYellowMagentaCyanOpacityOpaqueSemi-TransparentTransparentCaption Area BackgroundColorBlackWhiteRedGreenBlueYellowMagentaCyanOpacityTransparentSemi-TransparentOpaque\n\nFont Size50%75%100%125%150%175%200%300%400%Text Edge StyleNoneRaisedDepressedUniformDrop shadowFont FamilyProportional Sans-SerifMonospace Sans-SerifProportional SerifMonospace SerifCasualScriptSmall Caps\n\nResetDone\n\nClose Modal Dialog\n\nEnd of dialog window.\n"
+        },
+        {
+          "rule": "isolated_ui",
+          "source_start_line": 150,
+          "source_end_line": 150,
+          "text": "Fold alle ud\n"
+        },
+        {
+          "rule": "cookie_banner",
+          "source_start_line": 236,
+          "source_end_line": 242,
+          "text": "Du bestemmer over dine data\n\nDenne hjemmeside benytter cookies fra Google for at kunne vise et interaktivt kort over uddannelsesstederne. Google Maps indlæses kun med dit samtykke. Vælger du \"Accepter alle\", giver du samtykke til at Google må gemme oplysninger om dit besøg.\n\n[Læs mere om cookies](https://www.su.dk/cookies)\n\nAccepter alleAfvis alle\n"
+        },
+        {
+          "rule": "search_footer",
+          "source_start_line": 244,
+          "source_end_line": 254,
+          "text": "SøgSøg\n\nRyd\n\nVis kun eksakte resultater\n\nAlleSiderNyhederPublikationerPDF'er\n\nSortering efter relevansSortering efter dato\n\nLoad More"
+        }
+      ],
+      "retained_image_count": 0
+    },
+    {
+      "filename": "www.su.dk_handicaptillaeg_status-paa-behandling-af-sager-handicaptillaeg.md",
+      "source_sha256": "bf0ec976d2d009b95e5c54dc0dcade922b030199268bc1743ac0ee028e2ea117",
+      "cleaned_sha256": "4acf80e32d6ada012c27755faae7ef90fba3fddbf8cff397ce8a5385ef9e06a6",
+      "raw_whitespace_words": 1220,
+      "cleaned_whitespace_words": 1156,
+      "removed_blocks": [
+        {
+          "rule": "cookie_banner",
+          "source_start_line": 137,
+          "source_end_line": 143,
+          "text": "Du bestemmer over dine data\n\nDenne hjemmeside benytter cookies fra Google for at kunne vise et interaktivt kort over uddannelsesstederne. Google Maps indlæses kun med dit samtykke. Vælger du \"Accepter alle\", giver du samtykke til at Google må gemme oplysninger om dit besøg.\n\n[Læs mere om cookies](https://www.su.dk/cookies)\n\nAccepter alleAfvis alle\n"
+        },
+        {
+          "rule": "search_footer",
+          "source_start_line": 145,
+          "source_end_line": 155,
+          "text": "SøgSøg\n\nRyd\n\nVis kun eksakte resultater\n\nAlleSiderNyhederPublikationerPDF'er\n\nSortering efter relevansSortering efter dato\n\nLoad More"
+        }
+      ],
+      "retained_image_count": 0
+    },
+    {
+      "filename": "www.su.dk_handicaptillaeg_udbetaling-af-handicaptillaeg.md",
+      "source_sha256": "ef509257bc8ec1c356dff7f78245037d381121273db657ecb22179eddb5c4cc3",
+      "cleaned_sha256": "574ed126c2bc85d719d5e39d276521e98f0325bbd374b6d237a9749a4ead3a4e",
+      "raw_whitespace_words": 419,
+      "cleaned_whitespace_words": 355,
+      "removed_blocks": [
+        {
+          "rule": "cookie_banner",
+          "source_start_line": 34,
+          "source_end_line": 40,
+          "text": "Du bestemmer over dine data\n\nDenne hjemmeside benytter cookies fra Google for at kunne vise et interaktivt kort over uddannelsesstederne. Google Maps indlæses kun med dit samtykke. Vælger du \"Accepter alle\", giver du samtykke til at Google må gemme oplysninger om dit besøg.\n\n[Læs mere om cookies](https://www.su.dk/cookies)\n\nAccepter alleAfvis alle\n"
+        },
+        {
+          "rule": "search_footer",
+          "source_start_line": 42,
+          "source_end_line": 52,
+          "text": "SøgSøg\n\nRyd\n\nVis kun eksakte resultater\n\nAlleSiderNyhederPublikationerPDF'er\n\nSortering efter relevansSortering efter dato\n\nLoad More"
+        }
+      ],
+      "retained_image_count": 0
+    }
+  ]
+}

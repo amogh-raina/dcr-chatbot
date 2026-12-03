@@ -1,0 +1,9 @@
+# OpenRouter models
+
+The supported release uses OpenRouter for generation, Decisions and API embeddings. Configure `OPENROUTER_API_KEY` privately as shown in [`.env.example`](../../.env.example). Model and provider choices belong in [config/release.json](../../config/release.json), not environment switches. The old direct-OpenAI setup and role override variables are not release configuration; validated startup rejects retired behavioral settings.
+
+The current configuration selects `openai/gpt-6-luna` through provider `openai` for structured generation, with reasoning disabled, and `openai/gpt-6-luna-decisions` for Decisions. Provider fallbacks are disabled. Public metadata checks, local schema/semantic validation, bounded attempts and total deadlines apply. Reported positive reasoning usage is rejected under the off policy; absent usage metadata does not prove that a provider used no internal reasoning. No reasoning bodies are retained intentionally.
+
+Embeddings use `qwen/qwen3-embedding-8b`, pinned to `deepinfra/us`, with the canonical response identity and vector configuration checked by the encoder. Changing vector configuration requires a complete rebuild; unchanged question texts can reuse vectors within a matching configuration. See [knowledge maintenance](../../faq_search/README.md).
+
+Calls record available sanitized model, route, usage and failure metadata. Raw interaction logging is disabled in the supported release. Provider/model changes require explicit live evaluation with fictional inputs and a new configuration manifest. Historical model comparisons remain evidence, not selectable deployment modes. See [conversation recovery](CONVERSATION.md), [evaluation instructions](../../evals/README.md), and [current release evidence](../../evals/results/release/2026-12-03-remodel/REPORT.md).

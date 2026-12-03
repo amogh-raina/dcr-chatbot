@@ -1,0 +1,68 @@
+name: Private pilot release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bundle_uri:
+        description: S3 URI of the prepared knowledge bundle tar
+        required: true
+      bundle_sha256:
+        description: SHA-256 of the bundle tar
+        required: true
+      app_runtime_parameter_version:
+        description: Optional pinned app SecureString version override
+        required: false
+      retrieval_runtime_parameter_version:
+        description: Optional pinned retrieval SecureString version override
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: private-pilot-release
+  cancel-in-progress: false
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+  deploy:
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      REPOSITORY: ${{ vars.ECR_REPOSITORY_URI }}
+      BUCKET: ${{ vars.RELEASE_BUCKET }}
+      INSTANCE_ID: ${{ vars.INSTANCE_ID }}
+      APP_RUNTIME_PARAMETER_NAME: ${{ vars.APP_RUNTIME_PARAMETER_NAME }}
+      APP_RUNTIME_PARAMETER_VERSION: ${{ inputs.app_runtime_parameter_version || vars.APP_RUNTIME_PARAMETER_VERSION }}
+      RETRIEVAL_RUNTIME_PARAMETER_NAME: ${{ vars.RETRIEVAL_RUNTIME_PARAMETER_NAME }}
+      RETRIEVAL_RUNTIME_PARAMETER_VERSION: ${{ inputs.retrieval_runtime_parameter_version || vars.RETRIEVAL_RUNTIME_PARAMETER_VERSION }}
+      BUNDLE_URI: ${{ inputs.bundle_uri || vars.KNOWLEDGE_BUNDLE_URI }}
+      BUNDLE_SHA: ${{ inputs.bundle_sha256 || vars.KNOWLEDGE_BUNDLE_SHA256 }}
+      AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify deployment settings
+        shell: bash
+        run: |
+          required=(REPOSITORY BUCKET INSTANCE_ID APP_RUNTIME_PARAMETER_NAME APP_RUNTIME_PARAMETER_VERSION RETRIEVAL_RUNTIME_PARAMETER_NAME RETRIEVAL_RUNTIME_PARAMETER_VERSION BUNDLE_URI BUNDLE_SHA AWS_DEPLOY_ROLE_ARN)
+          for setting in "${required[@]}"; do
+            if [[ -z "${!setting}" ]]; then
+              echo "::error::Missing production environment setting: $setting"
+              exit 1
+            fi
+          done
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_DEPLOY_ROLE_ARN }}
+          role-duration-seconds: 7200
+          aws-region: eu-north-1
+      - name: Build immutable images and deploy
+        run: bash deploy/publish.sh

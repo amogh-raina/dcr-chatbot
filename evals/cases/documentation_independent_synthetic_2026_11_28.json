@@ -1,0 +1,22 @@
+{
+  "description": "Fictional questions written independently of the earlier probe wording after candidate variants were known; provisional candidate labels only. No applicant or research data.",
+  "review_status": "draft_needs_human_review",
+  "cases": [
+    {"id":"n01","query":"Which medical papers must be included from the outset?","candidate_id":"FAQ_21"},
+    {"id":"n02","query":"Hvilke dokumenter er nødvendige ved ansøgningens start?","candidate_id":"FAQ_21"},
+    {"id":"n03","query":"What should the clinician's records say about how my condition affects daily activities?","candidate_id":"FAQ_23"},
+    {"id":"n04","query":"Skal journalen beskrive behandling og daglig funktion?","candidate_id":"FAQ_23"},
+    {"id":"n05","query":"Are older notes still useful if there is nothing newer?","candidate_id":"FAQ_P04"},
+    {"id":"n06","query":"Er det et problem at seneste journal er fra for flere år siden?","candidate_id":"FAQ_P04"},
+    {"id":"n07","query":"Does a written account of my experiences take the place of a medical record?","candidate_id":"FAQ_P05"},
+    {"id":"n08","query":"Er min egen beskrivelse nok uden dokumentation fra lægen?","candidate_id":"FAQ_P05"},
+    {"id":"n09","query":"May unrelated private details be blacked out in a clinical record?","candidate_id":"FAQ_P06"},
+    {"id":"n10","query":"Kan jeg skjule uvedkommende oplysninger i mine lægepapirer?","candidate_id":"FAQ_P06"},
+    {"id":"n11","query":"Can the authority contact a hospital for extra evidence after receiving my application?","candidate_id":"FAQ_27"},
+    {"id":"n12","query":"Må myndigheden indhente flere oplysninger fra en behandler?","candidate_id":"FAQ_27"},
+    {"id":"u01","query":"Can I purchase a faster decision?","candidate_id":null},
+    {"id":"u02","query":"Kan jeg betale for at få en hurtigere afgørelse?","candidate_id":null},
+    {"id":"u03","query":"Can you access my case and tell me my decision date?","candidate_id":null},
+    {"id":"u04","query":"Does my specific doctor's letter guarantee I will be approved?","candidate_id":null}
+  ]
+}

@@ -1,0 +1,20 @@
+# Fixed calibration and held-out live review, 1 December 2026
+
+The runtime source and V3 settings were frozen before these twelve fictional conversations. Calibration ran first, then held-out cases. No prompt, threshold, runtime source or candidate count was changed in response to held-out outcomes. Runtime-source hashes are retained in [the fixed review manifest](conversation_redesign_fixed_review_manifest_2026-12-01.json) and were checked unchanged after execution. This small selected review is not an independently validated benchmark or a production acceptance result.
+
+Both stages used app 8085, live DCR graph `2014118@a24d226a7084`, the existing authenticated effect, the existing encoder/index, ten internal candidates, guard off, `gpt-6-luna`, and the configured 15-second model-call timeout. Catalogue/index versions matched the live matrix and V3 integration reports. All captures include actual-process diagnostics; local evaluator settings are not substituted for running configuration.
+
+| Stage | Independent conversations | Observed outcomes | Help form evidence |
+|---|---:|---|---|
+| Calibration | 6 across four selected families | English residual-symptoms question requested scope clarification; Danish commute question showed mapped FAQ_19; four English/Danish unrelated requests were out of scope. | All three Help conversations retained the field and identical fresh DCR application-marking hashes. |
+| Held out | 6 across four selected families | English gymnasium question showed mapped FAQ_06; Danish permanent-impairment question offered labelled related information; four English/Danish unrelated requests were out of scope. | All three Help conversations retained the field and identical fresh DCR application-marking hashes. |
+
+The calibration scope clarification was not continued in this fixed single-turn fixture, so its final-answer outcome is inconclusive. The held-out Danish target FAQ_08 was absent from the ten retrieved candidates. The checker did not label a different answer as direct. That observed miss was reported and was not used to tune the interpreter, retrieval or answerability prompt. A related offer is not counted as reaching the provisionally expected answer. Execution status `complete` is not an accuracy grade.
+
+The eight unrelated requests all took the out-of-scope/no-search path in the current language. No service-unavailable outcome occurred in this small post-fix batch. This does not establish service reliability.
+
+Calibration recorded eight model calls: seven Responses calls with 9,066 input and 1,401 output tokens (10,467 total), plus one existing Help determination-picker call without token usage. Held out recorded eight Responses calls with 10,356 input and 1,650 output tokens (12,006 total). These are observed token counts; monetary cost was not calculated, and the missing picker usage prevents a complete calibration cost total.
+
+Raw fictional captures: `/tmp/redesign-fixed-review-0.json` through `-3.json`. The immutable case IDs, stage order and runtime source hashes are in the review manifest. Request latencies ranged from 4.42–15.48 seconds for calibration and 6.50–21.30 seconds for held out; these sequential small samples overlap other development activity and are not a production latency benchmark. Data remains provisional and templated; Danish wording and policy accuracy need independent review. These results support retaining V3 as a separate experiment and do not support promoting it to the demo default.
+
+After this frozen batch, an independent development continuation found a Help prompt-key error when a new typed question arrived while an ordinary FAQ offer remained visible. The fix and its two boundary regressions were evaluated separately in the guard replay. A subsequent local-validation hardening makes malformed answerability output unavailable; it does not change the prompt or valid model output. These later changes were not derived from held-out failures. The hashes in this report identify the originally evaluated runtime; do not describe this small single-turn batch as validation of every final continuation path.

@@ -12,7 +12,7 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
-from dcrai import paths
+from dcrai import paths, reliability
 from dcrai.observability.redaction import redact
 import dcrai.observability.turn_trace as turn_trace
 
@@ -22,6 +22,20 @@ import dcrai.observability.turn_trace as turn_trace
 # user interaction: refresh, execute, refresh again, ...) keep the TCP/TLS
 # connection alive instead of renegotiating it every time.
 _session = requests.Session()
+
+
+def _request(method, url, **kwargs):
+    """Use the request-local absolute budget only for reliability-enabled turns."""
+    if reliability.active():
+        reliability.ensure_active('dcr_request')
+        return reliability.request(method, url, body_limit=reliability.DCR_BODY_LIMIT,
+                                   stage='dcr_request', **kwargs)
+    return getattr(_session, method.lower())(url, **kwargs)
+
+
+def _check_deadline(stage='dcr_response'):
+    if reliability.active():
+        reliability.ensure_active(stage)
 
 
 def _auth_headers(state: Dict[str, Any], content_type: Optional[str] = None) -> Dict[str, str]:
@@ -50,10 +64,12 @@ def get_graph(state) -> ET.Element:
     """
     headers = _auth_headers(state, content_type='application/xml')
 
-    response = _session.get(f"{state['root_url']}api/graphs/{state['graph_id']}", headers=headers)
+    response = _request('GET', f"{state['root_url']}api/graphs/{state['graph_id']}", headers=headers)
 
     if response.status_code == 200:
-        return ET.fromstring(response.content)
+        graph = ET.fromstring(response.content)
+        _check_deadline()
+        return graph
     else:
         logging.error(f"Failed to get graph: {response.status_code}")
         return None
@@ -72,13 +88,20 @@ def create_simulation(state) -> int:
     Returns the simulation ID from the X-DCR-simulation-ID header, 0 on failure.
     """
     headers = {**_auth_headers(state), 'Content-Length': '0'}
-    response = _session.post(_sim_url(state), headers=headers, timeout=30)
+    scope = reliability.current()
+    if scope:
+        scope.mark_dcr_write('__create_simulation__')
+    response = _request('POST', _sim_url(state), headers=headers, timeout=30)
     if response.status_code == 201:
+        if scope:
+            scope.confirm_dcr_write()
         simulation_id_str = response.headers.get('X-DCR-simulation-ID')
+        _check_deadline()
         state.pop('event_roles', None)
         return int(simulation_id_str) if simulation_id_str else 0
     logging.error(f"Failed to create simulation: {response.status_code}")
-    logging.error(f"Response body: {response.text[:500]}")
+    if not reliability.active():
+        logging.error(f"Response body: {response.text[:500]}")
     logging.error(f"Request URL: {_sim_url(state)}")
     logging.error(f"Auth headers: X-DCR-AuthToken present: {bool(state.get('api_key'))}, Bearer token present: {bool(state.get('token'))}")
     return 0
@@ -104,7 +127,7 @@ def _prepare_event_payload(state, payload):
     """Bridge XML activity-backed choices when the events API omits their enum."""
     if not isinstance(payload, dict) or not isinstance(payload.get("events"), list):
         return payload
-    from dcrai.chat.faq_runtime import is_faq
+    from dcrai.dcr.choices import is_faq
     if state.get('faq_mode') or is_faq(payload):
         state['faq_mode'] = True
         return payload
@@ -154,6 +177,9 @@ def _prepare_event_payload(state, payload):
         history.append(diagnostic)
         del history[:-20]
         try:
+            from dcrai import registry
+            if registry.get('INTERACTION_LOG') == '0':
+                return payload
             folder = paths.RUNTIME_TRACES
             folder.mkdir(parents=True, exist_ok=True)
             ids = [re.sub(r"[^A-Za-z0-9_-]", "_", str(state.get(k, "unknown")))
@@ -190,20 +216,26 @@ def _enrich_events_from_xml(state, payload):
 
 def _get_event_list(state):
     """GET /api/graphs/{id}/simulation/{simid}/event (raw JSON) or None."""
-    response = _session.get(_sim_url(state, f"/{state['simulation_id']}/event"),
+    response = _request('GET', _sim_url(state, f"/{state['simulation_id']}/event"),
                             headers=_auth_headers(state), timeout=30)
     if response.status_code != 200:
         logging.error(f"Failed to get simulation events: {response.status_code}")
         return None
-    return _remember_roles(state, response.json())
+    data = response.json()
+    _check_deadline()
+    return _remember_roles(state, data)
 
 
 def get_raw_events(state):
     """FAQ boundary: raw simulation JSON, never XML choice hydration."""
-    response = _session.get(_sim_url(state, f"/{state['simulation_id']}/event"),
+    response = _request('GET', _sim_url(state, f"/{state['simulation_id']}/event"),
                             headers=_auth_headers(state), timeout=30)
     response.raise_for_status()
-    return _enrich_events_from_xml(state, _remember_roles(state, response.json()))
+    data = response.json()
+    _check_deadline()
+    payload = _enrich_events_from_xml(state, _remember_roles(state, data))
+    _check_deadline()
+    return payload
 
 
 def execute_raw_event(state, event_id, value, comment='', role=None):
@@ -217,8 +249,13 @@ def execute_raw_event(state, event_id, value, comment='', role=None):
     if role:
         body['role'] = role
     started, at = time.monotonic(), datetime.now(timezone.utc).astimezone().isoformat(timespec='milliseconds')
+    scope = reliability.current()
+    if scope:
+        before = next((event for event in (state.get('simulation_state') or {}).get('events', [])
+                       if event.get('id') == event_id), None)
+        scope.mark_dcr_write(event_id, value, before)
     try:
-        response = _session.post(
+        response = _request('POST',
             _sim_url(state, f"/{state['simulation_id']}/event"),
             headers=_auth_headers(state, content_type='application/json'),
             json=body, timeout=60)
@@ -226,7 +263,13 @@ def execute_raw_event(state, event_id, value, comment='', role=None):
         _trace_event(event_id, value, comment, False, at, started)
         raise
     if response.status_code != 204:
-        logging.error(f"Failed to execute {event_id}: {response.status_code} {response.text[:300]}")
+        if reliability.active():
+            logging.error('DCR execution failed status=%s', response.status_code)
+        else:
+            logging.error(f"Failed to execute {event_id}: {response.status_code} {response.text[:300]}")
+    elif scope:
+        scope.confirm_dcr_write()
+    _check_deadline('dcr_write_response')
     _trace_event(event_id, value, comment, response.status_code == 204, at, started)
     return response.status_code == 204
 

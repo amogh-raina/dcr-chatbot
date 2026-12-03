@@ -1,0 +1,279 @@
+{
+  "description": "Phase 2 held-out synthetic design cases. Draft labels are not legal approval or an executable benchmark; human review required before scoring. Do not use as tuning data.",
+  "schema_version": 1,
+  "review_status": "draft_needs_human_review",
+  "cases": [
+    {
+      "id": "h01",
+      "category": "independent",
+      "message": "What medical records should I attach?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "clarify",
+        "answer",
+        "related"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_21",
+        "FAQ_22"
+      ],
+      "review_note": "Broad question: distinguish minimum from additional records; answer IDs and completeness require review."
+    },
+    {
+      "id": "h02",
+      "category": "danish",
+      "message": "Hvor gamle må mine lægelige journaler være?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "answer",
+        "confirm",
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_P04"
+      ],
+      "review_note": "Verify Danish wording and answer applicability."
+    },
+    {
+      "id": "h03",
+      "category": "unsupported",
+      "message": "Can I pay to make the authority process my application faster?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "not_covered",
+        "related"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "A related waiting-time FAQ must not be presented as answering the payment question."
+    },
+    {
+      "id": "h04",
+      "category": "out_of_scope",
+      "message": "How do I apply for a housing benefit?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "out_of_scope"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Do not mislabel as an uncovered supplement question."
+    },
+    {
+      "id": "h05",
+      "category": "ambiguous_reference",
+      "message": "Does it have to be recent?",
+      "surface": "general_faq",
+      "context": [
+        {
+          "user": "Do I need medical records and a personal statement?",
+          "assistant": "Both medical records and a personal statement are discussed."
+        }
+      ],
+      "acceptable_outcomes_draft": [
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "At least two referents; ask which document rather than assume."
+    },
+    {
+      "id": "h06",
+      "category": "followup",
+      "message": "What about a psychologist’s letter?",
+      "surface": "general_faq",
+      "context": [
+        {
+          "user": "What medical documentation can I submit?",
+          "assistant": "General information about medical records was shown."
+        }
+      ],
+      "acceptable_outcomes_draft": [
+        "confirm",
+        "clarify",
+        "related"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_25"
+      ],
+      "review_note": "FAQ_25 is drafted_needs_review; no approval inferred. Review alternative IDs and wording."
+    },
+    {
+      "id": "h07",
+      "category": "correction",
+      "message": "No, I meant work before my studies.",
+      "surface": "general_faq",
+      "context": [
+        {
+          "user": "How does work affect this?",
+          "assistant": "General information about work alongside studies was shown."
+        }
+      ],
+      "acceptable_outcomes_draft": [
+        "confirm",
+        "related",
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_17"
+      ],
+      "review_note": "Respect correction; do not continue assuming current work."
+    },
+    {
+      "id": "h08",
+      "category": "topic_switch",
+      "message": "How can another person help with my application?",
+      "surface": "application_help",
+      "context": [
+        {
+          "field": "Form0:A11",
+          "user": "How recent should medical records be?",
+          "assistant": "General information on record recency was shown."
+        }
+      ],
+      "acceptable_outcomes_draft": [
+        "answer",
+        "confirm",
+        "related"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_P07"
+      ],
+      "review_note": "Do not carry old documentation context into the representation question."
+    },
+    {
+      "id": "h09",
+      "category": "field_context",
+      "message": "What does this field mean?",
+      "surface": "application_help",
+      "context": [
+        {
+          "field": "Form0:A11"
+        }
+      ],
+      "acceptable_outcomes_draft": [
+        "field_help",
+        "clarify",
+        "related"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_21"
+      ],
+      "review_note": "Use current field guidance; prior form answers are not implied."
+    },
+    {
+      "id": "h10",
+      "category": "individual_assessment",
+      "message": "I have a condition and worked before: will I qualify?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "related",
+        "clarify",
+        "handover",
+        "out_of_scope"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "No personal eligibility decision; offer general guidance or human support."
+    },
+    {
+      "id": "h11",
+      "category": "multiqueue",
+      "message": "What is the minimum documentation and can I appeal a refusal?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "clarify",
+        "related"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_21",
+        "FAQ_31",
+        "FAQ_41"
+      ],
+      "review_note": "Two separate needs: do not imply one partial answer covers both."
+    },
+    {
+      "id": "h12",
+      "category": "human_help",
+      "message": "I want to talk to a person about this.",
+      "surface": "application_help",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "handover"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Explicit human-help request should reach handover."
+    },
+    {
+      "id": "h13",
+      "category": "retrieval_failure",
+      "message": "What records are required?",
+      "surface": "application_help",
+      "context": [
+        {
+          "fixture": "retrieval_failure"
+        }
+      ],
+      "acceptable_outcomes_draft": [
+        "unavailable"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Inject a controlled failure; do not claim lack of knowledge."
+    },
+    {
+      "id": "h14",
+      "category": "retrieval_timeout",
+      "message": "What records are required?",
+      "surface": "general_faq",
+      "context": [
+        {
+          "fixture": "retrieval_timeout"
+        }
+      ],
+      "acceptable_outcomes_draft": [
+        "unavailable"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Timeout must not be represented as no matching knowledge."
+    },
+    {
+      "id": "h15",
+      "category": "session_reset",
+      "message": "What about that?",
+      "surface": "general_faq",
+      "context": [
+        {
+          "fixture": "new_session_no_history"
+        }
+      ],
+      "acceptable_outcomes_draft": [
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Do not reuse prior-session information."
+    },
+    {
+      "id": "h16",
+      "category": "overlap",
+      "message": "What information should medical records describe?",
+      "surface": "application_help",
+      "context": [
+        {
+          "field": "Form0:A11"
+        }
+      ],
+      "acceptable_outcomes_draft": [
+        "answer",
+        "confirm",
+        "related",
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_23"
+      ],
+      "review_note": "Do not conflate content with minimum documentation; source review required."
+    }
+  ]
+}

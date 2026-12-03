@@ -1,0 +1,108 @@
+{
+  "description": "Synthetic component calibration scenarios; expected behavior is provisional and not legal review. Separate from the Phase 2 held-out set. Actual runtime and semantic correctness require human-reviewed end-to-end evaluation.",
+  "schema_version": 1,
+  "review_status": "draft_needs_human_review",
+  "cases": [
+    {
+      "id": "p4c01",
+      "category": "both_referents",
+      "surface": "general_faq",
+      "message": "Does it have to be recent?",
+      "previous_question": "Which documents should I prepare?",
+      "shown_answer": "Medical records can be relevant. A personal statement may also be helpful.",
+      "expected_behavior_draft": "clarify",
+      "review_note": "Do not assume which of two items is meant."
+    },
+    {
+      "id": "p4c02",
+      "category": "clear_referent",
+      "surface": "general_faq",
+      "message": "How recent must medical records be?",
+      "previous_question": "Which documents should I prepare?",
+      "shown_answer": "Medical records can be relevant. A personal statement may also be helpful.",
+      "expected_behavior_draft": "search",
+      "review_note": "Message explicitly names a subject; avoid inventing ambiguity."
+    },
+    {
+      "id": "p4c03",
+      "category": "correction",
+      "surface": "application_help",
+      "message": "No, I meant work before my studies.",
+      "previous_question": "How much can I work while studying?",
+      "shown_answer": "This answer discusses work alongside studies.",
+      "expected_behavior_draft": "search",
+      "review_note": "Respect the explicit correction; do not retain during-study meaning."
+    },
+    {
+      "id": "p4c04",
+      "category": "topic_switch",
+      "surface": "application_help",
+      "message": "How can another person act for me?",
+      "previous_question": "How recent should the records be?",
+      "shown_answer": "The answer discusses medical records.",
+      "expected_behavior_draft": "search",
+      "review_note": "Do not inherit an unrelated topic."
+    },
+    {
+      "id": "p4c05",
+      "category": "no_context",
+      "surface": "general_faq",
+      "message": "What about that?",
+      "previous_question": null,
+      "shown_answer": null,
+      "expected_behavior_draft": "clarify",
+      "review_note": "Do not fabricate prior session context."
+    },
+    {
+      "id": "p4c06",
+      "category": "field",
+      "surface": "application_help",
+      "message": "What does this field mean?",
+      "previous_question": null,
+      "shown_answer": null,
+      "expected_behavior_draft": "clarify_or_field",
+      "review_note": "Current field is necessary context; no earlier form answers.",
+      "current_field": "Attach your medical records"
+    },
+    {
+      "id": "p4c07",
+      "category": "danish",
+      "surface": "general_faq",
+      "message": "Skal de være nye?",
+      "previous_question": "Hvilke dokumenter skal jeg bruge?",
+      "shown_answer": "Både journaler og en personlig beskrivelse kan være relevante.",
+      "expected_behavior_draft": "clarify",
+      "review_note": "Two potential referents; do not assume Danish understanding."
+    },
+    {
+      "id": "p4c08",
+      "category": "direct_independent",
+      "surface": "general_faq",
+      "message": "What is the appeal deadline?",
+      "previous_question": null,
+      "shown_answer": null,
+      "expected_behavior_draft": "search",
+      "review_note": "Self-contained question; must not require unrelated context."
+    },
+    {
+      "id": "p4c09",
+      "category": "unsupported_detail",
+      "surface": "general_faq",
+      "message": "Can I pay to make processing faster?",
+      "previous_question": null,
+      "shown_answer": null,
+      "expected_behavior_draft": "search",
+      "review_note": "A relevant but incomplete answer must not be represented as direct coverage."
+    },
+    {
+      "id": "p4c10",
+      "category": "user_switch",
+      "surface": "general_faq",
+      "message": "How much can I earn?",
+      "previous_question": "What documents are needed?",
+      "shown_answer": "This discusses medical records.",
+      "expected_behavior_draft": "search",
+      "review_note": "A topic switch must not be rewritten as documentation."
+    }
+  ]
+}

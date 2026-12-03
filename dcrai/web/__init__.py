@@ -1,0 +1,1 @@
+"""Supported demo web application."""

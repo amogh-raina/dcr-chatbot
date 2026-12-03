@@ -1,0 +1,14 @@
+{
+  "first_install": "passed",
+  "failed_update_rollback": "passed",
+  "container_restart": "passed",
+  "five_concurrent_authenticated_reads": [
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "knowledge_manifest_sha256": "cdd86d0f8adf64688f92c12e4588d120ec2a91e2b815fc665b4a2b0d34b31ce5",
+  "scope": "Real local Docker/controller; AWS artifacts/credentials/registry refs mocked; no model or DCR calls"
+}

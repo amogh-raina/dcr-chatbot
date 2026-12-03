@@ -11,7 +11,8 @@ from unittest.mock import patch
 import dcrai.application.application_runtime as app
 import dcrai.llm.retrieval_llm as llm
 import dcrai.chat.retrieval_runtime as rt
-from tests.test_retrieval_runtime import FakeDCR, SEL, TurnFake, clarify, patch_tiers, single
+from tests.test_retrieval_runtime import FakeDCR, SEL, TurnFake, candidate, clarify, interpret_new_question, patch_tiers, single, transported
+from tests.test_conversation_v3 import proposal
 
 QUESTION = 'Will they refuse me without looking at my case?'
 
@@ -19,17 +20,15 @@ QUESTION = 'Will they refuse me without looking at my case?'
 class ApplicationFAQTests(unittest.TestCase):
     def setUp(self):
         self.dcr = FakeDCR()
+        self.dcr.mock_catalogue(self)
+        self.interpreter = patch.object(llm, '_structured', side_effect=lambda *a, **k: k['validator'](proposal())).start()
         # The application session: Form0 open, the email field is the one question on screen.
         self.dcr.events['Form0:Email'].update(included=True, enabled=True)
         self.state = {'graph_id': 1, 'simulation_id': 2}
         patch.object(rt.repo, 'get_raw_events', side_effect=self.dcr.read).start()
         patch.object(rt.repo, 'execute_raw_event', side_effect=self.dcr.execute).start()
-        patch.object(llm, 'decisions_enabled', return_value=False).start()
-        self.relevant = patch.object(llm, 'relevant', side_effect=lambda m, c, **k: [x['id'] for x in c]).start()
-        self.tiers, _ = patch_tiers()
-        self.triage = patch.object(llm, 'triage', return_value=dict(
-            value='1', reply_value=None, search_query=None, reason='application help: a question')).start()
-        self.route = patch.object(llm, 'route').start()
+        patch.object(llm, 'pick_followup_decisions', return_value=None).start()
+        self.tiers, self.relevant = patch_tiers()
         self.addCleanup(patch.stopall)
         self.first = app.start(self.state)
 
@@ -58,30 +57,23 @@ class ApplicationFAQTests(unittest.TestCase):
         self.dcr.api = single()
         result = self.ask()
         self.assertTrue(result['answered'])
-        self.assertEqual((result['faq_id'], result['faq_question']), ('FAQ_31', single()['question']))
+        self.assertEqual((result['faq_id'], result['faq_question']), ('FAQ_31', single()[0].canonical_question))
         self.assertEqual(result['faq_response'], '<p>Para one.</p><p>Para two.</p>')
         self.assertNotIn('match_id', result)
-        self.assertEqual(self.dcr.executed[:3], [('FAQ_Triage', '1'), ('FAQ_UserQuestion', QUESTION),
-                                                 ('FAQ_Answered', f"FAQ_31: {single()['question']}")])
-        self.assertEqual(self.dcr.comments['FAQ_Triage'], 'application help: a question')
-        self.assertEqual([v['value'] for v in self.triage.call_args.args[2]], ['1', '5'])   # the panel offers 1 and 5
-        self.route.assert_not_called()
+        self.assertEqual(self.dcr.executed[:3], [('FAQ_Triage', '1'), ('FAQ_UserQuestion', transported(QUESTION)),
+                                                 ('FAQ_Answered', f"FAQ_31: {single()[0].canonical_question}")])
+        self.interpreter.assert_called_once()
 
-    def test_confirm_shows_the_answer_verbatim_and_never_opens_a_determination(self):
-        # FOLLOWUP_SURFACE=chat restores the old behaviour: the panel asks no follow-up either (spec 03, R10).
-        patch.dict('os.environ', {'FOLLOWUP_SURFACE': 'chat'}).start()
-        self.dcr.api = single()
-        result = self.ask()
-        self.assertEqual(result['faq_citation'], '§ 37')
+    def test_related_click_confirmation_shows_the_selected_answer_verbatim(self):
+        self.dcr.api = single('FAQ_21', 'Question FAQ_21?')
+        shown = app.ask(self.state, {'related': 'FAQ_P02'})
+        self.assertEqual(shown['status'], 'faq_confirm')
+        result = app.confirm(self.state, {'match_id': shown['match_id'], 'candidate_key': 'FAQ_21'})
+        self.assertEqual((result['faq_id'], result['faq_response'], result['faq_citation']),
+                         ('FAQ_21', '<p>Para one.</p><p>Para two.</p>', '§ 37'))
         self.assertEqual(result['field']['id'], 'Form0:Email')
-        self.dcr.api = clarify()
-        asked = self.ask()
-        result = app.confirm(self.state, {'match_id': asked['match_id'], 'candidate_key': 'FAQ_21'})
-        self.assertEqual((result['faq_id'], result['faq_response']), ('FAQ_21', '<p>Answer FAQ_21.</p>'))
         self.assertIn(('FAQ_Answered', 'FAQ_21: Question FAQ_21?'), self.dcr.executed)
-        executed = [eid for eid, _ in self.dcr.executed]
-        self.assertNotIn(SEL, executed)
-        self.assertFalse([eid for eid in executed if eid.startswith('Det')])
+        self.interpreter.assert_not_called()
 
     def test_field_answer_still_works_after_a_question(self):
         self.dcr.api = single()
@@ -89,20 +81,18 @@ class ApplicationFAQTests(unittest.TestCase):
         done = app.answer(self.state, {'prompt_id': shown['prompt_id'], 'value': 'a@b.dk'})
         self.assertEqual(done['status'], 'complete')
 
-    def test_lone_survivor_of_clarify_gets_faq_confirm(self):
+    def test_one_checked_answer_from_candidate_pool_is_shown_directly(self):
         self.dcr.api = clarify()
         self.relevant.side_effect = lambda m, c, **k: ['FAQ_21']
         result = self.ask()
-        self.assertEqual((result['status'], result['response']), ('faq_confirm', 'Is this what you are asking?'))
-        self.assertEqual([c['candidate_key'] for c in result['candidates']], ['FAQ_21'])
-        self.assertNotIn('answered', result)
-        self.assertNotIn('FAQ_Answered', [e for e, _ in self.dcr.executed])
-        self.assertEqual(self.state['application_match']['kind'], 'confirm')
+        self.assertTrue(result['answered'])
+        self.assertEqual(result['faq_id'], 'FAQ_21')
+        self.assertNotIn('match_id', result)
+        self.assertIn(('FAQ_Answered', 'FAQ_21: Question FAQ_21?'), self.dcr.executed)
 
     def test_confirm_yes_answers_and_logs_accepted(self):
-        self.dcr.api = clarify()
-        self.relevant.side_effect = lambda m, c, **k: ['FAQ_21']
-        asked = self.ask()
+        self.dcr.api = [candidate('FAQ_21', 'Question FAQ_21?', 'Answer FAQ_21.')]
+        asked = app.ask(self.state, {'related': 'FAQ_P02'})
         with self.logged() as lines:
             result = app.confirm(self.state, {'match_id': asked['match_id'], 'candidate_key': 'FAQ_21'})
         self.assertEqual((result['faq_id'], result['answered']), ('FAQ_21', True))
@@ -112,13 +102,12 @@ class ApplicationFAQTests(unittest.TestCase):
                          ('panel', 'confirm', 'accepted', 'FAQ_21'))
 
     def test_confirm_no_counts_as_miss_and_logs_rejected(self):
-        self.dcr.api = clarify()
-        self.relevant.side_effect = lambda m, c, **k: ['FAQ_21']
+        self.dcr.api = [candidate('FAQ_21', 'Question FAQ_21?', 'Answer FAQ_21.')]
         with self.logged() as lines:
-            first = app.ask(self.state, {'message': 'q1?'})
+            first = app.ask(self.state, {'related': 'FAQ_P02'})
             self.assertEqual(app.confirm(self.state, {'match_id': first['match_id'],
                                                       'candidate_key': 'none'})['status'], 'faq_none')
-            second = app.ask(self.state, {'message': 'q2?'})
+            second = app.ask(self.state, {'related': 'FAQ_P02'})
             result = app.confirm(self.state, {'match_id': second['match_id'], 'candidate_key': 'none'})
         self.assertNotIn('handover', result)      # this graph has no Help_Escalate event
         self.assertTrue(self.state['outcome']['handover_shown'])     # the second miss reached the limit
@@ -126,14 +115,13 @@ class ApplicationFAQTests(unittest.TestCase):
         self.assertNotIn('FAQ_Answered', [e for e, _ in self.dcr.executed])
 
     def test_panel_logs_outcome_and_reaction_without_text(self):
-        self.dcr.api = clarify()
-        self.relevant.side_effect = lambda m, c, **k: ['FAQ_21']
+        self.dcr.api = [candidate('FAQ_21', 'Question FAQ_21?', 'Answer FAQ_21.')]
         with self.logged() as lines:
-            asked = self.ask()
+            asked = app.ask(self.state, {'related': 'FAQ_P02'})
             app.confirm(self.state, {'match_id': asked['match_id'], 'candidate_key': 'FAQ_21'})
         outcome, reaction = lines('faq_outcome')[0], lines('faq_reaction')[0]
         self.assertEqual((outcome['interface'], outcome['outcome'], outcome['outcome_row'], outcome['via']),
-                         ('panel', 'confirm', 6, 'typed'))
+                         ('panel', 'confirm', 6, 'related'))
         self.assertEqual(outcome['faq_ids'], ['FAQ_21'])
         self.assertEqual(reaction['turn'], outcome['turn'])      # the turn of the prompt, not of the reply
         raw = '\n'.join(json.dumps(r) for r in lines('faq_outcome', 'faq_reaction'))
@@ -163,7 +151,7 @@ class ApplicationFAQTests(unittest.TestCase):
         self.dcr.api = single()
         self.tiers.side_effect = llm.LLMError('down')
         result = self.ask()
-        self.assertEqual(result['status'], 'faq_related')
+        self.assertEqual(result['status'], 'faq_unavailable')
         self.assertNotIn('answered', result)
 
     def test_related_offer_of_several_uses_the_plural_text(self):
@@ -188,7 +176,7 @@ class ApplicationFAQTests(unittest.TestCase):
         self.assertEqual(result['response'], 'No FAQ fits.')
 
     def test_no_match_text_comes_from_dcr(self):
-        self.dcr.api = dict(decision='no_match')
+        self.dcr.api = []
         result = self.ask()
         self.assertEqual((result['status'], result['response']), ('faq_no_match', 'No FAQ fits.'))
 
@@ -248,6 +236,8 @@ class HelpPanelContextTests(unittest.TestCase):
     def setUp(self):
         from tests.test_retrieval_runtime import ev
         self.dcr = FakeDCR()
+        self.dcr.mock_catalogue(self)
+        self.interpreter = patch.object(llm, '_structured', side_effect=lambda *a, **k: k['validator'](proposal())).start()
         self.dcr.events['Form0:Email'].update(
             included=True, enabled=True, label='Your email?',
             tags='ApplicationField,Topic:applying_decisions_and_help,HelpFAQ:FAQ_P02,HelpFAQ:FAQ_P07',
@@ -266,21 +256,15 @@ class HelpPanelContextTests(unittest.TestCase):
         self.state = {'graph_id': 1, 'simulation_id': 2}
         patch.object(rt.repo, 'get_raw_events', side_effect=self.dcr.read).start()
         patch.object(rt.repo, 'execute_raw_event', side_effect=execute).start()
-        self.enabled = patch.object(llm, 'decisions_enabled', return_value=False).start()
-        patch.object(llm, 'relevant', side_effect=lambda m, c, **k: [x['id'] for x in c]).start()
-        patch.object(llm, 'relevant_decisions', side_effect=lambda m, c, **k: [x['id'] for x in c]).start()
-        patch_tiers()
-        self.triage = patch.object(llm, 'triage', return_value=dict(
-            value='1', reply_value=None, search_query=None, reason='a question')).start()
-        self.signals = patch.object(llm, 'panel_signals_decisions',
-                                    return_value={'contextual': 0.1, 'distress': 0.1}).start()
-        self.rewrite = patch.object(llm, 'rewrite', return_value='Which email address should I give?').start()
+        patch.object(llm, 'pick_followup_decisions', return_value=None).start()
+        _, self.relevant = patch_tiers()
         self.addCleanup(patch.stopall)
         self.first = app.start(self.state)
         self.dcr.api = single()
 
     def searched(self):
-        return [v for eid, v in self.dcr.executed if eid == 'FAQ_UserQuestion']
+        from faq_search.contract import decode_query
+        return [decode_query(v)[0] for eid, v in self.dcr.executed if eid == 'FAQ_UserQuestion']
 
     def escalations(self):
         return [v for eid, v in self.dcr.executed if eid == 'Help_Escalate']
@@ -292,16 +276,14 @@ class HelpPanelContextTests(unittest.TestCase):
         self.assertEqual([r['id'] for r in card['related']], ['FAQ_P02', 'FAQ_P07'])
         self.assertTrue(all(r['question'] for r in card['related']))
 
-    def test_field_scope_tries_the_typed_words_first_and_composes_only_without_a_linked_faq(self):
-        # FAQ_31 is not linked to the Email field (HelpFAQ FAQ_P02, FAQ_P07): second search with the label.
-        # The composed query is an internal search aid: it is not shown as "Understood as".
+    def test_field_scope_runs_one_search_with_current_field_context(self):
         result = app.ask(self.state, {'message': 'what do I put here?', 'scope': 'field'})
-        self.assertEqual(self.searched(), ['what do I put here?', 'Your email? what do I put here?'])
+        self.assertEqual(self.searched(), ['what do I put here?'])
         self.assertNotIn('searched_for', result)
         self.assertEqual(result['faq_id'], 'FAQ_31')
-        self.assertIn('what do I put here?', self.dcr.comments['FAQ_UserQuestion'])
-        self.signals.assert_not_called()
-        self.rewrite.assert_not_called()
+        payload = self.interpreter.call_args.args[2]['context']
+        self.assertEqual(payload['field']['question'], 'Your email?')
+        self.assertEqual(payload['field']['help'], 'Use a fictional address.')
 
     def test_field_scope_keeps_the_typed_search_when_a_linked_faq_comes_back(self):
         self.dcr.api = single('FAQ_P02', 'How can I follow my case?')
@@ -310,70 +292,31 @@ class HelpPanelContextTests(unittest.TestCase):
         self.assertNotIn('searched_for', result)
         self.assertEqual(result['faq_id'], 'FAQ_P02')
 
-    def test_field_scope_composes_after_a_typed_miss_but_not_when_search_is_down(self):
-        self.dcr.api = dict(decision='no_match')
-        app.ask(self.state, {'message': 'hmm?', 'scope': 'field'})
-        self.assertEqual(len(self.searched()), 2)
-        self.dcr.api = None
-        app.ask(self.state, {'message': 'hmm again?', 'scope': 'field'})
-        self.assertEqual(len(self.searched()), 3)   # unavailable: no second search
-
     def test_unknown_scope_is_refused(self):
         with self.assertRaises(app.ApplicationError):
             app.ask(self.state, {'message': 'x?', 'scope': 'faq', 'faq_id': 'FAQ_21'})
 
     def test_related_click_searches_the_title_as_is_and_answers_it_directly(self):
         self.dcr.api = clarify()
-        self.dcr.api.update(option2_id='FAQ_P02', option2_question=app.faq_titles()['FAQ_P02'])
+        self.dcr.api[1] = candidate('FAQ_P02', app.faq_titles()['FAQ_P02'], 'A fictional answer.')
         result = app.ask(self.state, {'related': 'FAQ_P02'})
         self.assertEqual(self.searched(), [app.faq_titles()['FAQ_P02']])
+        self.interpreter.assert_not_called()
         self.assertNotIn('searched_for', result)
         self.assertEqual((result['faq_id'], result['answered']), ('FAQ_P02', True))
         with self.assertRaises(app.ApplicationError):
             app.ask(self.state, {'related': 'FAQ_00'})
 
-    def test_unscoped_message_is_rewritten_only_when_classified_contextual(self):
-        self.enabled.return_value = True
-        app.ask(self.state, {'message': 'Who can get it?'})
-        self.rewrite.assert_not_called()
-        self.signals.return_value = {'contextual': 0.9, 'distress': 0.1}
-        result = app.ask(self.state, {'message': 'what goes here'})
-        self.assertEqual(self.searched()[-1], 'Which email address should I give?')
-        self.assertEqual(result['searched_for'], 'Which email address should I give?')
-        self.assertIs(self.rewrite.call_args.kwargs['prompt'], llm.PANEL_REWRITE_PROMPT)
-        self.assertEqual(self.rewrite.call_args.args[1]['current_question'], 'Your email?')
-        self.assertEqual(self.rewrite.call_args.args[1]['about_question'], 'Use a fictional address.')
-        self.assertNotIn('answers', self.rewrite.call_args.args[1])
-
-    def test_without_decisions_there_is_no_classifier_and_no_rewrite(self):
-        app.ask(self.state, {'message': 'what goes here'})
-        self.signals.assert_not_called()
-        self.rewrite.assert_not_called()
-        self.assertEqual(self.searched(), ['what goes here'])
-
     def test_person_request_hands_over_without_searching(self):
+        self.interpret_as(intent='handover_request', search_behavior='no_search', resolved_question=None)
         result = app.ask(self.state, {'message': 'Can I talk to a real person please'})
         self.assertEqual(result['status'], 'handover')
         self.assertEqual(result['handover'], {'reason': 1, 'html': '<p>Use the contact options on SU.dk.</p>'})
         self.assertEqual(self.searched(), [])
         self.assertEqual(self.escalations(), ['1'])
 
-    def test_deadline_hands_over_once_and_still_searches(self):
-        first = app.ask(self.state, {'message': 'I missed the appeal deadline, what now?'})
-        self.assertEqual(first['handover']['reason'], 3)
-        self.assertEqual(len(self.searched()), 1)
-        second = app.ask(self.state, {'message': 'Is the appeal deadline 4 weeks?'})
-        self.assertNotIn('handover', second)
-        self.assertEqual(self.escalations(), ['3'])
-
-    def test_distress_classifier_hands_over(self):
-        self.enabled.return_value = True
-        self.signals.return_value = {'contextual': 0.1, 'distress': 0.85}
-        result = app.ask(self.state, {'message': 'nothing works and I am so stressed about this'})
-        self.assertEqual(result['handover']['reason'], 4)
-
     def test_two_misses_hand_over_and_an_answer_resets_the_count(self):
-        self.dcr.api = dict(decision='no_match')
+        self.dcr.api = []
         self.assertNotIn('handover', app.ask(self.state, {'message': 'xyz?'}))
         self.assertEqual(app.ask(self.state, {'message': 'abc?'})['handover']['reason'], 2)
         self.dcr.api = single()
@@ -404,111 +347,23 @@ class HelpPanelContextTests(unittest.TestCase):
         self.assertEqual(app.application_marking(self.dcr.read(self.state)), before)
         self.assertEqual(self.escalations(), ['1', '1'])
 
-    def test_field_scope_keeps_an_unlinked_typed_result_when_the_composed_search_finds_nothing(self):
-        answers = iter([clarify(), dict(decision='no_match')])
-        original = self.dcr.execute
+    def interpret_as(self, **overrides):
+        self.interpreter.side_effect = lambda *a, **k: k['validator'](proposal(**overrides))
 
-        def execute(state, eid, value, comment='', role=None):
-            if eid == 'FAQ_UserQuestion':
-                self.dcr.api = next(answers)
-            return original(state, eid, value, comment, role)
-        rt.repo.execute_raw_event.side_effect = execute
-        result = app.ask(self.state, {'message': 'can I change it later?', 'scope': 'field'})
-        self.assertEqual(len(self.searched()), 2)
-        self.assertEqual(result['status'], 'faq_clarify')
-
-    def test_unrelated_message_is_not_rewritten_into_a_field_question(self):
-        # Eval 2026-10-09 (o03): a weather question was rewritten into a field question and answered.
-        self.enabled.return_value = True
-        self.dcr.api = dict(decision='no_match')
-        message = 'is it going to rain tomorrow?'
-        result = app.ask(self.state, {'message': message, 'scope': 'field'})
-        self.assertEqual(self.searched(), [message, f'Your email? {message}'])
-        self.rewrite.assert_not_called()
-        self.assertEqual((result['status'], result['response']), ('faq_no_match', 'No FAQ fits.'))
+    def test_unrelated_message_does_not_trigger_field_search(self):
+        self.interpret_as(scope='out_of_scope', search_behavior='no_search', resolved_question=None)
+        result = app.ask(self.state, {'message': 'is it going to rain tomorrow?', 'scope': 'field'})
+        self.assertEqual(self.searched(), [])
+        self.assertEqual((result['status'], result['response']), ('faq_out_of_scope', 'Outside scope.'))
         self.assertNotIn('searched_for', result)
-        self.assertEqual(self.state['outcome']['misses'], 1)
 
-    def test_fallback_rewrite_flag_restores_the_old_order(self):
-        self.enabled.return_value = True
-        answers = iter([dict(decision='no_match'), dict(decision='no_match'), single('FAQ_P07', 'Q P07?')])
-        original = self.dcr.execute
-
-        def execute(state, eid, value, comment='', role=None):
-            if eid == 'FAQ_UserQuestion':
-                self.dcr.api = next(answers)
-            return original(state, eid, value, comment, role)
-        rt.repo.execute_raw_event.side_effect = execute
-        with patch.dict('os.environ', {'PANEL_FALLBACK_REWRITE': '1'}):
-            result = app.ask(self.state, {'message': 'what if I have two?', 'scope': 'field'})
-        self.assertEqual(self.searched(), ['what if I have two?', 'Your email? what if I have two?',
-                                           'Which email address should I give?'])
-        self.assertEqual(result['searched_for'], 'Which email address should I give?')
-        self.assertEqual(result['faq_id'], 'FAQ_P07')
-
-    def test_no_rewrite_when_the_typed_search_already_found_something(self):
-        self.enabled.return_value = True
-        self.dcr.api = single('FAQ_P02', 'Q P02?')
-        app.ask(self.state, {'message': 'will you write to me here?', 'scope': 'field'})
-        self.rewrite.assert_not_called()
-        self.assertEqual(len(self.searched()), 1)
-
-    def test_context_dependent_message_searches_only_the_rewrite_and_judges_against_it(self):
-        self.enabled.return_value = True
-        self.signals.return_value = {'contextual': 0.9, 'distress': 0.1}
-        relevance = llm.relevant_decisions
+    def test_context_dependent_message_searches_and_checks_the_resolved_question(self):
+        self.interpret_as(search_behavior='search_resolved', resolved_question='Which email address should I give?')
         result = app.ask(self.state, {'message': 'would the hours matter here?', 'scope': 'field'})
         self.assertEqual(self.searched(), ['Which email address should I give?'])
-        self.assertEqual(relevance.call_args.args[0], 'Which email address should I give?')
+        self.assertEqual(self.relevant.call_args.args[0], 'Which email address should I give?')
         self.assertEqual(result['searched_for'], 'Which email address should I give?')
-
-    def test_composed_search_is_judged_against_the_applicants_words(self):
-        self.enabled.return_value = True
-        app.ask(self.state, {'message': 'what do I put here?', 'scope': 'field'})
-        judged = [c.args[0] for c in llm.relevant_decisions.call_args_list]
-        self.assertTrue(judged)
-        self.assertTrue(all(j == 'what do I put here?' for j in judged))
-
-    def test_same_faq_wording_depends_on_tier(self):
-        self.enabled.return_value = True
-        first = app.ask(self.state, {'message': 'what about my previous work?'})
-        self.assertEqual(first['faq_id'], 'FAQ_31')
-        self.signals.return_value = {'contextual': 0.9, 'distress': 0.1}
-        second = app.ask(self.state, {'message': 'and would the hours matter?'})
-        self.assertEqual((second['status'], second['same_faq']), ('faq_no_match', True))
-        self.assertEqual(second['response'], 'The answer above already covers this.')
-        self.assertIn('searched_for', second)
-        # Same FAQ again, but the check only calls it the same topic: the closest the FAQ has.
-        llm.relevance_tiers_decisions.side_effect = lambda m, c, **k: {'answers': [], 'related': [x['id'] for x in c]}
-        third = app.ask(self.state, {'message': 'and would the hours matter?'})
-        self.assertTrue(third['same_faq'])
-        self.assertIn('does not say more', third['response'])
-
-    def test_same_faq_is_logged_with_the_outcome_it_would_have_had(self):
-        self.enabled.return_value = True
-        app.ask(self.state, {'message': 'what about my previous work?'})
-        self.signals.return_value = {'contextual': 0.9, 'distress': 0.1}
-        folder = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, folder, ignore_errors=True)
-        with patch.object(app.ilog, 'DIRECTORY', folder), patch.object(app.ilog, 'ENABLED', True):
-            app.ilog.start(self.state, '1', '2', interface='panel')
-            self.state['interaction']['shown'] = {}
-            app.ask(self.state, {'message': 'and would the hours matter?'})
-            path = Path(folder) / f"{self.state['interaction']['id']}.jsonl"
-            rows = [json.loads(x) for x in path.read_text(encoding='utf-8').splitlines()]
-        outcome = [r for r in rows if r['kind'] == 'faq_outcome']
-        self.assertEqual(len(outcome), 1)
-        self.assertEqual((outcome[0]['outcome'], outcome[0]['outcome_row'], outcome[0]['same_faq'],
-                          outcome[0]['faq_ids'], outcome[0]['via']), ('answer', 4, True, ['FAQ_31'], 'rewritten'))
-
-    def test_rewrite_context_carries_the_last_answer_and_previous_question(self):
-        self.enabled.return_value = True
-        app.ask(self.state, {'message': 'what about my previous work?'})
-        self.signals.return_value = {'contextual': 0.9, 'distress': 0.1}
-        app.ask(self.state, {'message': 'and would the hours matter?'})
-        context = self.rewrite.call_args.args[1]
-        self.assertEqual(context['previous_question'], 'what about my previous work?')
-        self.assertIn('answer begins: Para one.', context['last_answered_faq'])
+        self.assertIn('would the hours matter here?', self.dcr.comments['FAQ_UserQuestion'])
 
 
 class ComposedEvalDataTests(unittest.TestCase):
@@ -517,7 +372,7 @@ class ComposedEvalDataTests(unittest.TestCase):
     def test_cases_reference_existing_fields_and_faqs(self):
         import json
         from pathlib import Path
-        from evals.eval_composed import compose, field_labels, field_links
+        from evals.support.eval_composed import compose, field_labels, field_links
         root = Path(__file__).resolve().parent.parent
         cases = json.loads((root / 'evals/cases/eval_composed_queries.json').read_text())['queries']
         titles, labels, links = app.faq_titles(), field_labels(), field_links()
@@ -532,12 +387,12 @@ class ComposedEvalDataTests(unittest.TestCase):
 
 
 class EvalPolicyTests(unittest.TestCase):
-    """eval_composed scores the app column with the host's rule (no model needed)."""
+    """Reproduce the historical composed-query experiment scoring without a model."""
 
     def setUp(self):
         from types import SimpleNamespace
-        from evals.calibrate_thresholds import decide
-        from evals import eval_composed as ev
+        from evals.support.calibrate_thresholds import decide
+        from evals.support import eval_composed as ev
         self.ev, self.decide = ev, decide
         self.settings = SimpleNamespace(single=0.8, minimum=0.5, margin=0.12, maximum=3)
         self.case = dict(scope='field', target='F', message='what is this?', expected=['FAQ_36'])
@@ -584,8 +439,6 @@ class PanelFake(TurnFake):
         done = super().execute(state, eid, value, comment, role)
         if done and eid == 'FAQ_Triage':
             self.events['Help_UserQuestion'].update(included=value == '1', enabled=value == '1')
-        if done and eid == 'Help_UserQuestion':
-            self.events['Help_RetrievalOk'].update(executed='now', value=json.dumps(json.dumps(self.api)))
         return done
 
 
@@ -594,19 +447,13 @@ class PanelOutcomeTests(unittest.TestCase):
 
     def build(self, **kwargs):
         self.dcr = PanelFake(**kwargs)
+        self.dcr.mock_catalogue(self)
         self.state = {'graph_id': 1, 'simulation_id': 2}
         patch.object(rt.repo, 'get_raw_events', side_effect=self.dcr.read).start()
         patch.object(rt.repo, 'execute_raw_event', side_effect=self.dcr.execute).start()
-        patch.object(llm, 'decisions_enabled', return_value=False).start()
-        self.relevant = patch.object(llm, 'relevant', side_effect=lambda m, c, **k: [x['id'] for x in c]).start()
-        patch_tiers()
-        self.triage = patch.object(llm, 'triage', return_value=dict(
-            value='1', reply_value=None, search_query=None, reason='a question')).start()
-        self.pick = patch.object(llm, 'pick_followup', return_value=None).start()
-        patch.dict('os.environ', {'OUTCOME_MODE': 'code'}).start()
-        for name in ('FOLLOWUP_SURFACE', 'PANEL_TRIAGE'):
-            import os
-            os.environ.pop(name, None)
+        _, self.relevant = patch_tiers()
+        self.interpreter = patch.object(rt.cv3, 'interpret', side_effect=interpret_new_question).start()
+        self.pick = patch.object(llm, 'pick_followup_decisions', return_value=None).start()
         self.addCleanup(patch.stopall)
         self.first = app.start(self.state)
         self.dcr.api = single()
@@ -642,14 +489,17 @@ class PanelOutcomeTests(unittest.TestCase):
         self.assertIn('Help_UserQuestion', self.names())
         self.assertNotIn('FAQ_UserQuestion', self.names())
 
-    def test_unscoped_message_goes_through_triage_with_values_1_and_5(self):
+    def interpret_as(self, **overrides):
+        self.interpreter.side_effect = lambda *args, **kwargs: interpret_new_question(*args, **kwargs, **overrides)
+
+    def test_unscoped_message_is_interpreted_once_and_admitted_through_dcr(self):
         self.ask()
-        self.assertEqual([v['value'] for v in self.triage.call_args.args[2]], ['1', '5'])
+        self.interpreter.assert_called_once()
         self.assertIn(('FAQ_Triage', '1'), self.dcr.executed)
-        self.assertEqual(self.dcr.comments['FAQ_Triage'], 'a question')
+        self.assertEqual(self.dcr.comments['FAQ_Triage'], 'conversation.v3 validated interpretation')
 
     def test_out_of_scope_returns_faq_out_of_scope(self):
-        self.triage.return_value = dict(value='5', reply_value=None, search_query=None, reason='weather')
+        self.interpret_as(scope='out_of_scope', search_behavior='no_search')
         result = self.ask('what is the weather?')
         self.assertEqual((result['status'], result['response']), ('faq_out_of_scope', 'Outside scope.'))
         self.assertIn(('FAQ_Triage', '5'), self.dcr.executed)
@@ -658,33 +508,33 @@ class PanelOutcomeTests(unittest.TestCase):
         self.assertEqual(self.names('FAQ_OutOfScope'), ['FAQ_OutOfScope'])
         self.assertEqual(self.state['application_prompt']['field']['id'], 'Form0:Email')   # the form is untouched
 
-    def test_related_click_and_field_scope_skip_triage(self):
+    def test_related_click_skips_interpretation_and_field_questions_use_it(self):
         self.ask(related='FAQ_31')
+        self.interpreter.assert_not_called()
         self.ask('what do I put here?', scope='field')
-        self.triage.assert_not_called()
-        self.assertEqual([v for e, v in self.dcr.executed if e == 'FAQ_Triage'][:1], ['1'])
+        self.interpreter.assert_called_once()
+        self.assertEqual([v for e, v in self.dcr.executed if e == 'FAQ_Triage'], ['1', '1'])
 
     def test_related_click_answers_without_the_table(self):
         result = self.ask(related='FAQ_31')
         self.assertTrue(result['answered'])
         self.assertNotIn('TurnOutcome', self.names())
 
-    def test_unsure_is_treated_as_in_scope(self):
-        self.triage.return_value = dict(value='5', reply_value=None, search_query=None, reason='r', unsure=True)
+    def test_uncertain_interpretation_clarifies_without_searching(self):
+        self.interpret_as(scope='uncertain', search_behavior='clarify', clarification='Which document?')
         result = self.ask()
-        self.assertTrue(result['answered'])
-        self.assertIn('Help_UserQuestion', self.names())
+        self.assertEqual((result['status'], result['response']), ('faq_none', 'Which document?'))
+        self.assertIn(('FAQ_Triage', '2'), self.dcr.executed)
+        self.assertNotIn('Help_UserQuestion', self.names())
 
-    def test_triage_down_searches(self):
-        self.triage.side_effect = llm.LLMError('down')
-        self.assertTrue(self.ask()['answered'])
-
-    def test_panel_triage_flag_off(self):
-        with patch.dict('os.environ', {'PANEL_TRIAGE': '0'}):
-            result = self.ask()
-        self.triage.assert_not_called()
-        self.assertTrue(result['answered'])
-        self.assertIn(('FAQ_Triage', '1'), self.dcr.executed)
+    def test_unavailable_interpretation_leaves_the_application_unchanged(self):
+        self.interpreter.side_effect = None
+        self.interpreter.return_value = {'unavailable': True}
+        result = self.ask()
+        self.assertEqual(result['status'], 'faq_unavailable')
+        self.assertEqual(result['field']['id'], 'Form0:Email')
+        self.assertNotIn('FAQ_Triage', self.names())
+        self.assertNotIn('Help_UserQuestion', self.names())
 
     def test_panel_fires_determination_after_answer(self):
         result = self.ask()
@@ -693,13 +543,6 @@ class PanelOutcomeTests(unittest.TestCase):
         self.assertIn((SEL, '3'), self.dcr.executed)
         self.assertEqual(result['field']['id'], 'Form0:Email')
 
-    def test_followup_surface_chat_asks_nothing_in_the_panel(self):
-        with patch.dict('os.environ', {'FOLLOWUP_SURFACE': 'chat'}):
-            result = self.ask()
-        self.assertNotIn('prompt', result)
-        self.assertNotIn(SEL, self.names())
-        self.pick.assert_not_called()
-
     def test_determination_endpoint_leaves_application_unchanged(self):
         from flask import Flask
         shown = self.ask()
@@ -707,7 +550,7 @@ class PanelOutcomeTests(unittest.TestCase):
         flask_app = Flask('t')
         app.install(flask_app, store, lambda: {})
         before = app.application_marking(app.fetch(self.state))
-        response = flask_app.test_client().post('/application/determination', headers={'X-Session-ID': 'sid'},
+        response = flask_app.test_client().post('/application/determination', headers={'X-Session-ID': 'sid', 'X-Conversation-Request-ID': 'det-1'},
                                                 json={'retrieval_prompt_id': shown['prompt']['id'], 'value': 'true'})
         self.assertEqual(response.status_code, 200)
         body = response.get_json()
@@ -715,7 +558,7 @@ class PanelOutcomeTests(unittest.TestCase):
                          ('determination_result', ['<p>Det31 yes.</p>'], 'Yes'))
         self.assertIn(('Det31_Yes', ''), self.dcr.executed)
         self.assertEqual(app.application_marking(app.fetch(self.state)), before)
-        again = flask_app.test_client().post('/application/determination', headers={'X-Session-ID': 'sid'},
+        again = flask_app.test_client().post('/application/determination', headers={'X-Session-ID': 'sid', 'X-Conversation-Request-ID': 'det-2'},
                                              json={'retrieval_prompt_id': shown['prompt']['id'], 'value': 'true'})
         self.assertEqual(again.status_code, 400)     # the prompt was consumed
 
@@ -733,7 +576,7 @@ class PanelOutcomeTests(unittest.TestCase):
             app.determination(self.state, {'retrieval_prompt_id': shown['prompt']['id'], 'value': 'true'})
 
     def test_misses_use_outcome_counters(self):
-        self.dcr.api = dict(decision='no_match')
+        self.dcr.api = []
         first = self.ask('xyz?')
         self.assertEqual(first['status'], 'faq_no_match')
         self.assertNotIn('handover', first)
@@ -748,17 +591,8 @@ class PanelOutcomeTests(unittest.TestCase):
         self.assertEqual(self.state['outcome']['misses'], 0)
         self.assertEqual(self.dcr.events['Help_Handover']['pending'], False)
 
-    def test_deadline_handover_and_second_miss_do_not_leave_the_handover_pending(self):
-        self.dcr.api = dict(decision='no_match')
-        self.ask('xyz?')
-        second = self.ask('is the deadline 4 weeks?')
-        self.assertEqual(second['handover']['reason'], 3)
-        self.assertEqual(self.dcr.events['Help_Handover']['pending'], False)
-        self.dcr.api = clarify()
-        self.relevant.side_effect = lambda m, c, **k: ['FAQ_21']
-        self.assertEqual(self.ask('medical docs?')['status'], 'faq_confirm')    # the next turn still settles
-
     def test_person_request_is_settled_as_handover_reason_1(self):
+        self.interpret_as(intent='handover_request', search_behavior='no_search', resolved_question=None)
         result = self.ask('I want to talk to a person')
         self.assertEqual((result['status'], result['handover']['reason']), ('handover', 1))
         self.assertIn(('TurnOutcome', 'handover'), self.dcr.executed)
@@ -773,14 +607,12 @@ class PanelOutcomeTests(unittest.TestCase):
         self.assertEqual([v for e, v in self.dcr.executed if e == 'TurnOutcome'], ['clarify', 'offer'])
 
     def test_confirm_text_comes_from_dcr_event(self):
-        self.dcr.api = clarify()
-        self.relevant.side_effect = lambda m, c, **k: ['FAQ_21']
-        self.assertEqual(self.ask('medical docs?')['response'], 'Confirm text from DCR.')
+        self.dcr.api = single('FAQ_21', 'Question FAQ_21?')
+        self.assertEqual(self.ask(related='FAQ_P02')['response'], 'Confirm text from DCR.')
 
     def test_confirm_text_falls_back_to_the_host_string(self):
         patch.stopall()
         self.build(turn_outcome=False)
-        self.dcr.api = clarify()
-        self.relevant.side_effect = lambda m, c, **k: ['FAQ_21']
-        self.assertEqual(self.ask('medical docs?')['response'], 'Is this what you are asking?')
+        self.dcr.api = single('FAQ_21', 'Question FAQ_21?')
+        self.assertEqual(self.ask(related='FAQ_P02')['response'], 'Is this what you are asking?')
         self.assertNotIn('TurnOutcome', self.names())

@@ -4,7 +4,6 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import dcrai.dcr.dcr_repository as repo
-from dcrai.legacy import questions
 
 XML = '''<dcrgraph><specification><resources><events><event id="menu"><custom><eventData><dataType dataSetActivity="robot">choice</dataType></eventData></custom></event></events></resources></specification></dcrgraph>'''
 
@@ -22,8 +21,6 @@ class RuntimeChoiceTests(unittest.TestCase):
     def test_resolves_robot_choices_and_preserves_raw_diagnostic(self):
         result = repo._prepare_event_payload(self.state, self.payload)
         self.assertEqual(result['events'][1]['choiceValues'], 'Medical content (2), Proceed to application (6)')
-        from dcrai.legacy.utility import get_events_enabled_not_executed
-        self.assertEqual(get_events_enabled_not_executed(result)[0]['choiceValues'], result['events'][1]['choiceValues'])
         saved = json.loads(next(Path(self.tmp.name).glob('traces/runtime/*.json')).read_text())
         self.assertEqual(saved[-1]['raw_events'][1]['choiceValues'], '')
         self.assertNotIn('api_key', saved[-1])
@@ -36,10 +33,6 @@ class RuntimeChoiceTests(unittest.TestCase):
         for value in ['undefined', 'not a list', '[1,2]', '[]']:
             self.payload['events'][0]['value'] = value
             self.assertEqual(repo._prepare_event_payload(self.state, self.payload)['events'][1]['choiceValues'], '')
-
-    def test_undefined_information_falls_back_but_computed_values_remain(self):
-        self.assertEqual(questions.get_information_text({'value':'undefined','displayValue':'undefined','description':'<p>Medical records</p>'}), 'Medical records')
-        self.assertEqual(questions.get_information_text({'value':'Computed answer','description':'Fallback'}), 'Computed answer')
 
     @patch.object(repo._session, "post")
     def test_dynamic_selection_uses_simulation_engine(self, post):

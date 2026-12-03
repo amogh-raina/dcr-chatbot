@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "description": "Research needs and possible catalogue links for review, not verified legal coverage or approval. Candidate variants are unpublished.",
+  "needs": [
+    {
+      "id": "documentation_minimum",
+      "need": "Distinguish minimum medical records from helpful additional records.",
+      "candidate_faq_ids": [
+        "FAQ_21",
+        "FAQ_22",
+        "FAQ_24"
+      ],
+      "coverage": "uncertain",
+      "application_event_ids": [
+        "Form0:A11"
+      ],
+      "research_locator": "Thematic findings WIP pp. 1–2; workbook rows 78 and 85",
+      "source_version_or_effective_date": null,
+      "candidate_variants_unpublished": [
+        "What is required and what is only helpful?"
+      ],
+      "review_status": "unreviewed",
+      "owner": null,
+      "source_candidate": "docs/sources/guideline.txt#4.1",
+      "source_kind": "guideline_snapshot",
+      "official_authority_and_currency_verified": false
+    },
+    {
+      "id": "documentation_contents",
+      "need": "Understand what information medical records should describe.",
+      "candidate_faq_ids": [
+        "FAQ_23",
+        "FAQ_24",
+        "FAQ_25"
+      ],
+      "coverage": "uncertain",
+      "application_event_ids": [
+        "Form0:A11"
+      ],
+      "research_locator": "Thematic findings WIP pp. 1–3; workbook row 78",
+      "source_version_or_effective_date": null,
+      "candidate_variants_unpublished": [
+        "What should the records actually say?"
+      ],
+      "review_status": "unreviewed",
+      "owner": null,
+      "source_candidate": "docs/sources/guideline.txt#4.2",
+      "source_kind": "guideline_snapshot",
+      "official_authority_and_currency_verified": false
+    },
+    {
+      "id": "statement",
+      "need": "Understand the role of a personal statement.",
+      "candidate_faq_ids": [
+        "FAQ_P05"
+      ],
+      "coverage": "uncertain",
+      "application_event_ids": [
+        "Form0:A5"
+      ],
+      "research_locator": "Thematic findings WIP pp. 3–4",
+      "source_version_or_effective_date": null,
+      "candidate_variants_unpublished": [
+        "How does my statement fit with medical records?"
+      ],
+      "review_status": "unreviewed",
+      "owner": null,
+      "source_candidate": "docs/sources/guideline.txt#4.3",
+      "source_kind": "guideline_snapshot",
+      "official_authority_and_currency_verified": false
+    },
+    {
+      "id": "recency_redaction",
+      "need": "Understand record recency and redaction.",
+      "candidate_faq_ids": [
+        "FAQ_P04",
+        "FAQ_P06"
+      ],
+      "coverage": "uncertain",
+      "application_event_ids": [
+        "Form0:A11"
+      ],
+      "research_locator": "Thematic findings WIP pp. 1–3",
+      "source_version_or_effective_date": null,
+      "candidate_variants_unpublished": [
+        "How old can the records be?"
+      ],
+      "review_status": "unreviewed",
+      "owner": null,
+      "source_candidate": "docs/sources/cleaned_corpus/www.su.dk_handicaptillaeg_om-dokumentation.md",
+      "source_kind": "official_webpage_snapshot",
+      "official_authority_and_currency_verified": false
+    },
+    {
+      "id": "additional_information",
+      "need": "Understand requests for additional information.",
+      "candidate_faq_ids": [
+        "FAQ_27"
+      ],
+      "coverage": "uncertain",
+      "application_event_ids": [
+        "Form0:A11"
+      ],
+      "research_locator": "Workbook row 74",
+      "source_version_or_effective_date": null,
+      "candidate_variants_unpublished": [
+        "What happens if they ask for more records?"
+      ],
+      "review_status": "unreviewed",
+      "owner": null,
+      "source_candidate": "docs/sources/guideline.txt#5.1",
+      "source_kind": "guideline_snapshot",
+      "official_authority_and_currency_verified": false
+    },
+    {
+      "id": "appeals_reapplication",
+      "need": "Distinguish refusal to process, appeal and a new application.",
+      "candidate_faq_ids": [
+        "FAQ_31",
+        "FAQ_32",
+        "FAQ_41",
+        "FAQ_42",
+        "FAQ_43"
+      ],
+      "coverage": "uncertain",
+      "application_event_ids": [
+        "Form0:A10"
+      ],
+      "research_locator": "Workbook row 81",
+      "source_version_or_effective_date": null,
+      "candidate_variants_unpublished": [
+        "Can I appeal a refusal to process?"
+      ],
+      "review_status": "unreviewed",
+      "owner": null,
+      "source_candidate": "docs/sources/cleaned_corpus/www.su.dk_handicaptillaeg_klage-handicaptillaeg.md",
+      "source_kind": "official_webpage_snapshot",
+      "official_authority_and_currency_verified": false
+    },
+    {
+      "id": "waiting_status",
+      "need": "Find general processing information and official contact.",
+      "candidate_faq_ids": [
+        "FAQ_P02",
+        "FAQ_P08"
+      ],
+      "coverage": "uncertain",
+      "application_event_ids": [
+        "Form0:A10"
+      ],
+      "research_locator": "Workbook rows 27, 37, 103; administration recommendations pp. 39–40",
+      "source_version_or_effective_date": null,
+      "candidate_variants_unpublished": [
+        "Where can I check my case status?"
+      ],
+      "review_status": "unreviewed",
+      "owner": null,
+      "source_candidate": "docs/sources/SU_handicaptillaeg_FAQ_Expanded_Questions_Answers.md#FAQ-17",
+      "source_kind": "internal_faq_draft",
+      "official_authority_and_currency_verified": false
+    },
+    {
+      "id": "work_history",
+      "need": "Find general guidance on work before studies.",
+      "candidate_faq_ids": [
+        "FAQ_17"
+      ],
+      "coverage": "uncertain",
+      "application_event_ids": [
+        "Form0:Prev_work"
+      ],
+      "research_locator": "Workbook row 4",
+      "source_version_or_effective_date": null,
+      "candidate_variants_unpublished": [
+        "Does previous work matter?"
+      ],
+      "review_status": "unreviewed",
+      "owner": null,
+      "source_candidate": "docs/sources/guideline.txt#3.4.4",
+      "source_kind": "guideline_snapshot",
+      "official_authority_and_currency_verified": false
+    },
+    {
+      "id": "programme_transition",
+      "need": "Understand changing programme or returning after leave.",
+      "candidate_faq_ids": [
+        "FAQ_P10"
+      ],
+      "coverage": "uncertain",
+      "application_event_ids": [],
+      "research_locator": "Workbook row 42",
+      "source_version_or_effective_date": null,
+      "candidate_variants_unpublished": [
+        "What happens if I change programme?"
+      ],
+      "review_status": "unreviewed",
+      "owner": null,
+      "source_candidate": "docs/sources/SU_handicaptillaeg_FAQ_Expanded_Questions_Answers.md",
+      "source_kind": "internal_faq_draft",
+      "official_authority_and_currency_verified": false
+    },
+    {
+      "id": "human_help",
+      "need": "Find human support or representation.",
+      "candidate_faq_ids": [
+        "FAQ_P02",
+        "FAQ_P07"
+      ],
+      "coverage": "uncertain",
+      "application_event_ids": [],
+      "research_locator": "Thematic findings WIP pp. 4–5",
+      "source_version_or_effective_date": null,
+      "candidate_variants_unpublished": [
+        "How can I talk to someone?"
+      ],
+      "review_status": "unreviewed",
+      "owner": null,
+      "source_candidate": "docs/sources/SU_handicaptillaeg_FAQ_Expanded_Questions_Answers.md",
+      "source_kind": "internal_faq_draft",
+      "official_authority_and_currency_verified": false
+    }
+  ]
+}

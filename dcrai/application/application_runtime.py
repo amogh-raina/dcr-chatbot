@@ -2,6 +2,7 @@
 No LLM, local XML, real authentication, file contents, or external submission.
 """
 from contextlib import contextmanager
+from functools import wraps
 from datetime import date
 import math
 import logging
@@ -12,13 +13,13 @@ import dcrai.dcr.dcr_repository as repo
 import dcrai.observability.interaction_log as ilog
 import dcrai.observability.turn_trace as turn_trace
 from dcrai.application import panel_context
-from dcrai import registry
 from dcrai.llm import openchat
-import dcrai.llm.retrieval_llm as llm
 import dcrai.chat.retrieval_runtime as rr
 import dcrai.chat.outcome as oc
 import dcrai.chat.outcome_runtime as ort
-from dcrai.chat.faq_runtime import groups, choices
+from dcrai.chat import conversation_runtime as cv3
+from dcrai.chat import reliability_runtime as reliable
+from dcrai.dcr.choices import groups, choices
 
 log = logging.getLogger(__name__)
 
@@ -41,17 +42,10 @@ def is_application_terminal(e):
     eid = str(e.get('id', ''))
     return eid.endswith((':Complete', ':Declined', ':ApplicationComplete', ':ApplicationDeclined'))
 
-# Diagnostic escape hatch. With APPLICATION_ENABLED_FALLBACK=1 the handler
-# falls back to a single included+enabled step when nothing is pending, which
-# is how the demo behaved before. It exists to walk past the entry defect and
-# observe whether responses *inside* Form0 set pending. Leave it off normally:
-# running on the fallback hides exactly the bug we are chasing.
-ENABLED_FALLBACK=registry.flag('APPLICATION_ENABLED_FALLBACK')
-
 def application_marking(payload):
     """Fingerprint only application events.
 
-    faq_runtime.marking() covers every event, so answering an FAQ question
+    The DCR marking covers every event, so answering an FAQ question
     mid-application would change it and invalidate the pending prompt. The
     application's own state is unchanged by an FAQ interjection, and the graph
     has no relation in either direction between the FAQ layer and Form0.
@@ -201,6 +195,8 @@ def view(state,payload):
     return dict(application=True,status='review' if field['type']=='submit' else 'question',field=field,prompt_id=ticket,answers=state.get('application_answers',[]),form=form_shape(payload))
 
 def start(state):
+    state.pop('conversation_v3', None)
+    state.pop('conversation_language', None)
     payload=fetch(state)
     eid, value = None, None
     forms=[e for e in payload['events'] if 'ApplicationForm' in groups(e) or e.get('id') in ('Form0', 'Application')]
@@ -516,33 +512,6 @@ def _unchanged(state,before):
         raise ApplicationError('The application state changed unexpectedly. Reload the application.')
     return payload
 
-URGENT=ort.URGENT        # moved to outcome_runtime so the chat can use them; same names here
-PERSON=ort.PERSON
-MISSES_BEFORE_HANDOVER=oc.MISSES_BEFORE_HANDOVER
-SAME_FAQ_COVERS='The answer above already covers this.'
-SAME_FAQ_CLOSEST=('The answer above is the closest the FAQ has. It does not say more about this. For questions about '
-                  'your own case, use the contact options published on SU.dk.')
-
-def help_context(state,payload):
-    """What the gated rewrite and the classifiers may use: the field on screen with its help text (DCR description),
-    and the last answered FAQ (DCR). Earlier application answers are left out on purpose: on 2026-10-09 they pulled
-    a rewrite towards an earlier question (time-limited award) instead of the question on screen."""
-    field=((state.get('application_prompt') or {}).get('field') or {})
-    answered=rr.event(payload,rr.ANSWERED)
-    last=str(answered['value']) if answered and answered.get('executed') and answered.get('value') else None
-    # The panel's own context lives in the Panel_Context event of the graph (spec 02, R26); the session fields are the
-    # fallback for graphs without the event, an unreadable value, and PANEL_CONTEXT_IN_DCR=0.
-    record=panel_context.current(state,payload)
-    shown=panel_context.last_faq(record) if record is not None else (state.get('help_last_faq') or {})
-    previous=panel_context.last_message(record) if record is not None else state.get('help_last_message')
-    if shown.get('answer_start'):
-        last=f"{shown['id']}: {shown['question']} (answer begins: {shown['answer_start']})"
-    about=rr.plain((field.get('help') or {}).get('html') or '')[:1200] or None
-    turn_trace.note(context=dict(faq_ids=[shown['id']] if shown.get('id') else [],field=field.get('id'),
-                                 source='dcr' if record is not None else 'session'))
-    return dict(current_question=field.get('label'),about_question=about,last_answered_faq=last,
-                previous_question=previous)
-
 def escalate(state,reason,signal,once=False):
     """Execute Help_Escalate (reason as value) and return the Help_Handover text DCR makes pending, or None.
 
@@ -576,7 +545,7 @@ def _miss(state,signal):
 def _show(state,found,how,message=None):
     """Show one FAQ answer verbatim and record it in DCR (FAQ_Answered) as context for later questions.
 
-    With FOLLOWUP_SURFACE=panel (default) the answer may carry the follow-up determination of its FAQ
+    The answer may carry the follow-up determination of its FAQ
     (result['prompt'], kind 'determination'); the applicant's reply goes to determination() (spec 03, R10).
     """
     payload=fetch(state);before=application_marking(payload)
@@ -586,55 +555,50 @@ def _show(state,found,how,message=None):
             log.warning('Could not record the answered FAQ in DCR')
     payload=_unchanged(state,before)
     rr.advance(state,'answered')
-    state['help_last_faq']=dict(id=found['id'],question=found['question'],
-                                answer_start=' '.join(str(found.get('answer') or '').split())[:300])
+    state['help_last_faq']=dict(id=found['id'],question=found['question'])
+    rr.conversation_state(state).record_answer(found['question'],found.get('answer') or '',
+                                               faq_id=found['id'],citations=found.get('citation'))
     log.info('Application FAQ answered faq=%s via=%s',found['id'],how)
     ilog.record(state,'faq_answer',faq=found['id'],via=how,
                 during=((state.get('application_prompt') or {}).get('field') or {}).get('id'))
     prompt=None
-    if rr.followup_surface()=='panel':
-        try:
-            prompt=rr.open_followup(state,payload,found,message if message is not None else state.get('help_last_message') or '')
-        except rr.StateError as error:
-            log.warning('Follow-up unavailable: %s',error)
-        if prompt:payload=_unchanged(state,before)
+    try:
+        prompt=rr.open_followup(state,payload,found,message if message is not None else state.get('help_last_message') or '')
+    except rr.StateError as error:
+        log.warning('Follow-up unavailable: %s',error)
+    if prompt:payload=_unchanged(state,before)
     result=view(state,payload)
     result.update(answered=True,faq_id=found['id'],faq_question=found['question'],
                   faq_response=rr.paragraphs(found['answer']),faq_citation=found.get('citation',''))
     if prompt:result.update(prompt=prompt,follow_up=rr.FOLLOW_UP_TEXT)
     return result
 
+def preserve_application_field(function):
+    @wraps(function)
+    def wrapped(state,data):
+        before=application_marking(fetch(state))
+        result=function(state,data)
+        _unchanged(state,before)
+        result.setdefault('field',(state.get('application_prompt') or {}).get('field'))
+        return result
+    return wrapped
+
+
 @turn_trace.turn('panel')
 @panel_context.persist
+@cv3.localize_turn
+@preserve_application_field
 def ask(state,data):
-    """Search the FAQ for a question asked in the help panel. Never touches application state.
+    return _ask(state,data)
 
-    A suggested question (related) and a field-scoped question are explicit, so the host executes FAQ_Triage = 1 itself.
-    An unscoped typed message goes through the triage (PANEL_TRIAGE=1, default): the classifier chooses between 1
-    (a question) and 5 (out of scope) only, and a 5 is answered with the FAQ_OutOfScope text without any search
-    (status faq_out_of_scope). FAQ_Triage = 1 is what includes the panel's search input in the graph; the search
-    runs through DCR (Robot + effect). The follow-up determination of an answered FAQ is asked here, in the panel,
-    not in the chat (spec 03).
 
-    What is searched, in order, stopping at the first usable result:
-      related=<FAQ id>   a suggested question clicked on the field card: its canonical title. If that FAQ comes
-                         back it is answered directly (no "is this what you mean").
-      typed message      1. if a classifier says the message only makes sense with the context (DECISIONS_ENABLED,
-                            DECISIONS_CONTEXT_MIN): a standalone rewrite first;
-                         2. the message as typed;
-                         3. scope='field' and none of the field's linked FAQs came back (or nothing came back):
-                            "<field label> <message>" (composed-query eval 2026-10-08: 34/36 offered, 28/36 first).
-                         A message the classifier did not call context dependent is never rewritten (eval
-                         2026-10-09: a weather question was rewritten into a field question and answered). The old
-                         last-resort rewrite runs only with PANEL_FALLBACK_REWRITE=1 (default 0).
-    What is shown is decided by the outcome function (dcrai/chat/outcome.py, settled into DCR by outcome_runtime):
-    a true single match that the relevance check says answers it is answered directly (row 4); a list pruned to one
-    FAQ is confirmed first (row 6, faq_confirm); FAQs on the same topic only are offered as related (row 5,
-    faq_related); several that answer it are offered as a choice (row 7, faq_clarify), and a second list after a
-    clarify is offered as the best fit (row 8). Two misses in a row add the handover block. "Understood as"
-    (searched_for) is shown only for a rewrite; the composed query is an internal search aid and is not shown. The
-    original message goes in the DCR comment. A related-question click that brings its own FAQ back is answered
-    without the table.
+def _ask(state,data,interpretation=None):
+    """Search through DCR using the interpreter's question or a selected FAQ title.
+
+    Only typed questions use the interpreter. It sees the field help and displayed
+    options. The search uses the resolved wording when supplied, leaving the original
+    text in the DCR comment. A clicked FAQ is shown directly if that same FAQ returns.
+    Other results are settled through the DCR outcome table.
     """
     titles=faq_titles()
     related=data.get('related')
@@ -654,127 +618,114 @@ def ask(state,data):
     payload=fetch(state)
     if not rr.is_retrieval(payload):
         raise ApplicationError('Questions during the application need the retrieval graph (FAQ_UserQuestion).')
-    state.pop('application_match',None)
-    state['retrieval_prompt']=None   # an unanswered follow-up is dropped by a new question
+    issued=state.get('application_match')
     field=((state.get('application_prompt') or {}).get('field') or {})
     if scope=='field' and not field.get('label'):
         raise ApplicationError('There is no application question on screen to ask about.')
-    handover=None
     if related is None:
-        if PERSON.search(message):
-            asked=ort.settle(state,payload,oc.decide('in_scope',None,[],asked_person=True),'panel')
+        if interpretation is None:
+            displayed=None
+            if issued:
+                choice_key='candidate_key' if issued.get('kind')=='conversation_clarify' else 'id'
+                displayed=dict(kind=issued.get('kind'),text=issued.get('text',''),choices=[
+                    dict(value=c[choice_key],label=c['question']) for c in issued.get('candidates',[])])
+                if issued.get('kind')!='conversation_clarify':
+                    displayed['choices'].append(dict(value='none',label='None of these'))
+            elif state.get('retrieval_prompt'):
+                displayed=state['retrieval_prompt']
+            field_context={'question':field.get('label'),
+                           'help':rr.plain((field.get('help') or {}).get('html') or '')}
+            interpretation=cv3.interpret(state,payload,message,prompt=displayed,field_context=field_context)
+        if interpretation.get('unavailable'):
+            return dict(application=True,status='faq_unavailable',response=cv3.unavailable(state))
+        reply_value=interpretation.get('prompt_reply_value')
+        if interpretation['intent']=='clarification_reply' and reply_value is not None and issued:
+            return confirm(state,dict(match_id=issued['id'],candidate_key=reply_value))
+        if interpretation['intent']=='clarification_reply' and reply_value is not None and state.get('retrieval_prompt'):
+            return determination(state,dict(retrieval_prompt_id=state['retrieval_prompt']['id'],value=reply_value))
+        state.pop('application_match',None)
+        state['retrieval_prompt']=None
+        if interpretation['intent']=='handover_request':
+            settled=ort.settle(state,payload,oc.decide('in_scope',None,[],asked_person=True),'panel')
             handover=escalate(state,1,'asked to talk to a person')
-            if handover:
-                rr.log_decision(state,'panel',asked,[],'typed')
-                return dict(application=True,status='handover',response='',handover=handover)
-        if URGENT.search(message):
-            handover=escalate(state,3,'deadline or appeal mentioned',once=True)
-    triage_value,triage_note='1','explicit question during the application'
-    triage_event=rr.event(payload,rr.TRIAGE)
-    if related is None and scope is None and triage_event is not None and triage_event.get('enabled') is True \
-            and rr.flag('PANEL_TRIAGE','1'):
-        triage_value,triage_note=panel_triage(message,payload,triage_event)
-    context=help_context(state,payload)
-    has_context=bool(context['current_question'] or context['last_answered_faq'])
-    use_llm=related is None and llm.decisions_enabled()
-    contextual=False
-    if use_llm:
-        try:
-            signals=llm.panel_signals_decisions(message,context)
-        except llm.LLMError as error:
-            log.warning('Panel signals unavailable (%s); plain search',error)
-            signals={}
-        if signals.get('distress',0)>=llm._threshold('DECISIONS_DISTRESS_MIN','0.7') and not handover:
-            handover=escalate(state,4,'distress p=%.2f'%signals['distress'],once=True)
-        contextual=has_context and signals.get('contextual',0)>=llm._threshold('DECISIONS_CONTEXT_MIN','0.7')
-
-    def rewrite():
-        try:
-            text=llm.rewrite(message,context,prompt=llm.PANEL_REWRITE_PROMPT)
-        except llm.LLMError as error:
-            log.warning('Rewrite unavailable (%s)',error)
-            return None
-        return text if text and text.strip().lower()!=message.lower() else None
-
-    linked={r['id'] for r in ((field.get('help') or {}).get('related') or [])} if scope=='field' else set()
+            if handover:rr.log_decision(state,'panel',settled,[],'typed')
+            return dict(application=True,status='handover' if handover else 'faq_unavailable',
+                        response='' if handover else cv3.unavailable(state),**({'handover':handover} if handover else {}))
+        if interpretation['intent']=='end_conversation':
+            cv3.gate(state,payload,'4')
+            reply=rr.follow_dcr(state,message,None)
+            return dict(application=True,status='faq_none',conversation_ended=True,response=rr.plain(reply.get('response','')))
+        if interpretation['search_behavior'] in ('clarify','no_search') or interpretation['scope']=='uncertain':
+            if interpretation['scope']!='out_of_scope':
+                cv3.gate(state,payload,'2')
+                clarification=interpretation.get('clarification') or cv3.text(state,
+                    'What would you like to know about handicaptillæg?','Hvad vil du gerne vide om handicaptillæg?')
+                options=interpretation.get('clarification_options') or []
+                if not options:
+                    return dict(application=True,status='faq_none',response=clarification)
+                match_id=secrets.token_urlsafe(24)
+                candidates=[dict(candidate_key=str(i),question=label) for i,label in enumerate(options)]
+                state['application_match']=dict(id=match_id,kind='conversation_clarify',candidates=candidates,
+                    text=clarification,scope=scope,queries=dict(interpretation.get('clarification_queries') or {}))
+                return dict(application=True,status='faq_reference_clarify',match_id=match_id,
+                            response=clarification,candidates=candidates)
+    triage_value='5' if interpretation and interpretation['scope']=='out_of_scope' else '1'
+    triage_note=('conversation.v3 validated interpretation' if interpretation
+                 else 'explicit question during the application')
+    resolved=interpretation.get('resolved_question') if interpretation and interpretation['search_behavior']!='search_original' else None
+    rewritten=resolved if resolved and resolved!=message else None
+    query=(rewritten or message)[:1000]
     if related is not None:
-        steps=[('related',message)]
+        how='related'
+    elif rewritten:
+        how='conversation'
     else:
-        steps=[]
-        if contextual:
-            # The message only makes sense with the context ("would the hours matter here?"), so the words alone
-            # are not a question to search or to judge answers against: only the rewrite is searched. 2026-10-09:
-            # searching the raw words found FAQ_16, which the relevance check passed out of context.
-            steps.append(('rewritten',None))
-        else:
-            steps.append(('field-typed' if scope=='field' else 'typed',message))
-            if scope=='field':steps.append(('field-composed',f"{field['label']} {message}"))
-            if use_llm and has_context and rr.flag('PANEL_FALLBACK_REWRITE','0'):steps.append(('rewritten',None))
+        how='field-typed' if scope=='field' else 'typed'
 
+    # Read the previous DCR context before the persistence hook writes the next record.
+    context=panel_context.current(state,payload)
+    prior=(context.get('faqs') or [{}])[0] if context is not None else state.get('help_last_faq') or {}
+    turn_trace.note(context=dict(faq_ids=[prior['id']] if prior.get('id') else [],
+                                 field=field.get('id'),source='dcr' if context is not None else 'session'))
     before=application_marking(payload)
-    best=None   # (status, found, text, query, how)
-    tried=[]
-    rewritten=None   # what the applicant means, when a rewrite was made
     try:
         triage=rr.event(payload,rr.TRIAGE)
         if triage is not None:
             if triage.get('enabled') is not True:
                 raise ApplicationError('DCR is not accepting questions right now.')
             rr.execute(state,rr.TRIAGE,triage_value,triage_note)
-        for how,query in (steps if triage_value!='5' else []):
-            if how=='field-composed' and best and best[0]=='found' and any(c['id'] in linked for c in best[1]):
-                break
-            if how=='rewritten' and best and best[0]=='found':
-                break
-            if how=='rewritten':
-                query=rewritten=rewrite()
-                if not query:continue
-            query=query[:1000]
-            payload=fetch(state)
-            search_input=rr.search_ids(state)[0]
-            question=rr.event(payload,search_input)
-            if (not question or question.get('enabled') is not True) and triage is not None:
-                rr.execute(state,rr.TRIAGE,'1','explicit question during the application (next search)')
-                payload=fetch(state);question=rr.event(payload,search_input)
-            if not question or question.get('enabled') is not True:
-                raise ApplicationError('DCR did not admit the question.')
-            comment=f"application help ({how})"+(f": {message}" if query!=message else '')
-            # Candidates are judged against what the applicant means: the rewrite, or their own words. Never
-            # against the composed "<label> <message>" string, which is only a search aid.
-            status,found,text=rr.search(state,query,comment[:500],judge=rewritten or message)
-            decision=(state.get('last_search') or {}).get('decision')
-            tried.append(how)
-            if status=='unavailable':
-                best=(status,found,text,query,how,decision);break
-            if status=='found':
-                best=(status,found,text,query,how,decision)
-                if how in ('related','rewritten') or not linked or any(c['id'] in linked for c in found):
-                    break
-            elif best is None:
-                best=(status,found,text,query,how,decision)
+        if triage_value=='5':
+            return out_of_scope(state,_unchanged(state,before))
+        payload=fetch(state)
+        question=rr.event(payload,rr.search_ids(state)[0])
+        if not question or question.get('enabled') is not True:
+            raise ApplicationError('DCR did not admit the question.')
+        selection=interpretation.get('selection') if interpretation else None
+        if selection:
+            label,value,prompt_id=selection
+            selected_context=rr.conversation_state(state)
+            selected_context.record_selection(label,value,prompt_id=prompt_id)
+            selected_context.clear_pending_clarification()
+            selected_context.active_thread.update(resolved_question=query,unresolved_aspects=[])
+        comment=f"application help ({how})"+(f": {message}" if query!=message else '')
+        status,found,text=rr.search(state,query,comment[:500],judge=rewritten or message)
     except rr.StateError as error:
         log.warning('Application question failed: %s',error)
         raise ApplicationError('The FAQ search is unavailable. Please continue with the application.')
     payload=_unchanged(state,before)
-    if triage_value=='5':
-        return out_of_scope(state,payload,handover)
-    if best is None:
-        # contextual message and the rewrite was unavailable: nothing was searched
-        best=('no_match',[],'',message,'rewritten',None)
-    status,found,text,query,how,decision=best
+    decision=(state.get('last_search') or {}).get('decision')
+    tried=[how]
     during=field.get('id')
     if related is None:
         state['help_last_message']=message[:500]
         state['help_last_rewrite']=rewritten
     # "Understood as" whenever a rewrite was made, also when it found nothing, so a wrong reading is visible.
     shown={'searched_for':rewritten} if rewritten else {}
-    last_shown=panel_context.shown_id(state,payload)
     log.info('Application question how=%s tried=%s decision=%s',how,tried,status)
     if status=='unavailable':
         ilog.record(state,'faq_ask',decision=status,how=how,tried=tried,during=during)
         result=dict(application=True,status='faq_unavailable',
                     response=rr.plain(text) or 'I could not find an answer to that.',**shown)
-        if handover:result['handover']=handover
         return result
     direct=[c for c in found if c['id']==related] if related is not None else []
     if direct:
@@ -784,7 +735,6 @@ def ask(state,data):
         rr.log_outcome(state,'panel','answer',None,direct,how)
         result=_show(state,direct[0],how,message)
         result.update(shown)
-        if handover:result['handover']=handover
         return result
     # The outcome function (nine rows), written into DCR before anything is shown.
     settled=rr.settle_turn(state,payload,rr.decide_turn(state,decision or 'no_match',[c.get('tier') for c in found]),'panel')
@@ -794,8 +744,6 @@ def ask(state,data):
     if outcome in ('answer','confirm','offer','clarify') and not items:
         log.error('Outcome %s (row %s) has nothing to show; treating as not covered',outcome,row)
         outcome='not_covered'
-    if outcome=='confirm' and not rr.flag('CONFIRM_LONE_SURVIVOR','1'):
-        outcome='answer'   # today's behaviour; the log keeps the table's row 6
     if related is not None and outcome=='answer':
         outcome,row='confirm',6   # the clicked title brought back a different FAQ: ask before showing it
     payload=_unchanged(state,before)
@@ -803,34 +751,21 @@ def ask(state,data):
         ilog.record(state,'faq_ask',decision='no_match',how=how,tried=tried,during=during)
         rr.log_decision(state,'panel',settled,[],how,outcome=outcome)
         result=dict(application=True,status='faq_no_match',
-                    response=rr.plain(text) or 'I could not find an answer to that.',**shown)
+                    response=rr.plain(text) or ort.message_text(payload,'FAQ_NoMatch')
+                    or 'I could not find an answer to that.',**shown)
         if outcome=='handover':
-            if handover:
-                ort.acknowledge(state,'Help_Handover')   # a handover block was already shown this turn (deadline, distress)
-            else:
-                handover=escalate(state,2,'%d questions in a row without a usable answer'%(rr.counters(state)['misses']+1),once=True)
+            handover=escalate(state,2,'%d questions in a row without a usable answer'%(rr.counters(state)['misses']+1),once=True)
+            if handover:result['handover']=handover
             rr.advance(state,'handover')
         else:
             rr.advance(state,'not_covered')
-        if handover:result['handover']=handover
         return result
     ilog.record(state,'faq_ask',decision='found',how=how,tried=tried,candidates=[c['id'] for c in found],
                 during=during)
-    if outcome in ('answer','confirm','offer') and contextual and [c['id'] for c in items]==[last_shown]:
-        # A follow-up whose only match is the FAQ just shown: the FAQ has nothing more on it. Say so instead of
-        # showing the same answer again. The wording depends on what the relevance check said about the FAQ pointed
-        # back to (WD1): it answers the follow-up, or it is only the closest the FAQ has.
-        ilog.record(state,'faq_ask',decision='same_faq',how=how,tried=tried,during=during)
-        rr.log_decision(state,'panel',settled,items,how,outcome=outcome,row=row,same_faq=True)
-        rr.advance(state,{'answer':'answered','confirm':'confirm_shown','offer':'offer'}[outcome])
-        covers=items[0].get('tier')=='answers'
-        return dict(application=True,status='faq_no_match',same_faq=True,**shown,
-                    response=SAME_FAQ_COVERS if covers else SAME_FAQ_CLOSEST)
     rr.log_decision(state,'panel',settled,items,how,outcome=outcome,row=row)
     if outcome=='answer':
         result=_show(state,items[0],how,message)
         result.update(shown)
-        if handover:result['handover']=handover
         return result
     match_id=secrets.token_urlsafe(24)
     state['application_match']=dict(id=match_id,candidates=items,kind=outcome,turn=state.get('turn'))
@@ -849,52 +784,46 @@ def ask(state,data):
         rr.advance(state,'offer' if outcome=='offer' else 'clarify_candidates')
         result=dict(application=True,status='faq_clarify',response=rr.outcome_message(payload,row if row in (7,8) else 7),
                     match_id=match_id,candidates=candidates,**shown)
-    if handover:result['handover']=handover
     return result
 
-def panel_triage(message,payload,triage):
-    """The triage for an unscoped typed message: the classifier chooses between 1 (a question) and 5 (out of scope).
-
-    Returns (value, comment) for FAQ_Triage. 'unsure', a model that is down, a dictionary that is not the host
-    contract, or any other value gives 1: the panel searches rather than refuses.
-    """
-    default=('1','explicit question during the application')
-    try:
-        values=[{'value':c['value'],'label':c['question']} for c in choices(triage) if c['value'] in ('1','5')]
-    except rr.StateError as error:
-        log.warning('Panel triage dictionary unreadable (%s); searching',error)
-        return default
-    if {v['value'] for v in values}!={'1','5'}:
-        log.warning('FAQ_Triage has no values 1 and 5; the panel searches without a triage')
-        return default
-    try:
-        decision=rr.classify('triage',message,rr.plain(triage.get('description')),values,None,rr.dcr_context(payload))
-    except llm.LLMError as error:
-        log.warning('Panel triage unavailable (%s); searching',error)
-        return '1','triage unavailable; default search'
-    if decision.get('unsure') or decision.get('value') not in ('1','5'):
-        return '1','triage unsure; searching'
-    return decision['value'],(str(decision.get('reason') or '')[:300] or default[1])
-
-def out_of_scope(state,payload,handover=None):
+def out_of_scope(state,payload):
     """Row 1 of the outcome table in the panel: FAQ_Triage = 5 made FAQ_OutOfScope pending. Nothing is searched."""
     settled=rr.settle_turn(state,payload,oc.decide('out_of_scope',None,[],rr.counters(state)['clarified']),'panel')
     rr.log_decision(state,'panel',settled,[],'typed')
     ilog.record(state,'faq_ask',decision='out_of_scope',during=((state.get('application_prompt') or {}).get('field') or {}).get('id'))
     text=rr.show_label(state,payload,'FAQOutOfScope','That is outside what I can help with.')   # acknowledges the event
     rr.advance(state,'out_of_scope')
-    result=dict(application=True,status='faq_out_of_scope',response=rr.plain(text))
-    if handover:result['handover']=handover
-    return result
+    return dict(application=True,status='faq_out_of_scope',response=rr.plain(text))
 
 @turn_trace.turn('panel')
 @panel_context.persist
+@cv3.localize_turn
+@preserve_application_field
 def confirm(state,data):
     """Show the chosen FAQ answer verbatim from the retrieval result and record it in DCR as context."""
     issued=state.get('application_match')
     if not issued or data.get('match_id')!=issued['id']:
         raise ApplicationError('That question has expired. Please ask again.')
     kind=issued.get('kind') or 'clarify'
+    if kind=='conversation_clarify':
+        context=rr.conversation_state(state)
+        if not context.context().get('pending_clarification'):
+            state.pop('application_match',None)
+            raise ApplicationError('That question has expired. Please ask again.')
+        selected=data.get('candidate_key')
+        if selected=='none':
+            state.pop('application_match',None)
+            rr.conversation_state(state).clear_pending_clarification()
+            return dict(application=True,status='faq_none',response='Please tell me what you mean.')
+        candidate=next((c for c in issued['candidates'] if c['candidate_key']==selected),None)
+        if candidate is None:raise ApplicationError('Choose one of the displayed items.')
+        query=(issued.get('queries') or {}).get(candidate['question'])
+        if not query:raise ApplicationError('That clarification has expired. Please ask again.')
+        proposal=dict(intent='clarification_reply',scope='in_scope',search_behavior='search_resolved',
+                      resolved_question=query,prompt_reply_value=None,
+                      selection=(candidate['question'],selected,issued['id']))
+        state.pop('application_match',None)
+        return _ask(state,{'message':candidate['question'],'scope':issued.get('scope')},interpretation=proposal)
     if data.get('candidate_key')=='none':
         state.pop('application_match',None)
         rr.log_reaction(state,'panel',kind,'rejected' if kind=='confirm' else 'none_of_these',turn=issued.get('turn'))
@@ -910,6 +839,8 @@ def confirm(state,data):
                     turn=issued.get('turn'))
     return _show(state,chosen[0],'chosen')
 
+@cv3.localize_turn
+@preserve_application_field
 def determination(state,data):
     """The applicant answered the follow-up determination shown with an answer. Never touches application state."""
     prompt=rr.current(state)
@@ -941,7 +872,25 @@ def install(app,session_store,credentials):
             yield None
             return
         with session_lock:
+            if state.get('_reliability_pause'):
+                raise reliable.SessionPaused('Check session status before continuing.')
             yield state
+
+    def reliable_help(sid, data, function):
+        with lock:
+            state = session_store.get(sid)
+        if not state or 'application_answers' not in state:
+            return jsonify(error='Start the demo application first.'), 400
+        request_id = request.headers.get('X-Conversation-Request-ID')
+        if not reliable.valid_request_id(request_id):
+            return jsonify(reliable.invalid_request_id(state, 'panel')), 400
+        try:
+            return jsonify(reliable.run(state, data, function, surface='panel', request_id=request_id))
+        except ApplicationError as error:
+            return jsonify(error=str(error)), 400
+        except Exception:
+            return jsonify(error='DCR is unavailable. Please check session status.', reliability=True,
+                           recovery_required=True), 502
 
     @app.post('/application/init')
     def application_init():
@@ -959,6 +908,7 @@ def install(app,session_store,credentials):
             if not state['simulation_id']:raise ApplicationError('DCR could not create the application session.')
             ilog.start(state,gid,state['simulation_id'],interface='panel')
             result=start(state)
+            result.update(reliable.metadata())
             with lock:session_store[sid]=state
             return jsonify(result)
         except ApplicationError as e:return jsonify(error=str(e)),400
@@ -967,29 +917,17 @@ def install(app,session_store,credentials):
     def application_ask():
         sid=request.headers.get('X-Session-ID');data=request.get_json(silent=True)
         if not isinstance(data,dict):return jsonify(error='Invalid request.'),400
-        with locked_state(sid) as state:
-            if not state or 'application_answers' not in state:return jsonify(error='Start the demo application first.'),400
-            try:return jsonify(ask(state,data))
-            except ApplicationError as e:return jsonify(error=str(e)),400
-            except Exception:return jsonify(error='DCR is unavailable. Please reload to check the current state.'),502
+        return reliable_help(sid,data,ask)
     @app.post('/application/confirm')
     def application_confirm():
         sid=request.headers.get('X-Session-ID');data=request.get_json(silent=True)
         if not isinstance(data,dict):return jsonify(error='Invalid request.'),400
-        with locked_state(sid) as state:
-            if not state or 'application_answers' not in state:return jsonify(error='Start the demo application first.'),400
-            try:return jsonify(confirm(state,data))
-            except ApplicationError as e:return jsonify(error=str(e)),400
-            except Exception:return jsonify(error='DCR is unavailable. Please reload to check the current state.'),502
+        return reliable_help(sid,data,confirm)
     @app.post('/application/determination')
     def application_determination():
         sid=request.headers.get('X-Session-ID');data=request.get_json(silent=True)
         if not isinstance(data,dict):return jsonify(error='Invalid request.'),400
-        with locked_state(sid) as state:
-            if not state or 'application_answers' not in state:return jsonify(error='Start the demo application first.'),400
-            try:return jsonify(determination(state,data))
-            except ApplicationError as e:return jsonify(error=str(e)),400
-            except Exception:return jsonify(error='DCR is unavailable. Please reload to check the current state.'),502
+        return reliable_help(sid,data,determination)
     @app.post('/application/handover')
     def application_handover():
         sid=request.headers.get('X-Session-ID')

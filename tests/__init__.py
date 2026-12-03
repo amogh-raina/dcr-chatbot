@@ -4,7 +4,6 @@ import socket
 
 # Do not read a developer's credentials/configuration when importing app.py in tests.
 os.environ['PYTHON_DOTENV_DISABLED'] = '1'
-os.environ['DECISIONS_ENABLED'] = '0'
 
 # Tests replace HTTP boundaries explicitly. This guard prevents a missed mock from reaching a real service.
 # Opt-in embedding integration tests may download model files.

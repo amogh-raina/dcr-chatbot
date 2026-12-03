@@ -1,0 +1,10 @@
+{
+  "registry_version": "de726cf6b533",
+  "prompts_version": "260345e45c68",
+  "runtime_source_sha256": "71e30d4a8c9ce44f95545de20ca16e049f0c237c53e71bb18a9424a602ba3425",
+  "release_version": "1.0.0",
+  "commit": "local",
+  "catalogue_version": "sha256:60a2952f9bfdde939230d6692d215c77cad84edd55fa704a308a512e038176ed",
+  "index_version": "sha256:abc9d72f3956dcba2fa020e0b42c848a3e8ff91a8513bdeec755274c512b522d",
+  "bundle_manifest_sha256": "cdd86d0f8adf64688f92c12e4588d120ec2a91e2b815fc665b4a2b0d34b31ce5"
+}

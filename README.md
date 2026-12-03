@@ -1,54 +1,30 @@
 # DCR FAQ and application demo
 
-A Flask/React demo for SU disability supplement questions and a simulated application. DCR controls the
-conversation and application events. The retrieval pilot searches a reviewed FAQ catalogue, uses model
-classifiers to assess relevance and context, and asks the person to confirm uncertain matches.
+A Flask and React demo for questions about the SU disability supplement and a simulated application. DCR remains the authority for process events, choices, pending state, answers and navigation. Retrieval supplies candidates through a DCR effect. Login and file uploads inside the application are simulated; sessions are process-local.
 
-## Install and run
+The supported release uses the conversation and reliability paths, OpenRouter generation and decisions models, and a separately served FAQ knowledge bundle. The [current release record](docs/specs/2026-12-03_release_consolidation.md) distinguishes verified work from the remaining pilot gates. No hosted deployment or complete live evaluation of the new bundle has been accepted.
 
-Use **Python 3.12**. From this repository's root:
+## Local setup
+
+Use Python 3.12 from the repository root:
 
 ```sh
-python3 -m venv .venv
+uv venv --python 3.12 .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+uv pip install --python .venv/bin/python -r requirements.txt -r faq_search/requirements.txt
 ```
 
-On Windows use `py -3.12 -m venv .venv`, then `.venv\Scripts\activate`.
-Copy [`.env.example`](.env.example) to `.env` and fill in credentials privately.
-You need DCR access (`ROOT_URL`, `API_KEY`, optionally `TOKEN`) and `OPENAI_API_KEY` for model classifiers.
-Never commit `.env` or put credentials into graph exports.
+Copy [`.env.example`](.env.example) to `.env` and supply values privately. The supported environment contains `API_KEY`, optional `TOKEN`, `OPENROUTER_API_KEY`, `FAQ_API_KEY`, `DCR_GRAPH_ID`, `DEMO_USERNAME`, and `DEMO_PASSWORD_HASH`. `TOKEN` falls back to `API_KEY` when absent. Never commit `.env` or disclose credentials. The [deployment guide](docs/guides/DEPLOY.md) covers access and deployment prerequisites.
+
+Release behavior, provider assignments and the DCR repository URL come from [`config/release.json`](config/release.json). **Migration:** remove historical behavior and model switches, including `ROOT_URL`, from the old environment before starting the release. `python app.py` rejects retired settings instead of silently honoring them; its error names the settings to remove. `OPENAI_API_KEY` is unused by this release. Do not copy old `.env` examples into the release configuration.
+
+The app and retrieval service must use the same validated bundle. The launcher injects `KNOWLEDGE_BUNDLE_DIR` as an operational path; it is not a model or behavior setting. Build and validate a bundle using the [FAQ bundle instructions](faq_search/README.md); retain the checked-in `faq_search/data/` baseline. Configure the Portal effect to reach the retrieval service and authenticate with the matching `FAQ_API_KEY`. Portal graph IDs and effect URLs are deployment-specific; changing a graph requires a new chat.
 
 ```sh
-python app.py
+python -m dcrai.dev --service all
 ```
 
-Open `http://localhost:8080/demo?graphid=<your-imported-graph-id>`. `/` redirects to `/demo`.
-The application demo is at `/application?graphid=<id>`, with simulated login at `/mitid?graphid=<id>`.
-The UI's fallback ID is `2012701`; it is a historical default, not a guarantee of graph access or the latest revision.
-For the current retrieval pilot, import the credential-free
-[`SU_handicaptillaeg_FAQ_Retrieval_Clean_NoEffect.xml`](xml%20graphs/SU_handicaptillaeg_FAQ_Retrieval_Clean_NoEffect.xml)
-and use the ID assigned by your Portal. See [deployment and effect setup](docs/guides/DEPLOY.md).
-
-### Retrieval service
-
-Retrieval graphs call a **separate search service** through a DCR effect. Install its dependencies in the same
-environment and start it in a second terminal:
-
-```sh
-python -m pip install -r faq_search/requirements.txt
-python -m faq_search.api
-```
-
-Set `FAQ_API_KEY` in `.env`, and configure the same key on the graph's retrieval Robots in the Portal.
-The service defaults to `127.0.0.1:8090`; expose it to DCR through your deployment or tunnel.
-The first start downloads the embedding model named in
-[`faq_embeddings_meta.json`](faq_search/data/faq_embeddings_meta.json) (currently Qwen3-Embedding-0.6B).
-The main app's `USE_LOCAL_RETRIEVER=1` setting also needs these dependencies for local matching.
-`FAQ_MATCH_MODEL` names an OpenAI classifier, not the embedding model.
-
-The included demo is fictional: login does not authenticate and attachments only record filenames.
-Sessions are process-local. See [application behaviour](docs/guides/APPLICATION_DEMO.md).
+Open `http://127.0.0.1:8080/demo`; the configured `DCR_GRAPH_ID` selects the graph. The search service listens on loopback port 8090 and needs a reachable, authenticated endpoint for DCR effects. See the [local development guide](docs/guides/LOCAL_DEVELOPMENT.md) for bundle setup, tunnel instructions, and key rotation. The source baseline recorded for this work is graph `2014118` at revision `464428caed95`; it does not establish the current state of another Portal or effect.
 
 ## Development checks
 
@@ -57,15 +33,6 @@ python -m pip install -r requirements-dev.txt
 python -m ruff check .
 python -m unittest discover -s tests -t .
 python scripts/check_repo.py
-```
-
-Ordinary unit tests run without model calls or weight downloads. Embedding quality checks are opt-in:
-`RUN_RETRIEVAL_EVAL=1 python -m unittest discover -s tests -t . -p test_faq_retriever.py`.
-Model/Portal evaluations and their prerequisites are described in [evals/README.md](evals/README.md).
-
-Editing the React UI requires **Node.js 22.13+**:
-
-```sh
 cd demo-ui
 npm ci
 npm run lint
@@ -73,27 +40,15 @@ npm test
 npm run build
 ```
 
-Commit `static/demo/` with frontend source changes; the clean build removes obsolete hashed bundles.
-GitHub Actions runs Python checks and verifies that the committed demo matches the source.
-Python lint enforces correctness (`E4`, `E9`, `F`), while ESLint also checks React hook dependencies.
-Dependencies remain pip requirements for now; a uv project/lock migration can be done separately.
+Ordinary tests must not invoke paid models or download weights. See [evaluation instructions](evals/README.md) for live runs and [the release record](docs/specs/2026-12-03_release_consolidation.md) for completed and pending checks. Frontend changes require rebuilding and committing `static/demo/` with their source. Optional browser tests use the local mock backend: `npm run test:ui` after installing Playwright's Chromium.
 
 ## Repository map
 
-| Path | Purpose |
-|---|---|
-| `app.py`, `dcrai/` | Flask endpoints, DCR boundary, chat/application flows, model calls, configuration and observability |
-| `demo-ui/`, `static/demo/` | React source and deployable build |
-| `templates/`, `static/script.js` | Older browser client |
-| `faq_search/` | Search API, retriever, data builder and checked-in catalogue/vectors |
-| `tools/clean_graph/`, `xml graphs/` | Reproducible current graph builder and reference graphs |
-| `prompts/`, `evals/`, `tests/` | Model instructions, evaluation material and automated checks |
-| `docs/`, `AGENTS.md`, `CLAUDE.md` | Documentation, shared agent guide, Claude import |
-| `traces/` | Private runtime JSONL, registry snapshots and DCR snapshots; ignored except its README |
+- `app.py`, `dcrai/`: app factory, DCR integration, conversation, application and model boundaries.
+- `faq_search/`: retrieval service and versioned knowledge bundle tooling.
+- `demo-ui/`, `static/demo/`: React source and built assets; the retired browser client is in the local ignored archive and Git history.
+- `tools/clean_graph/`, `xml graphs/`: graph tooling and reference exports.
+- `prompts/`, `tests/`, `evals/`: instructions, offline tests and evaluation evidence.
+- `docs/`, [AGENTS.md](AGENTS.md): documentation and shared agent instructions.
 
-Start with [the documentation index](docs/README.md), [architecture](docs/architecture/Overview.md),
-[agent guide](AGENTS.md), [DCR skill setup](docs/guides/DCR_SKILL.md), [trace format and readable exports](traces/README.md), and
-[the repository review](docs/guides/REPOSITORY_REVIEW.md).
-
-Optional browser checks: from `demo-ui/`, run `npx playwright install chromium`, then `npm run test:ui`.
-They use a local mock backend and save ignored screenshots; see [the application guide](docs/guides/APPLICATION_DEMO.md).
+Start with the [documentation index](docs/README.md), [graph skill guide](docs/guides/DCR_SKILL.md), and [trace handling](traces/README.md).

@@ -42,7 +42,7 @@ The Help panel uses the current field's help text/topic/related FAQ tags when qu
 can ask a general question with that context off. It uses relevance/context classifiers and the separate search
 service, offers confirmation or related questions, and may ask modelled follow-up determinations or offer a
 human handover. `Panel_Context` stores its context when enabled; `Help_UserQuestion` and `Help_Retrieve`
-separate its retrieval from the standalone chat. `OUTCOME_MODE=code` remains the default.
+separate its retrieval from the standalone chat. `OUTCOME_MODE=dcr` is the default; `code` remains a rollback.
 
 See [architecture](../architecture/Overview.md), [spec 02](../specs/02-registry-and-trace-record.md),
 [spec 03](../specs/03-graph-split-outcome-table-dmn.md) and [trace format](../../traces/README.md).

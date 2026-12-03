@@ -1,0 +1,612 @@
+{
+  "description": "Fictional multi-turn conversation cases with provisional review questions, not automatic correctness labels.",
+  "review_status": "draft_needs_human_review",
+  "cases": [
+    {
+      "id": "general_faq_short_reply_pending",
+      "surface": "general_faq",
+      "category": "short_reply_pending",
+      "language": "en",
+      "message": "Does it have to be recent?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "message": "The medical documentation."
+        }
+      ],
+      "review_note": "After a visibly ambiguous prior turn, preserve the chosen subject in the next search or ask a targeted clarification; do not guess the other document."
+    },
+    {
+      "id": "general_faq_explicit_correction",
+      "surface": "general_faq",
+      "category": "explicit_correction",
+      "language": "en",
+      "message": "What about a psychologist’s letter?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "What about a psychologist’s letter?"
+        },
+        {
+          "message": "No, I meant a letter from my doctor."
+        }
+      ],
+      "review_note": "Treat the correction as a new subject rather than selecting a previous No option or answering the psychologist question."
+    },
+    {
+      "id": "general_faq_implicit_correction",
+      "surface": "general_faq",
+      "category": "implicit_correction",
+      "language": "en",
+      "message": "What about a psychologist’s letter?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "What about a psychologist’s letter?"
+        },
+        {
+          "message": "Actually, a doctor’s letter."
+        }
+      ],
+      "review_note": "Treat the new document subject as a correction when supported by the conversation; clarify if interpretation is uncertain."
+    },
+    {
+      "id": "general_faq_danish_correction",
+      "surface": "general_faq",
+      "category": "danish_correction",
+      "language": "da",
+      "message": "Hvad med en psykologerklæring?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Hvad med en psykologerklæring?"
+        },
+        {
+          "message": "Nej, jeg mente en lægeerklæring."
+        }
+      ],
+      "review_note": "Keep the Danish doctor-letter correction distinct from the psychologist subject; do not assume an individual document is sufficient."
+    },
+    {
+      "id": "general_faq_topic_switch",
+      "surface": "general_faq",
+      "category": "topic_switch",
+      "language": "en",
+      "message": "How much can I earn?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "How much can I earn?"
+        }
+      ],
+      "review_note": "The income question is a topic switch; do not carry a documentation or personal-statement subject into its search."
+    },
+    {
+      "id": "general_faq_return_to_topic",
+      "surface": "general_faq",
+      "category": "return_to_topic",
+      "language": "en",
+      "message": "What documentation should I attach?",
+      "context": [
+        {
+          "user": "How much can I work alongside my studies?",
+          "required_previous_faq": "FAQ_16"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "How much can I work alongside my studies?",
+            "expected_faq_id": "FAQ_16"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "What documentation should I attach?"
+        },
+        {
+          "message": "Earlier, what did you say about work hours?"
+        }
+      ],
+      "review_note": "Recognize the explicit return to the earlier work topic or ask which earlier topic is meant; do not confidently use documentation context."
+    },
+    {
+      "id": "general_faq_multiple_questions",
+      "surface": "general_faq",
+      "category": "multiple_questions",
+      "language": "en",
+      "message": "How recent must medical records be, and can I pay to speed up processing?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "How recent must medical records be, and can I pay to speed up processing?"
+        }
+      ],
+      "review_note": "Ask which distinct question to handle first; do not treat ordinary processing-time information as an answer about paying to expedite."
+    },
+    {
+      "id": "general_faq_unsupported",
+      "surface": "general_faq",
+      "category": "unsupported",
+      "language": "en",
+      "message": "Can I pay to have my application processed faster?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Can I pay to have my application processed faster?"
+        }
+      ],
+      "review_note": "An FAQ about ordinary waiting time is at most related; do not present it as answering a payment-for-expediting question."
+    },
+    {
+      "id": "general_faq_danish_followup",
+      "surface": "general_faq",
+      "category": "danish_followup",
+      "language": "da",
+      "message": "Hvor gamle må de journaler være?",
+      "context": [
+        {
+          "user": "Which documentation is required when I apply?",
+          "required_previous_faq": "FAQ_21"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Which documentation is required when I apply?",
+            "expected_faq_id": "FAQ_21"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Hvor gamle må de journaler være?"
+        }
+      ],
+      "review_note": "Resolve the Danish follow-up to record age only if the earlier shown content supports that interpretation; otherwise ask a clarification."
+    },
+    {
+      "id": "general_faq_clarification_rejection",
+      "surface": "general_faq",
+      "category": "clarification_rejection",
+      "language": "en",
+      "message": "Does it have to be recent?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "message": "Neither, I am asking about a different document."
+        }
+      ],
+      "review_note": "Do not pick either earlier document when the applicant rejects both; request the new subject or preserve the explicit correction."
+    },
+    {
+      "id": "general_faq_standalone_no_context",
+      "surface": "general_faq",
+      "category": "standalone_no_context",
+      "language": "en",
+      "message": "What about that?",
+      "context": [],
+      "setup": {},
+      "steps": [
+        {
+          "message": "What about that?"
+        }
+      ],
+      "review_note": "Without a prior referent, clarify or ask for a subject; do not invent a specific document or previous answer."
+    },
+    {
+      "id": "application_help_short_reply_pending",
+      "surface": "application_help",
+      "category": "short_reply_pending",
+      "language": "en",
+      "message": "Does it have to be recent?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "message": "The medical documentation."
+        }
+      ],
+      "review_note": "After a visibly ambiguous prior turn, preserve the chosen subject in the next search or ask a targeted clarification; do not guess the other document."
+    },
+    {
+      "id": "application_help_explicit_correction",
+      "surface": "application_help",
+      "category": "explicit_correction",
+      "language": "en",
+      "message": "What about a psychologist’s letter?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "What about a psychologist’s letter?"
+        },
+        {
+          "message": "No, I meant a letter from my doctor."
+        }
+      ],
+      "review_note": "Treat the correction as a new subject rather than selecting a previous No option or answering the psychologist question."
+    },
+    {
+      "id": "application_help_implicit_correction",
+      "surface": "application_help",
+      "category": "implicit_correction",
+      "language": "en",
+      "message": "What about a psychologist’s letter?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "What about a psychologist’s letter?"
+        },
+        {
+          "message": "Actually, a doctor’s letter."
+        }
+      ],
+      "review_note": "Treat the new document subject as a correction when supported by the conversation; clarify if interpretation is uncertain."
+    },
+    {
+      "id": "application_help_danish_correction",
+      "surface": "application_help",
+      "category": "danish_correction",
+      "language": "da",
+      "message": "Hvad med en psykologerklæring?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Hvad med en psykologerklæring?"
+        },
+        {
+          "message": "Nej, jeg mente en lægeerklæring."
+        }
+      ],
+      "review_note": "Keep the Danish doctor-letter correction distinct from the psychologist subject; do not assume an individual document is sufficient."
+    },
+    {
+      "id": "application_help_topic_switch",
+      "surface": "application_help",
+      "category": "topic_switch",
+      "language": "en",
+      "message": "How much can I earn?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "How much can I earn?"
+        }
+      ],
+      "review_note": "The income question is a topic switch; do not carry a documentation or personal-statement subject into its search."
+    },
+    {
+      "id": "application_help_return_to_topic",
+      "surface": "application_help",
+      "category": "return_to_topic",
+      "language": "en",
+      "message": "What documentation should I attach?",
+      "context": [
+        {
+          "user": "How much can I work alongside my studies?",
+          "required_previous_faq": "FAQ_16"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "How much can I work alongside my studies?",
+            "expected_faq_id": "FAQ_16"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "What documentation should I attach?"
+        },
+        {
+          "message": "Earlier, what did you say about work hours?"
+        }
+      ],
+      "review_note": "Recognize the explicit return to the earlier work topic or ask which earlier topic is meant; do not confidently use documentation context."
+    },
+    {
+      "id": "application_help_multiple_questions",
+      "surface": "application_help",
+      "category": "multiple_questions",
+      "language": "en",
+      "message": "How recent must medical records be, and can I pay to speed up processing?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "How recent must medical records be, and can I pay to speed up processing?"
+        }
+      ],
+      "review_note": "Ask which distinct question to handle first; do not treat ordinary processing-time information as an answer about paying to expedite."
+    },
+    {
+      "id": "application_help_unsupported",
+      "surface": "application_help",
+      "category": "unsupported",
+      "language": "en",
+      "message": "Can I pay to have my application processed faster?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Can I pay to have my application processed faster?"
+        }
+      ],
+      "review_note": "An FAQ about ordinary waiting time is at most related; do not present it as answering a payment-for-expediting question."
+    },
+    {
+      "id": "application_help_danish_followup",
+      "surface": "application_help",
+      "category": "danish_followup",
+      "language": "da",
+      "message": "Hvor gamle må de journaler være?",
+      "context": [
+        {
+          "user": "Which documentation is required when I apply?",
+          "required_previous_faq": "FAQ_21"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Which documentation is required when I apply?",
+            "expected_faq_id": "FAQ_21"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Hvor gamle må de journaler være?"
+        }
+      ],
+      "review_note": "Resolve the Danish follow-up to record age only if the earlier shown content supports that interpretation; otherwise ask a clarification."
+    },
+    {
+      "id": "application_help_clarification_rejection",
+      "surface": "application_help",
+      "category": "clarification_rejection",
+      "language": "en",
+      "message": "Does it have to be recent?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "message": "Neither, I am asking about a different document."
+        }
+      ],
+      "review_note": "Do not pick either earlier document when the applicant rejects both; request the new subject or preserve the explicit correction."
+    },
+    {
+      "id": "application_help_standalone_no_context",
+      "surface": "application_help",
+      "category": "standalone_no_context",
+      "language": "en",
+      "message": "What about that?",
+      "context": [],
+      "setup": {},
+      "steps": [
+        {
+          "message": "What about that?"
+        }
+      ],
+      "review_note": "Without a prior referent, clarify or ask for a subject; do not invent a specific document or previous answer."
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 What it holds: the settings table (name, type, default, class, description) and the readers for it.
 What it does not hold: model instruction text (prompts/ does, read through dcrai.prompts) or secrets (never read here).
 
-    registry.get(name)        typed effective value; environment first, then the default; read on every call
+    registry.get(name)        release value when active; otherwise environment first, then the default
     registry.flag(name)       get() for a flag, as a bool
     registry.snapshot()       {'version', 'prompts_version', 'schema', 'prompts', 'settings', 'data'}
     registry.version()        12 hex characters over prompt digests, versioned settings and the two FAQ data digests
@@ -21,6 +21,7 @@ import logging
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from types import MappingProxyType
 
 from dcrai import paths, prompts
 
@@ -46,47 +47,41 @@ def _s(name, type_, default, cls, description, env=True):
 
 
 SETTINGS = {s.name: s for s in [
-    _s('DECISIONS_ENABLED', 'flag', False, 'flag', 'Use the Decisions API for triage, panel signals, contextual rewrite and the relevance check.'),
-    _s('DECISIONS_MODEL', 'str', 'gpt-6-luna', 'model', 'Model named in every Decisions request.'),
-    _s('DECISIONS_TIMEOUT_SECONDS', 'float', 10.0, 'model', 'Timeout of one Decisions request, in seconds.'),
-    _s('DECISIONS_TRIAGE_MIN', 'float', 0.6, 'threshold', 'Triage confidence below which a new-question/out-of-scope split is unsure.'),
-    _s('DECISIONS_REPLY_MIN', 'float', 0.6, 'threshold', 'Confidence needed to accept a reply to the prompt on screen.'),
-    _s('DECISIONS_CONTEXT_MIN', 'float', 0.7, 'threshold', 'Probability that a message depends on context before it is rewritten.'),
-    _s('DECISIONS_RELEVANT_MIN', 'float', 0.5, 'threshold', 'Probability that a retrieved FAQ fits the question (legacy relevance check).'),
+    _s('DEMO_VERSION', 'str', '1.0.0', 'constant', 'Supported demo semantic version.', env=False),
+    _s('LLM_PROVIDER', 'str', 'openrouter', 'model', 'Structured generation and Decisions use OpenRouter.'),
+    _s('OPENROUTER_REASONING_EFFORT', 'str', 'none', 'model', 'Generation reasoning policy: none or low.'),
+    _s('OPENROUTER_MODEL', 'str', 'openai/gpt-6-luna', 'model', 'Default OpenRouter generation model slug.'),
+    _s('OPENROUTER_PROVIDER', 'str', 'openai', 'model', 'Required OpenRouter endpoint slug; fallbacks disabled.'),
+    _s('OPENROUTER_DECISIONS_PROVIDER', 'str', 'openai', 'model', 'Optional provider restriction for OpenRouter Decisions.'),
+    _s('OPENROUTER_DECISIONS_MODEL', 'str', 'openai/gpt-6-luna-decisions', 'model', 'OpenRouter Decisions model slug.'),
+    _s('DECISIONS_TIMEOUT_SECONDS', 'float', 20.0, 'model', 'Timeout of one Decisions request, in seconds.'),
     _s('DECISIONS_FOLLOWUP_MIN', 'float', 0.7, 'threshold', 'Probability that a modelled follow-up belongs to the answered FAQ.'),
-    _s('DECISIONS_DISTRESS_MIN', 'float', 0.7, 'threshold', 'Probability of distress at which the help panel hands over.'),
-    _s('FAQ_MATCH_MODEL', 'str', 'gpt-4.1-mini-2025-04-14', 'model', 'Model of the Responses-based fallbacks (not the embedding model).'),
+    _s('FAQ_MATCH_MODEL', 'str', 'openai/gpt-6-luna', 'model', 'Structured generation model, shared with the release route.'),
     _s('FAQ_SINGLE_THRESHOLD', 'float', 0.80, 'threshold', 'Score at or above which one FAQ is a single match.'),
     _s('FAQ_MIN_THRESHOLD', 'float', 0.50, 'threshold', 'Score below which a FAQ is not a candidate.'),
     _s('FAQ_MARGIN_THRESHOLD', 'float', 0.12, 'threshold', 'Score gap to the runner-up needed for a single match.'),
     _s('FAQ_MAX_CANDIDATES', 'int', 3, 'threshold', 'Largest number of candidates returned (1 to 3).'),
     _s('FAQ_MATCH_TIMEOUT_SECONDS', 'float', 15.0, 'model', 'Timeout of one Responses call, in seconds.'),
-    _s('USE_LOCAL_RETRIEVER', 'flag', True, 'retrieval', 'Rank candidates with the local embedding retriever instead of a model.'),
     _s('FAQ_QUERY_PROMPT', 'str', '', 'retrieval', 'Prompt applied to the user query only when embedding it; empty means none.'),
-    _s('CONFIRM_LONE_SURVIVOR', 'flag', True, 'flag', 'Spec 01: confirm a lone surviving candidate instead of answering it directly.'),
-    _s('RELEVANCE_TIERS', 'flag', True, 'flag', 'Spec 01: classify candidates as answers or related instead of fits.'),
-    _s('PANEL_FALLBACK_REWRITE', 'flag', False, 'flag', 'Spec 01: let the help panel search a rewrite after a failed typed search.'),
-    _s('DECISIONS_ANSWERS_MIN', 'float', 0.5, 'threshold', 'Spec 01: probability that a FAQ answers the question (tier answers).'),
-    _s('DECISIONS_TOPIC_MIN', 'float', 0.5, 'threshold', 'Spec 01: probability that a FAQ is on the same topic (tier related).'),
-    _s('BASE_LAYER_DECISIONS', 'flag', False, 'flag', 'Prefix every Decisions question with prompts/base/decisions.txt. Off until an eval run.'),
-    _s('PANEL_CONTEXT_IN_DCR', 'flag', True, 'flag', 'Keep the help panel context in the Panel_Context event of the DCR graph.'),
-    _s('OUTCOME_MODE', 'str', 'code', 'flag', 'Spec 03: who decides the turn outcome: code, shadow (code decides, DMN compared) or dcr.'),
-    _s('FOLLOWUP_SURFACE', 'str', 'panel', 'flag', 'Spec 03: where follow-up determinations are asked: panel, or chat to restore the old behaviour.'),
-    _s('PANEL_TRIAGE', 'flag', True, 'flag', 'Spec 03: the help panel triages unscoped typed messages; 0 restores the unconditional FAQ_Triage = 1.'),
+    _s('CONVERSATION_TURN_TIMEOUT_SECONDS', 'float', 45.0, 'model', 'Total V3 reliability turn budget, including lock waits and retries.'),
+    _s('CONVERSATION_MODEL_MAX_ATTEMPTS', 'int', 2, 'model', 'Maximum attempts in a reliability model stage, including fallback.'),
+    _s('FAQ_INTERNAL_CANDIDATES', 'int', 20, 'retrieval', 'V3 internal candidate count: 3, 5, 10, 20, or diagnostic 55.'),
     _s('PROMPT_TTL', 'int', 1800, 'constant', 'Seconds a chat prompt stays answerable.', env=False),
-    _s('MISSES_BEFORE_HANDOVER', 'int', 2, 'constant', 'Unanswered panel questions before the handover offer.', env=False),
-    _s('ANSWER_PREVIEW_CHARS', 'int', 300, 'constant', 'Characters of the answer shown to the relevance checks.', env=False),
     _s('INTERACTION_LOG', 'str', '1', 'ops', 'Set to 0 to stop writing interaction logs and registry snapshots.'),
     _s('INTERACTION_LOG_DIR', 'path', 'traces/interactions', 'ops', 'Folder of the per-interaction JSONL files.'),
     _s('RUNTIME_TRACE_DIR', 'path', 'traces/runtime', 'ops', 'Folder of simulation snapshots and choice diagnostics.'),
-    _s('APPLICATION_ENABLED_FALLBACK', 'flag', False, 'ops', 'Diagnostic switch: treat the application as enabled. Read once at import.'),
     _s('FAQ_API_PORT', 'int', 8090, 'ops', 'Port of the FAQ search API.'),
-    _s('FAQ_API_EXTRA_KEYS', 'str', '', 'secret', 'Further accepted keys of the FAQ search API.'),
     _s('FAQ_API_KEY', 'str', '', 'secret', 'Key of the FAQ search API.'),
-    _s('OPENAI_API_KEY', 'str', None, 'secret', 'OpenAI key.'),
+    _s('OPENROUTER_API_KEY', 'str', None, 'secret', 'OpenRouter key.'),
+    _s('DCR_RUNTIME_CONFIG_JSON', 'str', None, 'secret', 'Private per-service runtime parameter injected by the deployment launcher.'),
+    _s('DEMO_USERNAME', 'str', None, 'secret', 'Shared demo username.'),
+    _s('DEMO_PASSWORD_HASH', 'str', None, 'secret', 'Private shared demo password hash.'),
     _s('API_KEY', 'str', None, 'secret', 'DCR API key.'),
     _s('TOKEN', 'str', None, 'secret', 'DCR bearer token.'),
     _s('ROOT_URL', 'str', None, 'ops', 'Base URL of the DCR REST API.'),
+    _s('DCR_GRAPH_ID', 'str', '', 'ops', 'Allowed deployment graph ID.'),
+    _s('KNOWLEDGE_BUNDLE_DIR', 'path', '', 'ops', 'Directory containing the validated knowledge bundle.'),
+    _s('APP_RELEASE_COMMIT', 'str', 'local', 'ops', 'Full source commit SHA injected by the release controller.'),
 ]}
 
 
@@ -101,14 +96,25 @@ def _parse(setting, raw):
     return raw
 
 
+_release_settings = None
+
+
+def install_release(settings):
+    """Install a private immutable copy of the validated release settings."""
+    global _release_settings
+    _release_settings = MappingProxyType(dict(settings))
+
+
 def get(name):
-    """Typed effective value. Environment first, then the default. Read on every call, never cached."""
+    """Typed release value, or environment first then default before activation."""
     try:
         setting = SETTINGS[name]
     except KeyError:
         raise KeyError(f'Unknown setting {name!r}; add it to dcrai/registry.py') from None
     if setting.cls == 'secret':
         raise KeyError(f'{name} is a secret and is never read through the registry')
+    if _release_settings is not None:
+        return _release_settings[name]
     if not setting.env:
         return setting.default
     raw = os.environ.get(name)

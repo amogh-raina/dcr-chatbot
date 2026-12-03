@@ -1,0 +1,387 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Single-instance DCR pilot with private CloudFront VPC origin and SSM administration.
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+  com.aws.cloudformation.Context:
+    ref: [deploy/README.md]
+Parameters:
+  LatestAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+  CloudFrontServiceSecurityGroupId:
+    Type: String
+    Default: ''
+    Description: CloudFront-created VPC-origin security group, supplied after origin creation.
+    AllowedPattern: '(|sg-[a-f0-9]{8,17})'
+  ComposeVersion:
+    Type: String
+    Description: Reviewed Docker Compose release tag, for example v2.39.4.
+    AllowedPattern: '^v[0-9]+\.[0-9]+\.[0-9]+$'
+  ComposeSha256:
+    Type: String
+    Description: Independently verified SHA-256 for the linux-x86_64 Docker Compose binary.
+    AllowedPattern: '^[a-f0-9]{64}$'
+  GitHubRepository:
+    Type: String
+    Description: GitHub owner/repository with a protected production environment.
+    AllowedPattern: '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$'
+  ExistingGitHubOIDCProviderArn:
+    Type: String
+    Default: ''
+    AllowedPattern: '(|arn:aws:iam::[0-9]{12}:oidc-provider/token.actions.githubusercontent.com)'
+Conditions:
+  HasCloudFrontSecurityGroup: !Not [!Equals [!Ref CloudFrontServiceSecurityGroupId, '']]
+  CreateGitHubProvider: !Equals [!Ref ExistingGitHubOIDCProviderArn, '']
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.72.0.0/16
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+  InternetGateway:
+    Type: AWS::EC2::InternetGateway
+  GatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref InternetGateway
+  PrivateSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.72.0.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: false
+  PublicEgressSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.72.1.0/24
+      AvailabilityZone: !GetAtt PrivateSubnet.AvailabilityZone
+      MapPublicIpOnLaunch: false
+  PrivateRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+  PrivateSubnetRoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId: !Ref PrivateRouteTable
+      SubnetId: !Ref PrivateSubnet
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+  InternetRoute:
+    Type: AWS::EC2::Route
+    DependsOn: GatewayAttachment
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref InternetGateway
+  PublicSubnetRoute:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      SubnetId: !Ref PublicEgressSubnet
+  EgressSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Allows the host to initiate outbound API and package requests via its second interface.
+        must: Never add inbound rules; the public address must not accept application traffic.
+    Properties:
+      GroupDescription: Outbound-only public interface
+      VpcId: !Ref Vpc
+  EgressInterface:
+    Type: AWS::EC2::NetworkInterface
+    Properties:
+      SubnetId: !Ref PublicEgressSubnet
+      GroupSet: [!Ref EgressSecurityGroup]
+      Description: Outbound-only public interface for pilot host
+  EgressAddress:
+    Type: AWS::EC2::EIP
+    DependsOn: GatewayAttachment
+    Properties: {Domain: vpc}
+  EgressAddressAssociation:
+    Type: AWS::EC2::EIPAssociation
+    DependsOn: Instance
+    Properties:
+      AllocationId: !GetAtt EgressAddress.AllocationId
+      NetworkInterfaceId: !Ref EgressInterface
+  InstanceSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Only the CloudFront VPC-origin service may reach the gateway.
+        must: No SSH or public application ingress.
+    Properties:
+      GroupDescription: CloudFront VPC-origin gateway only
+      VpcId: !Ref Vpc
+  OriginIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Condition: HasCloudFrontSecurityGroup
+    Properties:
+      GroupId: !Ref InstanceSecurityGroup
+      SourceSecurityGroupId: !Ref CloudFrontServiceSecurityGroupId
+      IpProtocol: tcp
+      FromPort: 80
+      ToPort: 80
+  Artifacts:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      VersioningConfiguration: {Status: Enabled}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  ArtifactPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Artifacts
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource: [!GetAtt Artifacts.Arn, !Sub '${Artifacts.Arn}/*']
+            Condition: {Bool: {'aws:SecureTransport': 'false'}}
+  Images:
+    Type: AWS::ECR::Repository
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      ImageTagMutability: IMMUTABLE
+      ImageScanningConfiguration: {ScanOnPush: true}
+      EncryptionConfiguration: {EncryptionType: AES256}
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ec2.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: managed-instance-agent
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ssm:DescribeAssociation
+                  - ssm:GetDeployablePatchSnapshotForInstance
+                  - ssm:GetDocument
+                  - ssm:DescribeDocument
+                  - ssm:GetManifest
+                  - ssm:ListAssociations
+                  - ssm:ListInstanceAssociations
+                  - ssm:PutComplianceItems
+                  - ssm:PutConfigurePackageResult
+                  - ssm:PutInventory
+                  - ssm:UpdateAssociationStatus
+                  - ssm:UpdateInstanceAssociationStatus
+                  - ssm:UpdateInstanceInformation
+                  - ssmmessages:CreateControlChannel
+                  - ssmmessages:CreateDataChannel
+                  - ssmmessages:OpenControlChannel
+                  - ssmmessages:OpenDataChannel
+                  - ec2messages:AcknowledgeMessage
+                  - ec2messages:DeleteMessage
+                  - ec2messages:FailMessage
+                  - ec2messages:GetEndpoint
+                  - ec2messages:GetMessages
+                  - ec2messages:SendReply
+                Resource: '*'
+        - PolicyName: runtime-artifacts
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub '${Artifacts.Arn}/releases/*'
+              - Effect: Allow
+                Action: ssm:GetParameters
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/runtime/app'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/runtime/retrieval'
+              - Effect: Allow
+                Action: ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer", "ecr:BatchCheckLayerAvailability"]
+                Resource: !GetAtt Images.Arn
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: CreateGitHubProvider
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Authenticate GitHub deployment jobs without long-lived AWS keys.
+        must: Create only when this account does not already have this issuer.
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+  GitHubDeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      MaxSessionDuration: 7200
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If [CreateGitHubProvider, !Ref GitHubOidcProvider, !Ref ExistingGitHubOIDCProviderArn]
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub 'repo:${GitHubRepository}:environment:production'
+      Policies:
+        - PolicyName: release
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['ecr:BatchCheckLayerAvailability', 'ecr:CompleteLayerUpload', 'ecr:InitiateLayerUpload', 'ecr:UploadLayerPart', 'ecr:PutImage', 'ecr:BatchGetImage', 'ecr:DescribeImages']
+                Resource: !GetAtt Images.Arn
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub '${Artifacts.Arn}/bundles/*'
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub '${Artifacts.Arn}/releases/*'
+              - Effect: Allow
+                Action: ssm:SendCommand
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}::document/AWS-RunShellScript'
+                  - !Sub 'arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${Instance}'
+              - Effect: Allow
+                Action: ssm:GetCommandInvocation
+                Resource: '*'
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties: {Roles: [!Ref InstanceRole]}
+  Instance:
+    Type: AWS::EC2::Instance
+    DependsOn: [PublicSubnetRoute, InternetRoute, PrivateSubnetRoute]
+    Properties:
+      ImageId: !Ref LatestAmi
+      InstanceType: t3.micro
+      CreditSpecification: {CPUCredits: standard}
+      IamInstanceProfile: !Ref InstanceProfile
+      NetworkInterfaces:
+        - DeviceIndex: '0'
+          SubnetId: !Ref PrivateSubnet
+          GroupSet: [!Ref InstanceSecurityGroup]
+        - DeviceIndex: '1'
+          NetworkInterfaceId: !Ref EgressInterface
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs: {VolumeType: gp3, VolumeSize: 16, Encrypted: true, DeleteOnTermination: true}
+      MetadataOptions: {HttpTokens: required, HttpPutResponseHopLimit: 1}
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euo pipefail
+          cat > /usr/local/sbin/dcr-egress-route <<'ROUTE'
+          #!/bin/bash
+          set -euo pipefail
+          # CloudFront's ENI is in 10.72.0.0/24; keep its connected route on the primary ENI.
+          for attempt in $(seq 1 60); do
+            LINE=$(ip -o -4 addr show scope global | awk '$4 ~ /^10[.]72[.]1[.]/ {print $2, $4; exit}')
+            if [ -n "$LINE" ]; then
+              DEV=$(echo "$LINE" | awk '{print $1}')
+              ADDR=$(echo "$LINE" | awk '{print $2}' | cut -d/ -f1)
+              ip -4 route replace default via 10.72.1.1 dev "$DEV" src "$ADDR" metric 50
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+          ROUTE
+          chmod 0755 /usr/local/sbin/dcr-egress-route
+          cat > /etc/systemd/system/dcr-egress-route.service <<'UNIT'
+          [Unit]
+          Description=Route outbound traffic through the pilot egress interface
+          Wants=network-online.target
+          After=network-online.target systemd-networkd.service
+          [Service]
+          Type=oneshot
+          ExecStart=/usr/local/sbin/dcr-egress-route
+          RemainAfterExit=yes
+          [Install]
+          WantedBy=multi-user.target
+          UNIT
+          systemctl daemon-reload
+          systemctl enable --now dcr-egress-route.service
+          # Association follows instance creation; wait for its outbound address.
+          for attempt in $(seq 1 90); do
+            if curl --silent --show-error --connect-timeout 2 --max-time 5 --output /dev/null https://ssm.${AWS::Region}.amazonaws.com; then
+              break
+            fi
+            sleep 2
+          done
+          curl --silent --show-error --connect-timeout 2 --max-time 5 --output /dev/null https://ssm.${AWS::Region}.amazonaws.com
+          dnf install -y docker python3.12
+          aws --version
+          install -d -m 0755 /usr/local/lib/docker/cli-plugins
+          curl --fail --silent --show-error --location "https://github.com/docker/compose/releases/download/${ComposeVersion}/docker-compose-linux-x86_64" -o /tmp/docker-compose
+          echo '${ComposeSha256}  /tmp/docker-compose' | sha256sum -c -
+          install -m 0755 /tmp/docker-compose /usr/local/lib/docker/cli-plugins/docker-compose
+          rm /tmp/docker-compose
+          systemctl enable --now docker
+          install -d -m 0700 /opt/dcr-pilot
+          systemctl enable --now amazon-ssm-agent
+  VpcOrigin:
+    Type: AWS::CloudFront::VpcOrigin
+    Properties:
+      VpcOriginEndpointConfig:
+        Name: !Sub '${AWS::StackName}-origin'
+        Arn: !Sub 'arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${Instance}'
+        HTTPPort: 80
+        HTTPSPort: 443
+        OriginProtocolPolicy: http-only
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        HttpVersion: http2
+        Origins:
+          - Id: gateway
+            DomainName: !GetAtt Instance.PrivateDnsName
+            VpcOriginConfig:
+              VpcOriginId: !GetAtt VpcOrigin.Id
+              OriginKeepaliveTimeout: 5
+              OriginReadTimeout: 60
+        DefaultCacheBehavior:
+          TargetOriginId: gateway
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          CachedMethods: [GET, HEAD]
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+        ViewerCertificate: {CloudFrontDefaultCertificate: true}
+Outputs:
+  DeployRoleArn: {Value: !GetAtt GitHubDeployRole.Arn}
+  ArtifactBucket: {Value: !Ref Artifacts}
+  RepositoryUri: {Value: !GetAtt Images.RepositoryUri}
+  InstanceId: {Value: !Ref Instance}
+  OriginSecurityGroup: {Value: !Ref InstanceSecurityGroup}
+  VpcId: {Value: !Ref Vpc}
+  PublicEgressInterface: {Value: !Ref EgressInterface}
+  PublicEgressAddress: {Value: !Ref EgressAddress}
+  DistributionDomain: {Value: !GetAtt Distribution.DomainName}

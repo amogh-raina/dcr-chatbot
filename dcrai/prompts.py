@@ -1,9 +1,9 @@
 """Loads model instructions from the prompts/ folder.
 
 The text of every instruction the code sends to a model lives in prompts/<area>/<name>.txt, not in Python.
-This module only reads it. Names are the path under prompts/ without the extension, for example 'triage/meta'.
+This module only reads it. Names are the path under prompts/ without the extension, for example 'relevance/tiers'.
 
-    prompts.get('triage/meta')   the instruction text (exactly one trailing newline is stripped)
+    prompts.get('relevance/tiers')   the instruction text (exactly one trailing newline is stripped)
     prompts.digest(name)         12-character hash of one instruction, for logging which wording a turn used
     prompts.registry()           {name: digest} for every instruction
     prompts.version()            one hash over the whole registry; changes when any wording changes

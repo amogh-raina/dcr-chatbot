@@ -28,5 +28,5 @@ EVAL_CASES = EVALS / 'cases'        # inputs: labelled queries
 EVAL_RUNS = EVALS / 'runs'          # outputs: cached scores and raw results
 EVAL_REPORTS = EVALS / 'reports'    # outputs: readable reports
 
-FAQ_DATA = ROOT / 'faq_search' / 'data'   # records and embeddings only
+FAQ_DATA = Path(os.getenv('KNOWLEDGE_BUNDLE_DIR') or ROOT / 'faq_search' / 'data')
 GRAPHS = ROOT / 'xml graphs'

@@ -6,7 +6,7 @@ and model input/output: keep raw files and readable exports private. Use synthet
 
 | Directory | Writer | Contents / setting |
 |---|---|---|
-| `interactions/` | `dcrai/observability/interaction_log.py` | One append-only JSONL file per interaction; `INTERACTION_LOG=0` disables it; `INTERACTION_LOG_DIR` overrides the path |
+| `interactions/` | `dcrai/observability/interaction_log.py` | One append-only JSONL file per interaction; `ops.interaction_log` enables it in `config/release.json`; `INTERACTION_LOG_DIR` overrides the path |
 | `registry/` | `dcrai/registry.py` | Settings, prompt text/digests and FAQ data digests, once per registry version; excludes secrets |
 | `runtime/` | `app.py`, `dcrai/dcr/dcr_repository.py` | DCR event snapshots and choice diagnostics; `RUNTIME_TRACE_DIR` overrides the path |
 
@@ -22,8 +22,8 @@ Each line has `interaction_id`, `seq`, `at` (ISO timestamp), `elapsed_s`, and `k
 A `turn` record is written once when each traced chat/Help request finishes, including failures:
 
 - Entry/action, verbatim message or selected input, interface, turn number and latency.
-- Context, query rewrite, each search (query, scores, relevance and retained FAQ IDs). Chat reads
-  `FAQ_RetrievalOk`; the split application panel reads `Help_RetrievalOk`. Older graphs retain the chat-event fallback.
+- Context and interpreted query. Each valid compact search includes the catalogue and index versions,
+  candidate IDs and scores, and the retained FAQ IDs and answerability tiers.
 - Model calls and DCR executions, outcome/row, FAQ IDs, reply status, reaction links and handover reason.
 - Registry version and graph revision, plus exception type when a request raises.
 

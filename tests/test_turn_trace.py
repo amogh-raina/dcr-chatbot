@@ -272,16 +272,17 @@ class TurnLineTests(TraceCase):
     def test_hooks_collect_records_inside_a_request(self):
         @tt.turn('chat')
         def request(state, data):
-            index = tt.add_call({'api': 'responses', 'name': 'query_rewrite', 'input': {'message': 'a?'},
-                                 'output': {'search_query': 'A question?'}})
+            index = tt.add_call({'api': 'openrouter_chat_completions', 'name': 'conversation_turn_v3',
+                                 'status': 'ok', 'input': {'message': 'a?'},
+                                 'output': {'search_behavior': 'search_resolved', 'resolved_question': 'A question?'}})
             self.assertEqual(index, 0)
-            tt.add_call({'api': 'decisions', 'name': 'triage'})
+            tt.add_call({'api': 'openrouter_chat_completions', 'name': 'result_relevance_tiers'})
             tt.add_search({'query': 'A question?', 'status': 'found'})
             tt.add_dcr_event({'id': 'FAQ_Triage', 'value': '1', 'ok': True})
             return {}
         request(self.state, {'message': 'a?'})
         row = self.lines(self.state, 'turn')[0]
-        self.assertEqual([c['name'] for c in row['calls']], ['query_rewrite', 'triage'])
+        self.assertEqual([c['name'] for c in row['calls']], ['conversation_turn_v3', 'result_relevance_tiers'])
         self.assertEqual(row['rewrite'], {'from': 'a?', 'text': 'A question?', 'call': 0})
         self.assertEqual(row['searches'][0]['query'], 'A question?')
         self.assertEqual(row['dcr_events'][0]['id'], 'FAQ_Triage')

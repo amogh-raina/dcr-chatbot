@@ -1,0 +1,25 @@
+{
+  "release_version": "1.0.0",
+  "root_url": "https://repository.dcrgraphs.net/",
+  "models": {
+    "provider": "openrouter",
+    "generation": "openai/gpt-6-luna",
+    "generation_provider": "openai",
+    "reasoning": "none",
+    "decisions": "openai/gpt-6-luna-decisions",
+    "decisions_provider": "openai",
+    "decisions_timeout_seconds": 20
+  },
+  "conversation": {
+    "turn_timeout_seconds": 45,
+    "model_max_attempts": 2
+  },
+  "retrieval": {
+    "internal_candidates": 20,
+    "embedding_model": "qwen/qwen3-embedding-8b",
+    "embedding_provider": "deepinfra/us"
+  },
+  "ops": {
+    "interaction_log": false
+  }
+}

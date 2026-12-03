@@ -3,6 +3,7 @@ import './application.css';
 import { newSessionId } from './sessionId';
 import Icon from './Icon';
 import ThemeToggle from './ThemeToggle';
+import { getGraphId } from './runtimeConfig';
 
 // FAQ answers arrive as stored HTML. Render basic formatting, never scripts.
 function AnswerBody({ html }) {
@@ -23,7 +24,7 @@ function AnswerBody({ html }) {
   return <div className="faq-body">{Array.from(doc.body.childNodes, (n, i) => render(n, i))}</div>;
 }
 
-const graph = () => new URLSearchParams(location.search).get('graphid') || '2012701';
+const graph = getGraphId;
 const demoUrl = (path) => `${path}?graphid=${encodeURIComponent(graph())}`;
 
 export function MitIdDemo() {
@@ -311,7 +312,7 @@ function EditAnswer({ entry, busy, initialWords = '', cancelLabel = 'Cancel', on
   const cancel = <button className="chip ghost" type="button" disabled={busy} onClick={onCancel}>{cancelLabel}</button>;
 
   const inWords = describable && <form className={`edit-words${initialWords ? ' lead' : ''}`} onSubmit={e => {
-      e.preventDefault(); if (words.trim()) onDescribe(entry.id, words.trim());
+      e.preventDefault(); if (!busy && words.trim()) onDescribe(entry.id, words.trim());
     }}>
     <label>{initialWords ? 'Your answer in your own words' : 'Or describe it in your own words'}</label>
     <div className="ask-row">
@@ -351,10 +352,10 @@ function EditAnswer({ entry, busy, initialWords = '', cancelLabel = 'Cancel', on
     : ['int', 'integer', 'float'].includes(entry.type) ? 'number'
       : entry.type === 'email' ? 'email' : 'text';
   const long = ['longtext', 'textbox'].includes(entry.type);
-  return <form className="edit-form" onSubmit={e => { e.preventDefault(); if (value.trim()) onSave(value.trim()); }}>
+  return <form className="edit-form" onSubmit={e => { e.preventDefault(); if (!busy && value.trim()) onSave(value.trim()); }}>
     {long
-      ? <textarea autoFocus value={value} maxLength={4000} onChange={e => setValue(e.target.value)} />
-      : <input autoFocus type={kind} value={value}
+      ? <textarea autoFocus value={value} disabled={busy} maxLength={4000} onChange={e => setValue(e.target.value)} />
+      : <input autoFocus type={kind} value={value} disabled={busy}
           step={entry.type === 'float' ? 'any' : undefined}
           min={entry.hours ? 0 : undefined} max={entry.hours ? 168 : undefined}
           onChange={e => setValue(e.target.value)} />}
@@ -486,7 +487,7 @@ const HELP_EXAMPLES = [
    if nothing was found, rewrites the question with the field and its help text). The applicant can switch the
    context off with the chip above the input. */
 function HelpPanel({ thread, match, determination, busy, error, focusKey, scoped, canScope, onAsk, onRelated, onScope, onPick,
-  onNone, onDetermine, onSkipDetermination, onPerson, onClose }) {
+  onNone, onDetermine, onSkipDetermination, onPerson, onClose, recovery, checking, onRecover, onRestart }) {
   const [draft, setDraft] = useState('');
   const box = useRef(null);
   const tail = useRef(null);
@@ -583,6 +584,7 @@ function HelpPanel({ thread, match, determination, busy, error, focusKey, scoped
       </div>}
       {busy && <div className="hp-typing" role="status" aria-label="Searching the FAQ"><i /><i /><i /></div>}
       {error && <p className="ap-error" role="alert">{error}</p>}
+      {recovery && <div role="status"><button type="button" className="ap-btn" disabled={checking} onClick={onRecover}>Check session status</button><button type="button" className="ap-btn" disabled={checking} onClick={onRestart}>Start a new demo</button></div>}
       <div ref={tail} />
     </div>
     <form className="hp-composer" onSubmit={submit}>
@@ -613,7 +615,9 @@ export function ApplicationDemo() {
   const [thread, setThread] = useState([]);
   const [match, setMatch] = useState(null);
   const [determination, setDetermination] = useState(null);   // the follow-up question that came with an answer
-  const [busy, setBusy] = useState(false);
+  const [requestBusy, setBusy] = useState(false);
+  const [recovery, setRecovery] = useState(false);
+  const busy = requestBusy || recovery;
   const [error, setError] = useState('');
   const [formError, setFormError] = useState('');   // a problem with the answer itself, shown in the thread
   const [editing, setEditing] = useState(null);
@@ -626,6 +630,7 @@ export function ApplicationDemo() {
   const sid = useRef(null);
   if (sid.current === null) sid.current = newSessionId();
   const inflight = useRef(false);
+  const turnTimeout = useRef(null);
   const tail = useRef(null);
 
   useEffect(() => { tail.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [thread, state, interp, formError, editing, busy]);
@@ -665,18 +670,43 @@ export function ApplicationDemo() {
   // local: the request is about the form (an answer, a change), so a problem is shown in the thread, not in Help.
   async function request(path, payload, local = false) {
     if (inflight.current) return null;
+    if (recovery && !['/api/conversation/recover', '/application/init'].includes(path)) return null;
     inflight.current = true; setBusy(true); setError(''); setFormError('');
+    const abort = new AbortController();
+    const bounded = turnTimeout.current && ['/application/ask', '/application/confirm', '/application/determination', '/api/conversation/recover'].includes(path);
+    const timer = bounded ? setTimeout(() => abort.abort(), (turnTimeout.current + 5) * 1000) : null;
     try {
       const r = await fetch(path, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Session-ID': sid.current },
+        signal: abort.signal,
+        headers: { 'Content-Type': 'application/json', 'X-Session-ID': sid.current, 'X-Conversation-Request-ID': newSessionId() },
         body: JSON.stringify(payload)
       });
       const data = await r.json();
+      if (data.reliability && Number.isFinite(data.turn_timeout_seconds)) turnTimeout.current = data.turn_timeout_seconds;
+      if (data.reliability && (data.failure || data.recovery_required)) {
+        setRecovery(!!data.recovery_required);
+        setError(data.response || 'Please check session status before continuing.');
+        return null;
+      }
       if (!r.ok) throw new Error(data.error || 'Could not complete action.');
+      if (path === '/api/conversation/recover') {
+        setRecovery(false); setMatch(null); setDetermination(null);
+        if (data.session_view) setState(data.session_view);
+        if (data.last_response?.answered) showAnswer(data.last_response, 'Previous question');
+        else if (data.last_response) showHelpResult(data.last_response);
+        addHelp({ kind: 'notice', text: data.response || 'Session checked. Please ask your question again.' });
+        return null;
+      }
       return data;
-    } catch (e) { (local ? setFormError : setError)(e.message); return null; }
-    finally { inflight.current = false; setBusy(false); }
+    } catch (e) {
+      if (bounded) {
+        setRecovery(true);
+        setError('We couldn’t confirm the result. Your progress is preserved. Please check session status.');
+      } else (local ? setFormError : setError)(e.message);
+      return null;
+    }
+    finally { if (timer) clearTimeout(timer); inflight.current = false; setBusy(false); }
   }
 
   function start() {
@@ -912,7 +942,10 @@ export function ApplicationDemo() {
     const issued = match;
     setMatch(null);
     request('/application/confirm', { match_id: issued.match_id, candidate_key }).then(data => {
-      if (data) showAnswer(data, question);
+      if (!data) return;
+      if (data.searched_for) addHelp({ kind: 'notice', text: `Understood as: ${data.searched_for}` });
+      if (data.answered) showAnswer(data, question);
+      else showHelpResult(data);
     });
   }
 
@@ -935,6 +968,7 @@ export function ApplicationDemo() {
   function handleReset() {
     if (window.confirm('Start a new demo and discard this screen’s answers?')) {
       setState(null); setThread([]); setMatch(null); setDetermination(null); setInterp(null); setError(''); setFormError(''); setDraft(''); sid.current = newSessionId();
+      setRecovery(false); turnTimeout.current = null;
       setHelpThread([]); setHelpOpen(wide());
     }
   }
@@ -1076,6 +1110,7 @@ export function ApplicationDemo() {
             )}
 
             {error && !helpOpen && <p className="ap-error" role="alert">{error}</p>}
+            {recovery && !helpOpen && <button type="button" className="ap-btn" disabled={requestBusy} onClick={() => request('/api/conversation/recover', {})}>Check session status</button>}
           </div>
         </section>
 
@@ -1086,6 +1121,10 @@ export function ApplicationDemo() {
             determination={determination}
             busy={busy}
             error={error}
+            recovery={recovery}
+            checking={requestBusy}
+            onRecover={() => request('/api/conversation/recover', {})}
+            onRestart={handleReset}
             focusKey={helpFocus}
             scoped={!!helpScope}
             canScope={onField}

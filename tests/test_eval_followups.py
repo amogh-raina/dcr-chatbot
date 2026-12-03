@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from evals import eval_followups as ev
+from evals.support import eval_followups as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'followup_results_2026-10-09.json'
@@ -80,7 +80,7 @@ class TestRegrade(unittest.TestCase):
 
 
 class TestPromptFiles(unittest.TestCase):
-    NEW = ['relevance/answers', 'relevance/same_topic', 'relevance/tiers']
+    NEW = ['conversation/interpret_v3_reliability', 'relevance/tiers']
 
     def test_new_prompt_files_follow_the_editing_rules(self):
         from dcrai import paths, prompts
@@ -103,7 +103,7 @@ class TestPromptFiles(unittest.TestCase):
                     for q in json.loads((ROOT / 'evals' / 'cases' / name).read_text(encoding='utf-8'))['queries']}
         messages = {m for m in messages if len(m) > 8}
         self.assertGreater(len(messages), 60)
-        for name in ['rewrite/panel'] + self.NEW:
+        for name in self.NEW:
             text = norm(prompts.get(name))
             with self.subTest(name):
                 self.assertEqual([m for m in messages if m in text], [])

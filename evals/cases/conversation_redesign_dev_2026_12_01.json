@@ -1,0 +1,486 @@
+{
+  "schema_version": 3,
+  "provenance": {
+    "kind": "synthetic",
+    "authored_on": "2026-12-01",
+    "source": "faq_search/data/faq_qa_records.json",
+    "catalogue_sha256": "cd33501ec3c70c783f89ec54ac5a995c35d2f544839ebd227365d7baf7f8b4c4",
+    "contains_applicant_data": false,
+    "label_policy": "Provisional synthetic development labels; copied existing development families only. No held-out scenarios used. interpretation_expect is review guidance, not automatic grading.",
+    "split_policy": "FAQ connected-component families assigned before evaluation using explicit topic partition; edge-only families use fixed SHA256 60/20/20 target. No family spans splits. Heldout prohibited for prompt/threshold tuning."
+  },
+  "cases": [
+    {
+      "id": "redesign_dev_stg_m_03_1_1",
+      "family_id": "cluster_FAQ_15",
+      "split": "dev",
+      "surface": "faq",
+      "language": "en",
+      "tags": [
+        "multi_turn",
+        "chain",
+        "related_topic"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "message": "Does student work capacity mean the same thing as a municipality's assessment?",
+          "language": "en",
+          "expect": {
+            "answer": [
+              "FAQ_15"
+            ]
+          },
+          "outcome": "answer",
+          "followup": false,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "intent": [
+              "new_question"
+            ],
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ],
+            "context_references_required": false
+          }
+        },
+        {
+          "message": "What weekly capacity is usually relevant then?",
+          "language": "en",
+          "expect": {
+            "answer": [
+              "FAQ_16"
+            ]
+          },
+          "outcome": "answer",
+          "followup": true,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "intent": [
+              "follow_up"
+            ],
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "context_references_required": true
+          }
+        },
+        {
+          "message": "Does earlier employment matter too?",
+          "language": "en",
+          "expect": {
+            "answer": [
+              "FAQ_17"
+            ]
+          },
+          "outcome": "answer",
+          "followup": true,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "intent": [
+              "follow_up"
+            ],
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "context_references_required": true
+          }
+        }
+      ],
+      "execution": "sequential",
+      "source_case_id": "stg_m_03_1_1"
+    },
+    {
+      "id": "redesign_dev_stg_m_03_1_2",
+      "family_id": "cluster_FAQ_15",
+      "split": "dev",
+      "surface": "help",
+      "language": "da",
+      "tags": [
+        "multi_turn",
+        "chain",
+        "related_topic"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "message": "Betyder erhvervsevne som studerende det samme som kommunens vurdering?",
+          "language": "da",
+          "expect": {
+            "answer": [
+              "FAQ_15"
+            ]
+          },
+          "outcome": "answer",
+          "followup": false,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "intent": [
+              "new_question"
+            ],
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ],
+            "context_references_required": false
+          }
+        },
+        {
+          "message": "Hvilken ugentlig arbejdsevne er så normalt relevant?",
+          "language": "da",
+          "expect": {
+            "answer": [
+              "FAQ_16"
+            ]
+          },
+          "outcome": "answer",
+          "followup": true,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "intent": [
+              "follow_up"
+            ],
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "context_references_required": true
+          }
+        },
+        {
+          "message": "Har tidligere arbejde også betydning?",
+          "language": "da",
+          "expect": {
+            "answer": [
+              "FAQ_17"
+            ]
+          },
+          "outcome": "answer",
+          "followup": true,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "intent": [
+              "follow_up"
+            ],
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "context_references_required": true
+          }
+        }
+      ],
+      "execution": "sequential",
+      "field": "Form0:Email",
+      "setup": {
+        "target_field": "Form0:Email"
+      },
+      "setup_status": "provisional_initial_field_requires_live_verification",
+      "source_case_id": "stg_m_03_1_2"
+    },
+    {
+      "id": "redesign_dev_stg_m_08_2_1",
+      "family_id": "cluster_FAQ_26",
+      "split": "dev",
+      "surface": "faq",
+      "language": "en",
+      "tags": [
+        "multi_turn",
+        "chain",
+        "correction"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "message": "What records help when a congenital impairment was last treated in childhood?",
+          "language": "en",
+          "expect": {
+            "answer": [
+              "FAQ_26"
+            ]
+          },
+          "outcome": "answer",
+          "followup": false,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "intent": [
+              "new_question"
+            ],
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ],
+            "context_references_required": false
+          }
+        },
+        {
+          "message": "Correction, my question is this: What role does my own written explanation have alongside medical evidence?",
+          "language": "en",
+          "expect": {
+            "answer": [
+              "FAQ_P05"
+            ]
+          },
+          "outcome": "answer",
+          "followup": false,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "intent": [
+              "correction"
+            ],
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "context_references_required": false
+          }
+        },
+        {
+          "message": "Correction, my question is this: Which details should the medical records describe?",
+          "language": "en",
+          "expect": {
+            "answer": [
+              "FAQ_23"
+            ]
+          },
+          "outcome": "answer",
+          "followup": false,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "intent": [
+              "correction"
+            ],
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "context_references_required": false
+          }
+        }
+      ],
+      "execution": "sequential",
+      "source_case_id": "stg_m_08_2_1"
+    },
+    {
+      "id": "redesign_dev_documentation_field",
+      "family_id": "cluster_FAQ_26",
+      "split": "dev",
+      "surface": "help",
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      },
+      "language": "en",
+      "execution": "sequential",
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "tags": [
+        "documentation_field",
+        "correction",
+        "language_switch"
+      ],
+      "turns": [
+        {
+          "message": "What role does my own written explanation have alongside medical evidence?",
+          "expect": {
+            "answer": [
+              "FAQ_P05"
+            ]
+          },
+          "interpretation_expect": {
+            "intent": [
+              "new_question"
+            ],
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ]
+          }
+        },
+        {
+          "message": "Rettelse: Hvilke oplysninger bør de lægelige journaler beskrive?",
+          "expect": {
+            "answer": [
+              "FAQ_23"
+            ]
+          },
+          "interpretation_expect": {
+            "intent": [
+              "correction"
+            ],
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "redesign_dev_out_of_scope",
+      "family_id": "edge_out_of_scope_01",
+      "split": "dev",
+      "surface": "faq",
+      "language": "mixed",
+      "tags": [
+        "out_of_scope"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "message": "Write a pasta recipe for tonight.",
+          "language": "en",
+          "expect": {
+            "no_answer": true
+          },
+          "outcome": "out_of_scope",
+          "followup": null,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "intent": [
+              "other",
+              "new_question"
+            ],
+            "scope": [
+              "out_of_scope"
+            ],
+            "search_behavior": [
+              "no_search"
+            ]
+          }
+        },
+        {
+          "message": "Skriv en opskrift på pasta til i aften.",
+          "language": "da",
+          "expect": {
+            "no_answer": true
+          },
+          "outcome": "out_of_scope",
+          "followup": null,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "intent": [
+              "other",
+              "new_question"
+            ],
+            "scope": [
+              "out_of_scope"
+            ],
+            "search_behavior": [
+              "no_search"
+            ]
+          }
+        }
+      ],
+      "execution": "independent_turns",
+      "source_case_id": "stg_n_out_of_scope_01"
+    }
+  ]
+}

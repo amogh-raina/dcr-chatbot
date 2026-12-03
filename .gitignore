@@ -20,9 +20,12 @@ htmlcov/
 /parsed_graphs/
 /traces/*
 !/traces/README.md
-/external_scripts/*
-!/external_scripts/graph_parser.py
-!/external_scripts/__init__.py
+# Local maintenance scripts and historical archives are not release source.
+/external_scripts/
+
+# Release captures contain verbatim fictional/tester text; share safe summaries only.
+/evals/results/**/capture*.json
+/faq_search/bundles/
 .playwright-mcp/
 node_modules/
 *.log
@@ -31,8 +34,15 @@ node_modules/
 /tools/*
 !/tools/clean_graph/
 /xml graphs/*
-# Historical graphs already tracked remain tracked. Share the credential-free current build.
+# Reproducible builder sources and referenced semantic/test fixtures only.
 !/xml graphs/SU_handicaptillaeg_FAQ_Retrieval_Clean_NoEffect.xml
+!/xml graphs/SU_handicaptillaeg_FAQ_Application_Structured.xml
+!/xml graphs/SU_handicaptillaeg_FAQ_Application_Demo.xml
+!/xml graphs/SU_handicaptillaeg_FAQ_Application_Lean.xml
+!/xml graphs/SU_handicaptillaeg_FAQ_MVP.xml
+!/xml graphs/SU (Handicap).xml
+!/xml graphs/DMN chatbot - english.xml
+!/xml graphs/Corona - ChatBot SOP.xml
 
 # Exclude stray document copies, but retain the required canonical build source.
 Question_upmapping_chatbot.docx

@@ -17,22 +17,36 @@ import dcrai.llm.retrieval_llm as llm
 ROOT = Path(paths.ROOT)
 
 # Written out on purpose: the defaults must equal the values that were hard-coded before the registry (spec 02, R3).
-EXPECTED_DEFAULTS = {
-    'DECISIONS_ENABLED': False, 'DECISIONS_MODEL': 'gpt-6-luna', 'DECISIONS_TIMEOUT_SECONDS': 10.0,
-    'DECISIONS_TRIAGE_MIN': 0.6, 'DECISIONS_REPLY_MIN': 0.6, 'DECISIONS_CONTEXT_MIN': 0.7,
-    'DECISIONS_RELEVANT_MIN': 0.5, 'DECISIONS_FOLLOWUP_MIN': 0.7, 'DECISIONS_DISTRESS_MIN': 0.7,
-    'FAQ_MATCH_MODEL': 'gpt-4.1-mini-2025-04-14', 'FAQ_SINGLE_THRESHOLD': 0.80, 'FAQ_MIN_THRESHOLD': 0.50,
-    'FAQ_MARGIN_THRESHOLD': 0.12, 'FAQ_MAX_CANDIDATES': 3, 'FAQ_MATCH_TIMEOUT_SECONDS': 15.0,
-    'USE_LOCAL_RETRIEVER': True, 'FAQ_QUERY_PROMPT': '',
-    'CONFIRM_LONE_SURVIVOR': True, 'RELEVANCE_TIERS': True, 'PANEL_FALLBACK_REWRITE': False,
-    'DECISIONS_ANSWERS_MIN': 0.5, 'DECISIONS_TOPIC_MIN': 0.5,
-    'BASE_LAYER_DECISIONS': False, 'PANEL_CONTEXT_IN_DCR': True,
-    'OUTCOME_MODE': 'code', 'FOLLOWUP_SURFACE': 'panel', 'PANEL_TRIAGE': True,
-    'PROMPT_TTL': 1800, 'MISSES_BEFORE_HANDOVER': 2, 'ANSWER_PREVIEW_CHARS': 300,
-    'INTERACTION_LOG': '1', 'INTERACTION_LOG_DIR': 'traces/interactions', 'RUNTIME_TRACE_DIR': 'traces/runtime',
-    'APPLICATION_ENABLED_FALLBACK': False, 'FAQ_API_PORT': 8090, 'ROOT_URL': None,
-}
-SECRETS = ['FAQ_API_EXTRA_KEYS', 'FAQ_API_KEY', 'OPENAI_API_KEY', 'API_KEY', 'TOKEN']
+EXPECTED_DEFAULTS = {'DEMO_VERSION': '1.0.0',
+ 'LLM_PROVIDER': 'openrouter',
+ 'OPENROUTER_REASONING_EFFORT': 'none',
+ 'OPENROUTER_MODEL': 'openai/gpt-6-luna',
+ 'OPENROUTER_PROVIDER': 'openai',
+ 'OPENROUTER_DECISIONS_MODEL': 'openai/gpt-6-luna-decisions',
+ 'OPENROUTER_DECISIONS_PROVIDER': 'openai',
+ 'DECISIONS_TIMEOUT_SECONDS': 20.0,
+ 'DECISIONS_FOLLOWUP_MIN': 0.7,
+ 'FAQ_MATCH_MODEL': 'openai/gpt-6-luna',
+ 'FAQ_SINGLE_THRESHOLD': 0.8,
+ 'FAQ_MIN_THRESHOLD': 0.5,
+ 'FAQ_MARGIN_THRESHOLD': 0.12,
+ 'FAQ_MAX_CANDIDATES': 3,
+ 'FAQ_MATCH_TIMEOUT_SECONDS': 15.0,
+ 'FAQ_QUERY_PROMPT': '',
+ 'FAQ_INTERNAL_CANDIDATES': 20,
+ 'CONVERSATION_TURN_TIMEOUT_SECONDS': 45.0,
+ 'CONVERSATION_MODEL_MAX_ATTEMPTS': 2,
+ 'PROMPT_TTL': 1800,
+ 'INTERACTION_LOG': '1',
+ 'INTERACTION_LOG_DIR': 'traces/interactions',
+ 'RUNTIME_TRACE_DIR': 'traces/runtime',
+ 'FAQ_API_PORT': 8090,
+ 'ROOT_URL': None,
+ 'DCR_GRAPH_ID': '',
+ 'KNOWLEDGE_BUNDLE_DIR': '',
+ 'APP_RELEASE_COMMIT': 'local'}
+SECRETS = ['FAQ_API_KEY', 'OPENROUTER_API_KEY', 'API_KEY', 'TOKEN',
+           'DCR_RUNTIME_CONFIG_JSON', 'DEMO_USERNAME', 'DEMO_PASSWORD_HASH']
 
 
 def clean_env(**extra):
@@ -63,7 +77,7 @@ class RegistryVersionTests(unittest.TestCase):
         with patch.object(paths, 'PROMPTS', copy):
             prompts.get.cache_clear()
             before = registry.version()
-            target = copy / 'triage' / 'meta.txt'
+            target = copy / 'relevance' / 'tiers.txt'
             original = target.read_text(encoding='utf-8')
             target.write_text(original + ' extra', encoding='utf-8')
             prompts.get.cache_clear()
@@ -74,16 +88,16 @@ class RegistryVersionTests(unittest.TestCase):
 
     def test_version_changes_with_a_threshold_and_ignores_float_spelling(self):
         unset = registry.version()
-        with patch.dict(os.environ, {'DECISIONS_RELEVANT_MIN': '0.6'}):
+        with patch.dict(os.environ, {'DECISIONS_FOLLOWUP_MIN': '0.6'}):
             short = registry.version()
-        with patch.dict(os.environ, {'DECISIONS_RELEVANT_MIN': '0.60'}):
+        with patch.dict(os.environ, {'DECISIONS_FOLLOWUP_MIN': '0.60'}):
             long = registry.version()
         self.assertEqual(short, long)
         self.assertNotEqual(short, unset)
 
     def test_version_changes_with_a_flag_a_model_and_a_retrieval_setting(self):
         unset = registry.version()
-        for name, value in [('CONFIRM_LONE_SURVIVOR', '0'), ('DECISIONS_MODEL', 'other-model'),
+        for name, value in [('OPENROUTER_MODEL', 'other-model'),
                             ('FAQ_QUERY_PROMPT', 'Query:')]:
             with self.subTest(name), patch.dict(os.environ, {name: value}):
                 self.assertNotEqual(unset, registry.version())
@@ -153,28 +167,28 @@ class RegistryReadTests(unittest.TestCase):
             self.assertTrue(setting.description)
 
     def test_unparsable_value_falls_back_with_a_warning(self):
-        with patch.dict(os.environ, {'DECISIONS_CONTEXT_MIN': 'abc'}):
+        with patch.dict(os.environ, {'DECISIONS_FOLLOWUP_MIN': 'abc'}):
             with self.assertLogs('dcrai.registry', level=logging.WARNING) as logged:
-                self.assertEqual(registry.get('DECISIONS_CONTEXT_MIN'), 0.7)
+                self.assertEqual(registry.get('DECISIONS_FOLLOWUP_MIN'), 0.7)
         self.assertEqual(len(logged.records), 1)
         with patch.dict(os.environ, {'FAQ_MAX_CANDIDATES': 'two'}):
             with self.assertLogs('dcrai.registry', level=logging.WARNING):
                 self.assertEqual(registry.get('FAQ_MAX_CANDIDATES'), 3)
 
     def test_settings_are_read_at_call_time(self):
-        self.assertEqual(registry.get('DECISIONS_RELEVANT_MIN'), 0.5)
-        with patch.dict(os.environ, {'DECISIONS_RELEVANT_MIN': '0.8'}):
-            self.assertEqual(registry.get('DECISIONS_RELEVANT_MIN'), 0.8)
-        self.assertEqual(registry.get('DECISIONS_RELEVANT_MIN'), 0.5)
+        self.assertEqual(registry.get('DECISIONS_FOLLOWUP_MIN'), 0.7)
+        with patch.dict(os.environ, {'DECISIONS_FOLLOWUP_MIN': '0.8'}):
+            self.assertEqual(registry.get('DECISIONS_FOLLOWUP_MIN'), 0.8)
+        self.assertEqual(registry.get('DECISIONS_FOLLOWUP_MIN'), 0.7)
 
     def test_flags_are_true_only_for_the_string_one(self):
-        for raw, expected in [('1', True), ('0', False), ('true', False), ('', False), (' 1', False)]:
-            with self.subTest(raw), patch.dict(os.environ, {'DECISIONS_ENABLED': raw}):
-                self.assertIs(registry.flag('DECISIONS_ENABLED'), expected)
-        with patch.dict(os.environ, {'USE_LOCAL_RETRIEVER': ''}):
-            self.assertFalse(registry.flag('USE_LOCAL_RETRIEVER'))   # as `os.getenv(..., '1') == '1'` was
+        setting = registry.Setting('TEST_FLAG', 'flag', False, 'flag', 'Test-only flag')
+        with patch.dict(registry.SETTINGS, {'TEST_FLAG': setting}):
+            for raw, expected in [('1', True), ('0', False), ('true', False), ('', False), (' 1', False)]:
+                with self.subTest(raw), patch.dict(os.environ, {'TEST_FLAG': raw}):
+                    self.assertIs(registry.flag('TEST_FLAG'), expected)
         with self.assertRaises(TypeError):
-            registry.flag('DECISIONS_MODEL')
+            registry.flag('OPENROUTER_MODEL')
 
     def test_unknown_name_raises_key_error(self):
         with self.assertRaises(KeyError):
@@ -183,30 +197,27 @@ class RegistryReadTests(unittest.TestCase):
             registry.flag('NOPE')
 
     def test_constants_have_no_environment_override(self):
-        with patch.dict(os.environ, {'PROMPT_TTL': '5', 'MISSES_BEFORE_HANDOVER': '9', 'ANSWER_PREVIEW_CHARS': '1'}):
-            self.assertEqual((registry.get('PROMPT_TTL'), registry.get('MISSES_BEFORE_HANDOVER'),
-                              registry.get('ANSWER_PREVIEW_CHARS')), (1800, 2, 300))
+        with patch.dict(os.environ, {'PROMPT_TTL': '5', 'DEMO_VERSION': '0.0.0'}):
+            self.assertEqual(registry.get('PROMPT_TTL'), 1800)
+            self.assertEqual(registry.get('DEMO_VERSION'), '1.0.0')
 
     def test_secrets_are_not_readable_through_the_registry(self):
-        with patch.dict(os.environ, {'OPENAI_API_KEY': 'sk-test-123'}):
+        with patch.dict(os.environ, {'OPENROUTER_API_KEY': 'sk-test-123'}):
             with self.assertRaises(KeyError):
-                registry.get('OPENAI_API_KEY')
+                registry.get('OPENROUTER_API_KEY')
 
-    def test_threshold_and_decisions_enabled_shims(self):
-        self.assertEqual(llm._threshold('DECISIONS_REPLY_MIN', '9'), 0.6)
-        self.assertFalse(llm.decisions_enabled())
-        with patch.dict(os.environ, {'DECISIONS_ENABLED': '1', 'DECISIONS_REPLY_MIN': '0.9'}):
-            self.assertTrue(llm.decisions_enabled())
-            self.assertEqual(llm._threshold('DECISIONS_REPLY_MIN', '0.6'), 0.9)
-        with patch.dict(os.environ, {'DECISIONS_REPLY_MIN': 'bad'}):
-            self.assertEqual(llm._threshold('DECISIONS_REPLY_MIN', '0.6'), 0.6)
+    def test_followup_selector_reads_the_registered_threshold(self):
+        items = [{'label': 'Fictional follow-up', 'value': '1'}]
+        with patch.object(llm, '_decide', return_value={'same_0': {'type': 'noul', 'probability': .8}}):
+            self.assertEqual(llm.pick_followup_decisions('', 'Fictional answer', items), '1')
+            with patch.dict(os.environ, {'DECISIONS_FOLLOWUP_MIN': '0.9'}):
+                self.assertIsNone(llm.pick_followup_decisions('', 'Fictional answer', items))
 
     def test_constants_in_modules_equal_the_registry(self):
         import dcrai.chat.retrieval_runtime as rt
-        import dcrai.application.application_runtime as app
-        self.assertEqual(llm.ANSWER_PREVIEW_CHARS, 300)
-        self.assertEqual(rt.PROMPT_TTL, 1800)
-        self.assertEqual(app.MISSES_BEFORE_HANDOVER, 2)
+        import dcrai.chat.outcome as outcome
+        self.assertEqual(rt.PROMPT_TTL, registry.get('PROMPT_TTL'))
+        self.assertEqual(outcome.MISSES_BEFORE_HANDOVER, 2)
 
     def test_matcher_settings_from_env_unchanged(self):
         self.assertEqual(openchat.Settings.from_env(), openchat.Settings())
@@ -222,23 +233,11 @@ class RegistryReadTests(unittest.TestCase):
         self.assertIn('registry.get("FAQ_QUERY_PROMPT")', text)
         self.assertNotIn('getenv("FAQ_QUERY_PROMPT"', text)
 
-    def test_spec01_settings_are_registered(self):
-        expected = {'CONFIRM_LONE_SURVIVOR': (True, 'flag'), 'RELEVANCE_TIERS': (True, 'flag'),
-                    'PANEL_FALLBACK_REWRITE': (False, 'flag'), 'DECISIONS_ANSWERS_MIN': (0.5, 'threshold'),
-                    'DECISIONS_TOPIC_MIN': (0.5, 'threshold')}
-        for name, (default, cls) in expected.items():
-            with self.subTest(name):
-                self.assertEqual(registry.get(name), default)
-                self.assertEqual(registry.SETTINGS[name].cls, cls)
+    def test_retired_experiment_settings_are_not_registered(self):
+        for name in ('CONFIRM_LONE_SURVIVOR', 'RELEVANCE_TIERS', 'PANEL_FALLBACK_REWRITE',
+                     'DECISIONS_ANSWERS_MIN', 'DECISIONS_TOPIC_MIN', 'CONVERSATION_V3'):
+            self.assertNotIn(name, registry.SETTINGS)
 
-    def test_rr_flag_matches_registry(self):
-        import dcrai.chat.retrieval_runtime as rt
-        if not hasattr(rt, 'flag'):
-            self.skipTest('rr.flag does not exist yet')
-        for name in ['CONFIRM_LONE_SURVIVOR', 'RELEVANCE_TIERS', 'PANEL_FALLBACK_REWRITE']:
-            for value in ['0', '1']:
-                with self.subTest(name=name, value=value), patch.dict(os.environ, {name: value}):
-                    self.assertEqual(rt.flag(name, value), registry.flag(name))
 
     def test_describe_lists_every_setting_and_no_secret_value(self):
         with patch.dict(os.environ, {'OPENAI_API_KEY': 'sk-test-123', 'API_KEY': 'k-456'}):
@@ -266,13 +265,13 @@ class RegistrySnapshotTests(unittest.TestCase):
         snap = registry.snapshot()
         self.assertEqual(snap['prompts_version'], expected)
         self.assertEqual(snap['prompts'], registry_map)
-        self.assertEqual(prompts.digest('triage/meta'), registry_map['triage/meta'])
+        self.assertEqual(prompts.digest('relevance/tiers'), registry_map['relevance/tiers'])
 
     def test_snapshot_shape(self):
         snap = registry.snapshot()
         self.assertEqual(set(snap), {'version', 'prompts_version', 'schema', 'prompts', 'settings', 'data'})
         self.assertEqual(snap['schema'], 1)
-        self.assertEqual(snap['settings']['DECISIONS_RELEVANT_MIN'], 0.5)
+        self.assertEqual(snap['settings']['DECISIONS_FOLLOWUP_MIN'], 0.7)
         self.assertNotIn('INTERACTION_LOG_DIR', snap['settings'])     # ops
         self.assertNotIn('OPENAI_API_KEY', snap['settings'])          # secret
         self.assertEqual(set(snap['data']), {'faq_records', 'faq_embeddings_meta'})
@@ -282,7 +281,7 @@ class RegistrySnapshotTests(unittest.TestCase):
         self.assertEqual(first.name, registry.version() + '.json')
         body = json.loads(first.read_text(encoding='utf-8'))
         self.assertEqual(set(body['prompt_texts']), set(prompts.names()))
-        self.assertEqual(body['prompt_texts']['triage/meta'], prompts.get('triage/meta'))
+        self.assertEqual(body['prompt_texts']['relevance/tiers'], prompts.get('relevance/tiers'))
         os.utime(first, (1, 1))
         second = registry.write_snapshot(self.tmp)
         self.assertEqual(second, first)
@@ -308,96 +307,23 @@ class RegistrySnapshotTests(unittest.TestCase):
         self.assertEqual(paths.REGISTRY_SNAPSHOTS, paths.TRACES / 'registry')
 
 
-class BaseLayerTests(unittest.TestCase):
-    """Spec 02 R7: BASE_LAYER_DECISIONS prefixes every Decisions question; off, the request body is unchanged."""
-
-    class Http:
-        def __init__(self):
-            self.sent = None
-
-        def post(self, url, **kwargs):
-            from unittest.mock import Mock
-            self.sent = kwargs['json']
-            names = [q['name'] for q in kwargs['json']['questions']]
-            return Mock(status_code=200, json=lambda: {'answers': [{'name': n, 'type': 'predicate', 'probability': 0.5}
-                                                                   for n in names]})
-
-    QUESTIONS = [{'type': 'predicate', 'name': 'a', 'instructions': 'First question.'},
-                 {'type': 'choice', 'name': 'b', 'instructions': 'Second question.',
-                  'choices': [{'value': '1', 'description': 'one'}]}]
-
-    def setUp(self):
-        env = clean_env(OPENAI_API_KEY='sk-test-123')
-        env.start()
-        self.addCleanup(env.stop)
-
-    def questions(self):
-        return json.loads(json.dumps(self.QUESTIONS))
-
-    def test_base_layer_off_leaves_the_request_byte_identical(self):
-        http = self.Http()
-        llm._decide('Evidence text', self.questions(), http)
-        expected = {'model': 'gpt-6-luna', 'input': 'Evidence text', 'questions': self.QUESTIONS}
-        self.assertEqual(json.dumps(http.sent, sort_keys=True), json.dumps(expected, sort_keys=True))
-
-    def test_base_layer_on_prefixes_every_question(self):
-        http = self.Http()
-        with patch.dict(os.environ, {'BASE_LAYER_DECISIONS': '1'}):
-            llm._decide('Evidence text', self.questions(), http)
-        base = prompts.get('base/decisions')
-        for sent, original in zip(http.sent['questions'], self.QUESTIONS):
-            self.assertEqual(sent['instructions'], base + ' ' + original['instructions'])
-            self.assertEqual({k: v for k, v in sent.items() if k != 'instructions'},
-                             {k: v for k, v in original.items() if k != 'instructions'})
-        self.assertEqual(http.sent['input'], 'Evidence text')
-
-    def test_the_callers_question_list_is_not_modified(self):
-        questions = self.questions()
-        with patch.dict(os.environ, {'BASE_LAYER_DECISIONS': '1'}):
-            llm._decide('E', questions, self.Http())
-        self.assertEqual(questions, self.QUESTIONS)
-
-    def test_recorded_call_shows_the_text_as_sent_and_the_flag(self):
-        from tests.test_turn_trace import TraceCase
-        import dcrai.observability.turn_trace as tt
-
-        class Case(TraceCase):
-            def runTest(self):
-                pass
-        case = Case()
-        case.setUp()
-        self.addCleanup(case.doCleanups)
-        state = case.started(interface='chat')
-
-        @tt.turn('chat')
-        def request(state, data):
-            llm._decide('E', self_questions(), BaseLayerTests.Http())
-            with patch.dict(os.environ, {'BASE_LAYER_DECISIONS': '1'}):
-                llm._decide('E', self_questions(), BaseLayerTests.Http())
-            return {}
-        self_questions = self.questions
-        request(state, {'message': 'm'})
-        off, on = case.lines(state, 'turn')[0]['calls']
-        self.assertIs(off['base_layer'], False)
-        self.assertIs(on['base_layer'], True)
-        self.assertEqual(off['questions'], self.QUESTIONS)
-        self.assertTrue(all(q['instructions'].startswith(prompts.get('base/decisions') + ' ') for q in on['questions']))
-
-    def test_base_prompt_follows_the_editing_rules(self):
-        raw = (ROOT / 'prompts' / 'base' / 'decisions.txt').read_text(encoding='utf-8')
-        self.assertTrue(raw.endswith('\n') and not raw.endswith('\n\n'))
-        self.assertEqual([line for line in raw.split('\n') if line != line.rstrip()], [])
-        self.assertEqual(prompts.get('base/decisions'), raw[:-1])
-        self.assertIn('base/decisions', prompts.names())
-        self.assertNotIn('\u2014', raw)
-
-    def test_the_flag_and_the_file_enter_the_registry_version(self):
-        off = registry.version()
-        with patch.dict(os.environ, {'BASE_LAYER_DECISIONS': '1'}):
-            self.assertNotEqual(off, registry.version())
-        self.assertIs(registry.get('BASE_LAYER_DECISIONS'), False)
-        self.assertIn('base/decisions', registry.snapshot()['prompts'])
-
-
-if __name__ == '__main__':
-    unittest.main()
+class DecisionsRequestTests(unittest.TestCase):
+    def test_release_decisions_preserves_instructions_and_evidence(self):
+        from dcrai.llm import provider
+        from unittest.mock import Mock
+        questions = [{'type': 'predicate', 'name': 'a', 'instructions': 'First question.'},
+                     {'type': 'choice', 'name': 'b', 'instructions': 'Second question.',
+                      'choices': [{'value': '1', 'description': 'one'}]}]
+        original = json.loads(json.dumps(questions))
+        response = Mock(status_code=200, json=lambda: {'answers': {
+            'a': {'type': 'noul', 'noul': 0.5},
+            'b': {'type': 'choice', 'choice': '1', 'confidence': 1.0, 'probabilities': {'1': 1.0}}}})
+        with patch.dict(os.environ, {'OPENROUTER_API_KEY': 'fixture-key'}), \
+                patch.object(provider, '_request', return_value=response) as transport:
+            llm._decide('Evidence text', questions)
+        body = transport.call_args.kwargs['json']
+        self.assertEqual(body['state'], 'Evidence text')
+        self.assertEqual(body['questions']['a']['instructions'], 'First question.')
+        self.assertEqual(body['questions']['b']['instructions'], 'Second question.')
+        self.assertEqual(body['questions']['b']['criteria'], {'1': 'one'})
+        self.assertEqual(questions, original)

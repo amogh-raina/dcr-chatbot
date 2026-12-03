@@ -1,0 +1,18 @@
+# Conversation redesign baseline live checks, 1 December 2026
+
+These are fictional development probes against the already-running app at `127.0.0.1:8080`, live DCR graph `2014118`, and the retrieval service. They are observations, not a general accuracy estimate. No held-out cases were evaluated or used for tuning. No process was restarted and no graph/effect changed by this evaluation.
+
+The app initialized a new simulation successfully; retrieval `/health` returned `ok`. A newly created fictional session's own start trace identified graph revision `2014118@9c273fdf73db`, registry `c1d055910624`, prompt version `94d91073b982`, catalogue digest `cd33501ec3c7` and embedding metadata digest `bddd5e17f6cd`. Its registry snapshot recorded `CONVERSATION_V2=true`, `TURN_CONTEXT_V1=false`, `OUTCOME_MODE=dcr`, `USE_LOCAL_RETRIEVER=true`, `FAQ_MAX_CANDIDATES=3`, and `gpt-6-luna` for both decision and FAQ classifiers. These are running-session evidence, distinct from the evaluator's local registry. Effect transformation/revision and active service index version remain unverified.
+
+Raw synthetic capture: `/tmp/redesign-baseline-dev-20261201.json` (temporary, not a durable report attachment). The staged runner selected a provisional expected FAQ only when uniquely offered. This is explicit simulated user continuation, not independent automatic grading.
+
+| Development journey | Observed result | Limitation |
+|---|---|---|
+| `stg_m_03_1_1`, English FAQ work-capacity chain | Explicit confirmations/selections reached FAQ_15, FAQ_16, FAQ_17. Follow-ups exposed standalone rewritten questions about student work capacity and earlier employment. | Three templated turns in one family; no accuracy generalization. |
+| `stg_m_03_1_2`, Danish Help work-capacity question | First turn returned `faq_no_match`; no current field was present in the response. Runner stopped with field-state evidence inconclusive. | Cannot establish field integrity from an omitted field; later Danish follow-ups were not executed. |
+| `redesign_dev_documentation_field`, English Help on `Form0:A5` | Nine explicitly verified fictional form answers reached the personal-statement field. The written-explanation question returned related FAQ_23/24/21 in 9.38 seconds. | Response omitted field identity; subsequent Danish correction stopped as inconclusive. Raw capture `/tmp/redesign-baseline-documentation-field-20261201.json`. |
+| `stg_m_08_2_1`, English FAQ documentation corrections | Congenital-documentation question reached FAQ_26. Correction asking the role of one's written explanation offered related FAQ_23/24/21, omitting provisionally expected FAQ_P05. Next correction asking what medical records should describe returned FAQ_23. | Related options were correctly labelled as related; missing FAQ_P05 requires candidate/answerability evidence to attribute. Sequence completion does not mean every expected answer was reached. |
+
+Initial question requests took 8.1–16.9 seconds in the observed sample; displayed FAQ selections took about 0.9–1.0 seconds. The final correction in the documentation journey took 1.36 seconds. These few sequential observations are not a latency benchmark and do not separate model, retrieval and DCR time.
+
+The updated staged driver supports exact displayed-label clarification continuations and verified fictional form setup before field-specific Help. It reports visible field identity separately; this does not prove all hidden form values are unchanged. Seven staged-driver unit tests pass; 28 tests across related live-driver modules also pass without model/network access, and targeted Ruff checks pass. Unit tests are not live behavioral evidence.

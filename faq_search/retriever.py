@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -98,6 +99,11 @@ class FAQRetriever:
 
     def _encode_query(self, query: str) -> np.ndarray:
         """Embeds one user query (with the optional query prompt) as an L2-normalized float32 vector."""
+        if "embedding_config" in self._meta:
+            from faq_search.embeddings import HostedEncoder
+            if self._model is None:
+                self._model = HostedEncoder(config=self._meta["embedding_config"])
+            return self._model.encode([query])[0]
         kwargs: dict[str, Any] = {}
         if self.query_prompt:
             if self.query_prompt in (getattr(self.model, "prompts", None) or {}):
@@ -227,5 +233,14 @@ _DEFAULT_RETRIEVER: FAQRetriever | None = None
 def get_retriever() -> FAQRetriever:
     global _DEFAULT_RETRIEVER
     if _DEFAULT_RETRIEVER is None:
-        _DEFAULT_RETRIEVER = FAQRetriever()
+        bundle = os.getenv("KNOWLEDGE_BUNDLE_DIR")
+        if bundle:
+            from faq_search.knowledge_release import validate
+            validate(bundle)
+            directory = Path(bundle)
+            _DEFAULT_RETRIEVER = FAQRetriever(directory / "faq_qa_records.json",
+                                              directory / "faq_embeddings.npy",
+                                              directory / "faq_embeddings_meta.json")
+        else:
+            _DEFAULT_RETRIEVER = FAQRetriever()
     return _DEFAULT_RETRIEVER

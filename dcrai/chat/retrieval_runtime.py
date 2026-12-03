@@ -20,7 +20,6 @@ Turn shapes returned to the UI (all carry faq=True, retrieval=True):
 import functools
 import html as htmllib
 import json
-import os
 import logging
 import re
 import secrets
@@ -33,7 +32,9 @@ import dcrai.observability.interaction_log as ilog
 import dcrai.observability.turn_trace as turn_trace
 import dcrai.chat.outcome as oc
 import dcrai.chat.outcome_runtime as ort
-from dcrai.chat.faq_runtime import StateError, choices, groups
+from dcrai.chat import conversation
+from dcrai.chat import conversation_runtime as cv3
+from dcrai.dcr.choices import StateError, choices, groups
 
 log = logging.getLogger(__name__)
 
@@ -43,28 +44,12 @@ TRIAGE, ANSWERED = 'FAQ_Triage', 'FAQ_Answered'
 # uses its own set only when the graph has it (the application host sets state['panel_search'] at start).
 SEARCH_EVENTS = {'chat': ('FAQ_UserQuestion', 'FAQ_RetrievalOk', 'FAQ_RetrievalUnavailable'),
                  'panel': ('Help_UserQuestion', 'Help_RetrievalOk', 'Help_RetrievalUnavailable')}
-# Contract between the graph's FAQ_Triage choice values and what the host does with them.
-# The application is never started from the chat (no value for it): the Start button leaves for MitID.
-TRIAGE_INTENTS = {'1': 'new_question', '2': 'reply', '4': 'end', '5': 'out_of_scope'}
 PROMPT_TTL = registry.get('PROMPT_TTL')
 # Example questions on the welcome screen, by FAQ id. The graph's FAQ_Welcome event names them with Example:<id>
 # tags; this list is used only for graphs without that event. A click answers that FAQ directly (no clarification).
 DEFAULT_EXAMPLES = ['FAQ_01', 'FAQ_21', 'FAQ_P01']
 RECORDS_PATH = str(paths.FAQ_DATA / 'faq_qa_records.json')
 DEFAULT_SCOPE = 'Questions about handicaptillæg, the SU disability supplement.'
-
-
-# ------------------------------------------------------------------ behaviour flags
-def flag(name, default):
-    """True when the environment setting is '1'. Read at call time, so a test or a restart-free change applies at once.
-
-    CONFIRM_LONE_SURVIVOR (default '1')   a list pruned to one FAQ is confirmed, not answered
-    RELEVANCE_TIERS (default '1')         the relevance check returns "answers it" and "same topic only"
-    PANEL_FALLBACK_REWRITE (default '0')  the panel rewrites a message the classifier did not call context dependent
-    """
-    if name in registry.SETTINGS:
-        return registry.flag(name)     # the registry holds the default; `default` is only for names it does not know
-    return os.getenv(name, default) == '1'
 
 
 def log_outcome(state, interface, outcome, row, shown, via, **extra):
@@ -96,11 +81,6 @@ def interface_of(state):
 def search_ids(state):
     """(input, ok, unavailable) event ids of the interface's own search Robot."""
     return SEARCH_EVENTS['panel' if state.get('panel_search') and interface_of(state) == 'panel' else 'chat']
-
-
-def followup_surface():
-    """Where follow-up determinations are asked: 'panel' (default) or 'chat' (the old behaviour)."""
-    return 'chat' if str(registry.get('FOLLOWUP_SURFACE')).strip().lower() == 'chat' else 'panel'
 
 
 def refresh(state):
@@ -212,6 +192,8 @@ def current(state):
 
 def initialize(state, payload):
     """Welcome turn. Text and example questions come from FAQ_Welcome (FAQ_Scope on older graphs)."""
+    state.pop('conversation_v3', None)
+    state.pop('conversation_language', None)
     state.update(faq_mode=True, retrieval_mode=True, retrieval_prompt=None, retrieval_result=None,
                  outcome=dict(clarified=0, misses=0, handover_shown=False))
     session = event(payload, 'Session_Chat')
@@ -233,31 +215,6 @@ def initialize(state, payload):
 UNUSABLE = 'The FAQ search did not return a usable result. Please try again.'
 
 
-def check_relevance(message, found):
-    """The relevance check on retrieved candidates. Returns the kept ones, each with a 'tier'.
-
-    tier 'answers': the FAQ answers what was asked. tier 'related': same topic only. Order: answers, then related.
-    RELEVANCE_TIERS=0 uses the old single check (every kept candidate is 'answers'). When the check is unavailable
-    nothing is known about the candidates, so every one is 'related' and none can be shown as an answer.
-    """
-    by_id = {c['id']: c for c in found}
-    try:
-        if flag('RELEVANCE_TIERS', '1'):
-            tiers = classify('relevance_tiers', message, found)
-        else:
-            tiers = {'answers': classify('relevant', message, found), 'related': []}
-    except llm.LLMError as error:
-        log.warning('Relevance check unavailable (%s); no candidate counts as an answer', error)
-        return [dict(c, tier='related') for c in found]
-    kept, seen = [], set()
-    for tier in ('answers', 'related'):
-        for i in tiers.get(tier) or []:
-            if i in by_id and i not in seen:
-                seen.add(i)
-                kept.append(dict(by_id[i], tier=tier))
-    return kept
-
-
 @turn_trace.traced_search
 def search(state, query, comment='', judge=None):
     """Execute FAQ_UserQuestion (the Robot runs the effect), read FAQ_RetrievalOk and post-check relevance.
@@ -269,7 +226,18 @@ def search(state, query, comment='', judge=None):
     panel passes what the applicant means (their words, or the rewrite), never a composed search string.
     """
     input_id, ok_id, unavailable_id = search_ids(state)
-    execute(state, input_id, query, comment)
+    state['last_search'] = dict(decision='unavailable', turn=state.get('turn'))
+    from faq_search.contract import ContractError, encode_query
+    try:
+        transport_query = encode_query(query, registry.get('FAQ_INTERNAL_CANDIDATES'))
+    except ContractError:
+        return 'unavailable', [], ('Please ask a shorter question (up to 500 characters).'
+                                    if len(query) > 500 else UNUSABLE)
+    before = refresh(state)
+    permitted = event(before, input_id)
+    if not permitted or permitted.get('enabled') is not True:
+        raise StateError('DCR did not admit the question.')
+    execute(state, input_id, transport_query, comment)
     after = refresh(state)
     unavailable = event(after, unavailable_id)
     if unavailable and active(unavailable):
@@ -283,30 +251,37 @@ def search(state, query, comment='', judge=None):
             data = json.loads(data)
     except ValueError:
         data = None
-    if not isinstance(data, dict) or data.get('decision') not in ('single_match', 'clarify_match', 'no_match'):
-        log.error('Retrieval result missing or unreadable')
+    from faq_search.contract import ContractError, hydrate_candidates
+    try:
+        found = hydrate_candidates(data)
+    except (ContractError, OSError, ValueError):
+        log.warning('V3 retrieval contract or catalogue unavailable')
         return 'unavailable', [], UNUSABLE
-    if data['decision'] == 'single_match':
-        found = [dict(id=data['id'], question=data['question'], answer=data.get('answer', ''),
-                      citation=data.get('citation', ''))]
-    elif data['decision'] == 'clarify_match':
-        found = [dict(id=data[f'option{n}_id'], question=data[f'option{n}_question'],
-                      answer=data.get(f'option{n}_answer', ''), citation=data.get(f'option{n}_citation', ''))
-                 for n in (1, 2, 3) if data.get(f'option{n}_id')]
-    else:
-        found = []
-    log.info('Retrieval decision=%s candidates=%s', data['decision'], [c['id'] for c in found])
-    # What the search itself decided, before the relevance check prunes: callers need it to tell a true single
-    # match from a lone survivor of a list.
-    state['last_search'] = dict(decision=data['decision'], retrieved=[c['id'] for c in found])
-    if found:
-        found = check_relevance(judge or query, found)
-    if not found:
-        if ort.turn_outcome_ready(after):
-            # TurnOutcome makes FAQ_NoMatch pending; the caller acknowledges it after the outcome is settled.
-            return 'no_match', [], label_text(after, 'FAQNoMatch', 'I could not find an answer to that.')
-        return 'no_match', [], show_label(state, after, 'FAQNoMatch', 'I could not find an answer to that.')
-    return 'found', found, ''
+    state['last_search'] = dict(decision='clarify_match', turn=state.get('turn'), retrieved=[c['id'] for c in found],
+                                contract_version=data['contract_version'],
+                                catalogue_version=data['catalogue_version'],
+                                index_version=data['index_version'],
+                                candidate_count=data['candidate_count'],
+                                candidate_scores={c['id']: c['score'] for c in found})
+    try:
+        tiers = llm.relevance_tiers(judge or query, found,
+                                    max_attempts=2,
+                                    strict=True)
+    except llm.LLMError:
+        log.warning('V3 answerability unavailable')
+        return 'unavailable', [], 'The answer check is temporarily unavailable. Please try again.'
+    by_id = {c['id']: c for c in found}
+    kept, seen = [], set()
+    for tier in ('answers', 'related'):
+        for faq_id in tiers.get(tier, []):
+            if faq_id in by_id and faq_id not in seen:
+                seen.add(faq_id)
+                kept.append(dict(by_id[faq_id], tier=tier))
+    # The internal pool size says nothing about how many answers address the question.
+    # Feed the existing DCR outcome table the checked answer cardinality.
+    answers = sum(c['tier'] == 'answers' for c in kept)
+    state['last_search']['decision'] = 'single_match' if answers == 1 else 'clarify_match'
+    return ('found', kept[:3], '') if kept else ('no_match', [], '')
 
 
 # ------------------------------------------------------------------ the outcome of a question turn (spec 03)
@@ -366,7 +341,7 @@ def rephrase_message(state):
 def log_decision(state, interface, settled, shown, via, outcome=None, row=None, **extra):
     """log_outcome for a settled decision, with the inputs and the extra fields of spec 03 (never any text).
 
-    outcome and row override the decision's (CONFIRM_LONE_SURVIVOR=0 logs a confirm as an answer, row 6).
+    outcome and row describe what was shown when it differs from the settled decision.
     """
     d = settled.decision
     c = counters(state)
@@ -423,8 +398,6 @@ def ask(state, payload, message, search_query=None):
     if outcome in ('answer', 'confirm', 'offer', 'clarify') and not items:
         log.error('Outcome %s (row %s) has nothing to show; treating as not covered', outcome, d.row)
         outcome = 'not_covered'
-    if outcome == 'confirm' and not flag('CONFIRM_LONE_SURVIVOR', '1'):
-        outcome = 'answer'   # today's behaviour; the log keeps the table's row 6
     if outcome in ('not_covered', 'handover'):
         log_decision(state, 'chat', settled, [], via, outcome=outcome)
         reply = respond('no_match', text or ort.message_text(payload, 'FAQ_NoMatch') or 'I could not find an answer to that.',
@@ -507,23 +480,16 @@ def show_answer(state, faq_id):
     found = next((c for c in result.get('candidates', []) if c['id'] == faq_id), None)
     if not found:
         raise StateError('This answer is no longer available. Please ask again.')
+    conversation_state(state).record_answer(found['question'], found.get('answer') or '',
+                                            faq_id=found['id'], citations=found.get('citation'))
     state['retrieval_prompt'] = None
-    reply = respond('answer', '', answer=dict(faq_id=found['id'], question=found['question'],
-                                              html=paragraphs(found['answer']), citation=found['citation']))
-    payload = refresh(state)
-    answered = event(payload, ANSWERED)
+    answered = event(refresh(state), ANSWERED)
     if answered and answered.get('enabled') is True:
         # Context for the next triage lives in DCR, not in the session.
         if not repo.execute_raw_event(state, ANSWERED, f"{found['id']}: {found['question']}"):
             log.warning('Could not record the answered FAQ in DCR')
-        payload = refresh(state)
-    if followup_surface() != 'chat':
-        return reply   # follow-up determinations are asked in the application's help panel (spec 03, R10)
-    prompt = open_followup(state, payload, found, result.get('message', ''))
-    if prompt:
-        reply['prompt'] = prompt
-        reply['follow_up'] = FOLLOW_UP_TEXT
-    return reply
+    return respond('answer', '', answer=dict(faq_id=found['id'], question=found['question'],
+                                             html=paragraphs(found['answer']), citation=found['citation']))
 
 
 def open_followup(state, payload, found, message):
@@ -541,7 +507,7 @@ def open_followup(state, payload, found, message):
                  None)
     if value is None and followups:
         try:
-            value = classify('pick_followup', message or '', found['question'], followups)
+            value = pick_followup(message or '', found['question'], followups)
         except llm.LLMError as error:
             log.warning('Follow-up pick unavailable (%s)', error)
     if value is None:
@@ -576,6 +542,10 @@ def answer_determination(state, prompt, value):
         texts.append(e.get('description') or e.get('label', ''))
         execute(state, e['id'])  # acknowledge, so the outcome is no longer an open obligation
     label = next((c['label'] for c in prompt['choices'] if c['value'] == value), value)
+    if texts:
+        context = conversation_state(state)
+        context.record_user(label)
+        context.record_answer(prompt['text'], '\n'.join(plain(text) for text in texts))
     reply = respond('determination_result', '', outcomes=texts, answered=dict(question=prompt['text'], value=label))
     nxt = determination_prompt(state, refresh(state))
     if nxt:
@@ -599,6 +569,8 @@ def rejected(state, signal):
 def reply_to_prompt(state, prompt, value):
     if value not in [str(c['value']) for c in prompt['choices']]:
         raise StateError('That option is not available. Please choose again.')
+    if prompt['kind'] == 'conversation_clarify':
+        return cv3.select_clarification(state, refresh(state), prompt, value)
     if prompt['kind'] == 'confirm':
         if value == 'none':
             state['retrieval_prompt'] = None
@@ -616,12 +588,6 @@ def reply_to_prompt(state, prompt, value):
         log_reaction(state, 'chat', outcome, 'chose', faq_id=value, turn=prompt.get('turn'))
         advance(state, 'chose')
         return show_answer(state, value)
-    if prompt['kind'] == 'determination':
-        return answer_determination(state, prompt, value)
-    if prompt['kind'] == 'scope_check':
-        state['retrieval_prompt'] = None
-        execute(state, TRIAGE, value, 'scope confirmed by the applicant')
-        return follow_dcr(state, prompt['message'], prompt.get('query'))
     raise StateError('Unknown prompt')
 
 
@@ -636,70 +602,37 @@ def start_application(state, payload):
                    navigate=f"/mitid?graphid={state.get('graph_id', '')}")
 
 
-# ------------------------------------------------------------------ classifier selection
-def classify(name, *args):
-    """Decisions API first when DECISIONS_ENABLED=1, the Responses-based function as fallback."""
-    if llm.decisions_enabled():
+def pick_followup(message, answered_question, items):
+    """Use Decisions first. Eligible response failures allow the bounded generation fallback."""
+    from dcrai.llm import provider
+    with provider.model_stage(registry.get('DECISIONS_TIMEOUT_SECONDS')):
         try:
-            return getattr(llm, f'{name}_decisions')(*args)
+            return llm.pick_followup_decisions(message, answered_question, items)
         except llm.LLMError as error:
-            log.warning('Decisions %s unavailable (%s); using the Responses fallback', name, error)
-    return getattr(llm, name)(*args)
-
-
-SCOPE_CHECK = [{'value': '1', 'label': 'Yes, search for it'}, {'value': '5', 'label': 'No, something else'}]
-
-
-# ------------------------------------------------------------------ triage (policy event) and context from DCR
-def dcr_context(payload):
-    """Conversation context as DCR holds it: the last answered FAQ and the last answered follow-up question."""
-    context = {'last_answered_faq': None, 'last_followup': None}
-    answered = event(payload, ANSWERED)
-    if answered and answered.get('executed') and answered.get('value'):
-        context['last_answered_faq'] = str(answered['value'])
-    asked = [e for e in in_group(payload, 'FAQDetermination') if e.get('executed') and e.get('value') not in (None, '')]
-    if asked:
-        last = max(asked, key=lambda e: str(e.get('executed')))
-        try:
-            label = next((c['question'] for c in choices(last) if c['value'] == str(last['value'])), str(last['value']))
-        except StateError:
-            label = str(last['value'])
-        context['last_followup'] = {'question': last.get('label', ''), 'answer': label}
-    turn_trace.note(context=context)
-    return context
-
-
-def route(state, payload, message, prompt):
-    """Decide what a typed message is. Returns (intent, reply_value, search_query).
-
-    With FAQ_Triage in the graph: the policy is that event's description, the LLM picks one of its values, and the
-    host executes FAQ_Triage with it (the reason goes in the comment). DCR then admits FAQ_UserQuestion only for
-    value 1. Without it (older graphs): the built-in route prompt, no rewrite.
-    """
-    triage = event(payload, TRIAGE)
-    if not triage:
-        try:
-            intent, value = llm.route(message, prompt, scope_text(payload))
-        except llm.LLMError as error:
-            log.warning('Router unavailable (%s); treating message as a question', error)
-            intent, value = 'new_question', None
-        return intent, value, None
-    values = [{'value': c['value'], 'label': c['question']} for c in choices(triage)]
-    if {v['value'] for v in values} - set(TRIAGE_INTENTS):
-        raise StateError('FAQ_Triage values do not match the host contract (1, 2, 4, 5); re-import the graph')
-    try:
-        decision = classify('triage', message, plain(triage.get('description')), values, prompt, dcr_context(payload))
-    except llm.LLMError as error:
-        log.warning('Triage unavailable (%s); defaulting to a search', error)
-        decision = dict(value='1', reply_value=None, search_query=None, reason='triage unavailable; default search')
-    if decision.get('unsure'):
-        # Not sure whether this is in scope: ask the applicant; FAQ_Triage is executed once they answer.
-        return 'scope_check', None, decision['search_query']
-    execute(state, TRIAGE, decision['value'], decision['reason'][:300])
-    return TRIAGE_INTENTS[decision['value']], decision['reply_value'], decision['search_query']
+            if not getattr(error, 'fallback_allowed', False):
+                raise
+        return llm.pick_followup(message, answered_question, items)
 
 
 MESSAGE_GROUPS = ('FAQOutOfScope', 'FAQGoodbye')
+
+
+def conversation_state(state):
+    key = 'conversation_v3'
+    if key not in state:
+        state[key] = conversation.ConversationState()
+    return state[key]
+
+
+def conversation_clarification(state, message, interpretation):
+    clarification = interpretation['clarification']
+    options = interpretation.get('clarification_options') or []
+    if not options:
+        return respond('rephrase', clarification)
+    choices = [{'value': str(i), 'label': label} for i, label in enumerate(options)]
+    choices.append({'value': 'none', 'label': 'Something else'})
+    prompt = issue(state, 'conversation_clarify', clarification, choices, message=message)
+    return respond('reference_clarify', clarification, prompt=prompt)
 
 
 def follow_dcr(state, message, query):
@@ -727,22 +660,7 @@ def follow_dcr(state, message, query):
         state['retrieval_prompt'] = None
         status = 'out_of_scope' if any('FAQOutOfScope' in groups(e) for e in messages) else 'ended'
         return respond(status, ''.join(texts))
-    question = event(payload, INPUT)
-    if question and question.get('enabled') is True:
-        return ask(state, payload, message, query)
-    return respond('rephrase', 'Could you ask that as a question? For example: "Who can get handicaptillæg?"')
-
-
-def scope_check(state, message, query):
-    """Row 2 of the outcome table: the triage is unsure, so ask whether the question is about handicaptillæg."""
-    payload = state.get('simulation_state')
-    if payload is None:
-        payload = refresh(state)
-    settled = settle_turn(state, payload, oc.decide('unsure', None, [], counters(state)['clarified']), 'chat')
-    log_decision(state, 'chat', settled, [], 'rewritten' if query and query != message else 'typed')
-    advance(state, 'scope_question')
-    prompt = issue(state, 'scope_check', outcome_message(payload, 2), SCOPE_CHECK, message=message, query=query)
-    return respond('scope_check', 'I want to make sure I understand.', prompt=prompt)
+    return respond('rephrase', 'Could you ask that as a question? For example: \"Who can get handicaptillæg?\"')
 
 
 def person_request(state, payload):
@@ -762,6 +680,7 @@ def person_request(state, payload):
 
 
 @turn_trace.turn('chat')
+@cv3.localize_turn
 def handle(state, data):
     """One chat request. The turn decorator counts it (state['turn']) and writes its turn line."""
     payload = refresh(state)
@@ -779,6 +698,7 @@ def handle(state, data):
         # Idle timeout in the UI (reason 'idle') or an explicit end. Recorded in DCR: FAQ_Triage = 4 makes
         # FAQ_Goodbye pending and follow_dcr shows it; older graphs get the host text.
         state['retrieval_prompt'] = None
+        state.pop('conversation_v3', None)
         reason = 'idle timeout (no activity)' if data.get('reason') == 'idle' else 'ended by the applicant'
         triage = event(payload, TRIAGE)
         if triage is not None and triage.get('enabled') is True:
@@ -795,32 +715,4 @@ def handle(state, data):
         raise StateError('Please enter a message of 1–2000 characters')
     message = message.strip()
     prompt = current(state)
-    if not prompt and ort.PERSON.search(message):
-        reply = person_request(state, payload)
-        if reply:
-            return reply
-    intent, value, query = route(state, payload, message, prompt)
-    if intent == 'scope_check':
-        return scope_check(state, message, query)
-    if intent == 'reply' and prompt:
-        if value is None:
-            reply = respond('unclear', 'I did not catch which option you mean. Please choose one, or ask a new question.')
-            reply['prompt'] = dict(id=prompt['id'], kind=prompt['kind'], text=prompt['text'], options=prompt['choices'])
-            return reply
-        return reply_to_prompt(state, prompt, value)
-    if event(payload, TRIAGE):
-        # FAQ_Triage has run; DCR now decides what is possible (search or message).
-        return follow_dcr(state, message, query)
-    if intent == 'apply':
-        return start_application(state, payload)
-    if intent == 'end':
-        state['retrieval_prompt'] = None
-        advance(state, 'end')
-        return respond('ended', 'Thank you. You can ask another question at any time.')
-    if intent == 'out_of_scope':
-        state['retrieval_prompt'] = None
-        advance(state, 'out_of_scope')
-        return respond('out_of_scope', show_label(state, payload, 'FAQOutOfScope', 'That is outside what I can help with.'))
-    if intent == 'reply' and not prompt:
-        return respond('rephrase', 'Could you ask that as a question? For example: "Who can get handicaptillæg?"')
-    return ask(state, payload, message, query)
+    return cv3.handle(state, payload, message, prompt)

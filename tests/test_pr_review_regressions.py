@@ -1,36 +1,30 @@
 """Regressions found while reviewing the retrieval branch against main."""
-import json
 import os
 import socket
 import threading
 import unittest
-from types import SimpleNamespace
 from unittest.mock import patch
 
 from flask import Flask
 
 from dcrai.application import application_runtime
-from dcrai.observability import turn_trace
-from faq_search.api import build_payload
 from tests import test_retrieval_runtime as fixture
 
 
 class CitationRoundtripTests(unittest.TestCase):
-    def test_citation_survives_api_payload_and_user_selection(self):
-        for count in (1, 2):
-            with self.subTest(candidates=count):
-                case = fixture.RetrievalRuntimeTests()
-                case.setUp()
-                try:
-                    results = [SimpleNamespace(id=f'FAQ_{n}', canonical_question=f'Question {n}?',
-                                               answer_text=f'Answer {n}.', citation=f'Source section {n}', score=0.7)
-                               for n in (21, 11)[:count]]
-                    case.dcr.api = build_payload('clarify_match', results, SimpleNamespace(maximum=3))
-                    prompt = case.send(message='a documentation question')
-                    answer = case.reply(prompt, 'FAQ_21')
-                    self.assertEqual(answer['answer']['citation'], 'Source section 21')
-                finally:
-                    case.doCleanups()
+    def test_citation_survives_compact_transport_and_user_selection(self):
+        case = fixture.RetrievalRuntimeTests()
+        case.setUp()
+        try:
+            case.dcr.api = [
+                fixture.candidate(f'FAQ_{n}', f'Question {n}?', f'Answer {n}.', f'Source section {n}')
+                for n in (21, 11)
+            ]
+            prompt = case.send(message='a documentation question')
+            answer = case.reply(prompt, 'FAQ_21')
+            self.assertEqual(answer['answer']['citation'], 'Source section 21')
+        finally:
+            case.doCleanups()
 
 
 class OfflineTestIsolationTests(unittest.TestCase):
@@ -42,20 +36,6 @@ class OfflineTestIsolationTests(unittest.TestCase):
         with socket.socket() as connection:
             with self.assertRaisesRegex(RuntimeError, 'Network disabled in unit tests'):
                 connection.connect(('127.0.0.1', 1))
-
-
-class PanelTraceTests(unittest.TestCase):
-    def test_trace_reads_the_active_surface_and_supports_older_graphs(self):
-        payload = {'events': [
-            dict(id='FAQ_RetrievalOk', executed=True, value=json.dumps({'score': 0.1})),
-            dict(id='Help_RetrievalOk', executed=True, value=json.dumps({'score': 0.9})),
-        ]}
-        for application, split, expected in ((True, True, 0.9), (True, False, 0.1), (False, True, 0.1)):
-            with self.subTest(application=application, split=split):
-                state = dict(simulation_state=payload, panel_search=split)
-                if application:
-                    state['application_answers'] = []
-                self.assertEqual(turn_trace._retrieval_payload(state)['score'], expected)
 
 
 class SessionConcurrencyTests(unittest.TestCase):
@@ -77,12 +57,12 @@ class SessionConcurrencyTests(unittest.TestCase):
 
         def send(sid, message):
             with app.test_client() as client:
-                response = client.post('/application/ask', json={'message': message}, headers={'X-Session-ID': sid})
+                response = client.post('/application/ask', json={'message': message}, headers={'X-Session-ID': sid, 'X-Conversation-Request-ID': message})
                 responses[message] = response.status_code
 
         first = threading.Thread(target=send, args=('first', 'slow'), daemon=True)
         second = threading.Thread(target=send, args=(second_sid, 'fast'), daemon=True)
-        with patch.object(application_runtime, 'ask', side_effect=ask):
+        with patch.object(application_runtime, 'ask', new=ask):
             try:
                 first.start()
                 self.assertTrue(entered.wait(2), 'first request never entered the application')

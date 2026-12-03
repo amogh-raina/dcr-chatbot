@@ -1,0 +1,182 @@
+{
+  "description": "Fictional matched development probes for references after the same shown answer; expected behavior is provisional. Do not use as held-out evaluation.",
+  "review_status": "draft_needs_human_review",
+  "cases": [
+    {
+      "id": "faq_ambiguous_en",
+      "surface": "general_faq",
+      "category": "guard_positive",
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "require_status": "reference_clarify"
+        },
+        {
+          "select_label": "medical"
+        }
+      ],
+      "message": "Does it have to be recent?"
+    },
+    {
+      "id": "help_ambiguous_en",
+      "surface": "application_help",
+      "category": "guard_positive",
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "require_status": "faq_reference_clarify"
+        },
+        {
+          "select_label": "medical"
+        }
+      ],
+      "message": "Does it have to be recent?"
+    },
+    {
+      "id": "faq_ambiguous_da",
+      "surface": "general_faq",
+      "category": "guard_positive",
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Skal det være nyt?"
+        },
+        {
+          "require_status": "reference_clarify"
+        },
+        {
+          "select_label": "medical"
+        }
+      ],
+      "message": "Skal det være nyt?"
+    },
+    {
+      "id": "help_ambiguous_da",
+      "surface": "application_help",
+      "category": "guard_positive",
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Skal det være nyt?"
+        },
+        {
+          "require_status": "faq_reference_clarify"
+        },
+        {
+          "select_label": "medical"
+        }
+      ],
+      "message": "Skal det være nyt?"
+    },
+    {
+      "id": "faq_explicit_en",
+      "surface": "general_faq",
+      "category": "guard_negative_explicit",
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Does the medical documentation have to be recent?"
+        }
+      ],
+      "message": "Does the medical documentation have to be recent?"
+    },
+    {
+      "id": "help_explicit_da",
+      "surface": "application_help",
+      "category": "guard_negative_explicit",
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Skal journalerne være nye?"
+        }
+      ],
+      "message": "Skal journalerne være nye?"
+    },
+    {
+      "id": "faq_topic_en",
+      "surface": "general_faq",
+      "category": "guard_negative_topic",
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "How much can I earn this year?"
+        }
+      ],
+      "message": "How much can I earn this year?"
+    },
+    {
+      "id": "help_topic_da",
+      "surface": "application_help",
+      "category": "guard_negative_topic",
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Hvor meget må jeg tjene dette år?"
+        }
+      ],
+      "message": "Hvor meget må jeg tjene dette år?"
+    }
+  ]
+}

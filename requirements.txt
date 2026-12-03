@@ -9,13 +9,12 @@ Jinja2==3.1.6
 MarkupSafe==3.0.2
 python-dotenv==1.2.2
 requests==2.33.0
+httpx==0.29.0
 urllib3==2.8.0
 waitress==3.0.1
 Werkzeug==3.1.9
 
-# Structured FAQ matching via Responses API
-openai>=2.32.0,<3
-
-# Both browser UIs are served by Flask; the built demo needs no Node.js install.
+# Model calls use the bounded OpenRouter HTTP boundary; no provider SDK is needed.
+# The browser UI is served by Flask; the built demo needs no Node.js install.
 # To edit/rebuild demo-ui only: Node.js 22.12+ and `npm ci` in demo-ui/.
 # React/Vite dependencies and exact npm resolutions are in package.json/package-lock.json.

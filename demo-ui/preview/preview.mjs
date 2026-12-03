@@ -56,7 +56,12 @@ const MOCKS = {
   // /chat: an answer for questions and examples; the goodbye for {action: 'end'} (idle timeout);
   // a Confirm for a message containing "confirm", a related offer for "related" (spec 01 turn shapes)
   // "person" gives the handover reply of reason 1; "nothing" a miss that carries the handover block (reason 2).
-  '/chat': (body) => /person/.test(body.message || '')
+  '/chat': (body) => /reference/.test(body.message || '')
+    ? { faq: true, retrieval: true, status: 'reference_clarify', response: 'Which document do you mean?',
+        prompt: { id: 'ref1', kind: 'reference_clarify', text: 'Which document do you mean?',
+          options: [{ value: 'medical_records', label: 'medical records' },
+                    { value: 'personal_statement', label: 'personal statement' }] } }
+    : /person/.test(body.message || '')
     ? { faq: true, retrieval: true, status: 'handover', response: '',
         handover: { reason: 1, html: '<p>A person can help you better with this.</p><p>For questions about your own case, use the contact options and opening hours published on SU.dk.</p>' } }
     : /nothing/.test(body.message || '')
@@ -82,6 +87,9 @@ const MOCKS = {
   // Spec 01 shapes: a message containing "confirm" or "hours a week" (a statement) gets a Confirm, "related" gets a
   // related offer; any other typed question gets options.
   '/application/ask': (body) => body.related ? ANSWERED
+    : /reference/.test(body.message || '') ? { application: true, status: 'faq_reference_clarify', match_id: 'ref1',
+      response: 'Which document do you mean?', candidates: [{ candidate_key: 'medical_records', question: 'medical records' },
+        { candidate_key: 'personal_statement', question: 'personal statement' }] }
     : /weather/.test(body.message || '') ? { application: true, status: 'faq_out_of_scope', response: 'That is outside what I can help with. I answer questions about handicaptillæg.' }
     : /determination/.test(body.message || '') ? { ...ANSWERED, follow_up: 'One more question so the answer fits your situation (you can skip it):',
       prompt: { id: 'd1', kind: 'determination', text: 'Have you already received a decision on your application?',
@@ -96,7 +104,9 @@ const MOCKS = {
     searched_for: 'Does planning a few hours of student work count against me?',
     candidates: [{ candidate_key: 'FAQ_16', question: 'How much work capacity typically counts against getting the supplement?' },
                  { candidate_key: 'FAQ_P09', question: 'May I do voluntary work?' }] },
-  '/application/confirm': (body) => body.candidate_key === 'none'
+  '/application/confirm': (body) => body.match_id === 'ref1'
+    ? { application: true, status: 'faq_no_match', response: 'No matching information was found.' }
+    : body.candidate_key === 'none'
     ? { application: true, status: 'faq_none', response: 'Try asking in other words, for example with the situation you are in.' }
     : ANSWERED,
   // The panel's follow-up determination (spec 03): the outcome texts DCR makes pending, and the answer given
@@ -110,6 +120,10 @@ const MOCKS = {
 
 const TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const server = http.createServer((req, res) => {
+  if (req.url.split('?')[0] === '/api/config') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ default_graph_id: '1' })); return;
+  }
   const url = new URL(req.url, 'http://x');
   if (req.method === 'POST' && MOCKS[url.pathname]) {
     let raw = '';
@@ -151,6 +165,10 @@ for (const [width, height, name] of WIDTHS) {
   await page.waitForTimeout(400); await shot('faq-2b-confirm');           // the matched question and the two buttons
   await page.getByRole('button', { name: 'No, that is not it' }).click();
   await page.waitForTimeout(400); await shot('faq-2c-rephrase');
+  await page.getByLabel('Message SU-support').fill('reference question');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await page.getByRole('button', { name: 'medical records', exact: true }).click();
+  await page.getByText(FAQ_ANSWER.question).last().waitFor();
   await page.getByLabel('Message SU-support').fill('I found nothing useful');
   await page.getByRole('button', { name: 'Send message' }).click();
   await page.waitForTimeout(400); await shot('faq-2d-miss-with-handover');    // the amber handover block under the reply
@@ -177,6 +195,10 @@ for (const [width, height, name] of WIDTHS) {
   await page.waitForTimeout(300); await shot('app-4-options');
   await page.locator('.hp-match .hp-card').first().click();
   await page.waitForTimeout(300); await shot('app-5-answer');
+  await page.getByLabel('Your question').fill('reference question');
+  await page.getByRole('button', { name: 'Send question' }).click();
+  await page.getByRole('button', { name: 'medical records', exact: true }).click();
+  await page.getByText('No matching information was found.').waitFor();
   await page.getByLabel('Your question').fill('can you confirm how this works');
   await page.getByRole('button', { name: 'Send question' }).click();
   await page.waitForTimeout(300); await shot('app-5b-confirm');           // card, "Yes, show the answer", "No, that is not it"

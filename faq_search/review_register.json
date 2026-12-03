@@ -1,0 +1,947 @@
+{
+  "schema_version": 1,
+  "description": "Review inventory only. No record is asserted approved; existing demo behavior is unchanged. Fingerprints identify content for human review and do not certify source accuracy.",
+  "catalogue_schema_version": 4,
+  "entries": [
+    {
+      "id": "FAQ_01",
+      "catalogue_fingerprint": "62f889e9d1c2857c4f53ca363b8d8de25da3fa880d0f5ec17816f5f20a024389",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 1",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_02",
+      "catalogue_fingerprint": "d2e54e0fd2b134ff8a889496e73b452c872fc82d7a2c602615683c423ffbf2c5",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 2",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_03",
+      "catalogue_fingerprint": "7bdcd79365e7bb99823d7235de58c47e43980424c48c2138c1ac6b9b75483f85",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.1",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_04",
+      "catalogue_fingerprint": "bd538054f4d43904bf7f35b0d9b1773100d702972d937b2807b3819270816aef",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.2, 3.2.1",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_05",
+      "catalogue_fingerprint": "c4f775580df2f956eb53b113da2035b1fbf76ec92a625b90c12327270d0c004c",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.2, 3.2.1",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_05b",
+      "catalogue_fingerprint": "d805501c00b784f657568922119a89234ff8f1dcf33af082194f0311959218a3",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.2.2",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_06",
+      "catalogue_fingerprint": "c5a60cdd2e6313848b0dab96315898680a5e83dabc2e681439af5814d67cba61",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.3",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_07",
+      "catalogue_fingerprint": "a94277148da9e1cf08177a3c139e797edc6d6806437016dced0867a96260ab2a",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.4.1",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_08",
+      "catalogue_fingerprint": "35ebfa88ec6458ebfaabac558ed0bd9e309ef1b6f459b220a2bc540bd084b10e",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.4.2",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_09",
+      "catalogue_fingerprint": "8aae671315eb8d0af6e4833d9571b08d06223d77734884e6a49c3fb9f0225d31",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.4.2, 4.4",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_11",
+      "catalogue_fingerprint": "5d0766c7dca65705e31a9f7fc473fb2cb785c5d93b6c0fc00de0be4ab6796173",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.4.3",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_12",
+      "catalogue_fingerprint": "1c245da187792a022315383b3acab6a3a80897d638ed28d6d5e1b55183bfeadb",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.4.3",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_13",
+      "catalogue_fingerprint": "0c938e87c758f7a4e8256d2eb90046ea198214bac8d44f6bedf70ba7ee5a4e11",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.4.3, 3.5",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_14",
+      "catalogue_fingerprint": "afed2ed5f307c4143ddee17e7d09fd578b0c052a0c65762a1543060e171141b3",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.4.3",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_15",
+      "catalogue_fingerprint": "5e8786200764ba705c8176759d86a528bc3c87f6a6a87b98a1caabbd87e0b342",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.4.4",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_16",
+      "catalogue_fingerprint": "9b333a12b28f55a31773845158838d1dde2ac46324b75ef182623819ee4d3ce6",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.4.4",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_17",
+      "catalogue_fingerprint": "264be3b2d79571ce6e178171677a971610eec30975dafceb6422f0533a2d3368",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.4.4",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_18",
+      "catalogue_fingerprint": "38e0cc03370c80c2fbc28784b2c3ad7fe3b537c6b5e4c8be9faeb9315335f76a",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.5",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_19",
+      "catalogue_fingerprint": "0af94c77dd9d3c8b2b182ef61d278fba3eb3b0e2dc7c02241bb166dc23902147",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.6",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_20",
+      "catalogue_fingerprint": "b726190a15035a835b0eaec810f20ad140a7e7b800934c5957071f137ffaf6c7",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 3.7",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_21",
+      "catalogue_fingerprint": "5425de81a7605657092e106b0fa175557c2953f0cdfdc1022218706312695523",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 4.1; SU-bekendtgørelsens § 37, stk. 3, jf. § 37, stk. 1 and stk. 4",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_22",
+      "catalogue_fingerprint": "a02d631a587b77b42e3bc370b1fbabce3b3b577fb2cef42de58fe2af1435c392",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 4.1",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_23",
+      "catalogue_fingerprint": "2760a2f63824eb35e93e537e249eacb14bb1b0030b3d7b7b4029f96331a56b44",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 4.2; SU-bekendtgørelsens § 37, stk. 3, jf. § 37, stk. 1",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_24",
+      "catalogue_fingerprint": "4763693e7d1dd4f18bb58bec3596d3615048c7dfb11edd877f390c820561085c",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 4.2, 6.2",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_25",
+      "catalogue_fingerprint": "2da97724f28cab1e1576c16ac58aa57710cf1d416e3aff15f72f0b666d2787fc",
+      "catalogue_status": "drafted_needs_review",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 4.2",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_26",
+      "catalogue_fingerprint": "1ec42a3192b77e7b336b3174d40f546871ccfe3de77620ecb9b31c9c78bee5a3",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 4.3",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_27",
+      "catalogue_fingerprint": "9ad7688aba7b2b86b468fea7e7e094d454452f05b4236bf2755de545174173e9",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 5.1, 5.2, 5.4, 5.5.1–5.5.4",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_28",
+      "catalogue_fingerprint": "04768445b866995a26ccde82d22377033f1c12353d7c67046ffcbd014868b263",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 5.3",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_29",
+      "catalogue_fingerprint": "3ccdd4c4a33643640456737310cabc1e929a2e8c452e5002cc36cdc59b41264d",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 5.4",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_30",
+      "catalogue_fingerprint": "f89bceeb0f6e97e33ac8d8f640d7110ee21dd1094d223f6718748a7cb7ba822f",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 5.5.1–5.5.4",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_31",
+      "catalogue_fingerprint": "57958b10f954e38f8a56d3c9081918a922e9acee6faee38c1cf2203783704cc3",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 6.1, 6.2",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_32",
+      "catalogue_fingerprint": "68428ccb9d3fafe1a778ee91cfb577d10aca0454d24d67c2577ba9f19aa48d13",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577 af 25/06/2025",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_33",
+      "catalogue_fingerprint": "6811ed391d3be47e690a0e8e8bc9fac37b30f3b554ecfbb0e69a4cbd386727b3",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 6.3",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_34",
+      "catalogue_fingerprint": "38ed81d5af7590977d89be4773b72a5669873b3aa6a792d96f453959c93fcc8e",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 6.3",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_35",
+      "catalogue_fingerprint": "a395f947c72ee29b58cd6ccf3b57292b90bb66eb83bde479307ab43b95406d98",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 7.1",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_36",
+      "catalogue_fingerprint": "380438c2edd4984859ca06c2982c8d45738ca7df8e6ceb629be044c4b42f2e04",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 7.2",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_37",
+      "catalogue_fingerprint": "89c694365b18d998973bb9ec474ff750d17c3fcd4798751a00df623c65b8438b",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 7.2",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_38",
+      "catalogue_fingerprint": "0a1444cee44ce76c0cefff5c65a9cca79eabe8ef66e0b335e5a190077c578c3d",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 8.1",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_39",
+      "catalogue_fingerprint": "6e70e585bfe9509d4cd26be95df269fe795503e949ac325e33756f539988798b",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 8.1",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_40",
+      "catalogue_fingerprint": "cbe641097e90453afed0e3ce17c21b33feffb9a4da2f9670ad9c5771942d919a",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 8.2",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_41",
+      "catalogue_fingerprint": "fd4b521220c80803686df6b69accc10bd3a22e9e5d0b1456ca9e6f6135277998",
+      "catalogue_status": "reconciled_guideline",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 9",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_42",
+      "catalogue_fingerprint": "c5b7d5d51542fcf5757e57c13193fd7f2ea6f7852fa8bd6ba84b7d45e7bc000b",
+      "catalogue_status": "drafted_needs_review",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 9",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_43",
+      "catalogue_fingerprint": "204f5bc0e975fa65537b2909e585a4ecd1c16e7affe684fb3710c54bf21f300a",
+      "catalogue_status": "drafted_needs_review",
+      "source_citation_as_recorded": "Vejledning nr 9577, Section 6.2, 9",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P01",
+      "catalogue_fingerprint": "4568b9f70b3339b98fd1158d3a3379ac3e0f8b38e7881e34251c73d05f05cfee",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "Guideline sections 3.5 and 4; SU.dk application FAQ.",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P02",
+      "catalogue_fingerprint": "1e965706c57a980ca9835e9f2902523a4d228fa42e82b3b25b37c216b43fb92a",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "Current SU.dk case-status and contact guidance.",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P03",
+      "catalogue_fingerprint": "9b777efb0b84ccc83e026454f6395a442467da165192848f17ce27d1160e7946",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "English explanatory FAQ; content key BAS-06. Sources: SU FAQ, “Can an application be approved in advance?”",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P04",
+      "catalogue_fingerprint": "cbe8f52182c62152c522cdd00f5212f6b639d9b36c7674d139e9c04f827ac1de",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "English explanatory FAQ; content key DOC-03. Sources: GUIDE §4.1; SU documentation page, “Minimum documentation requirements”.",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P05",
+      "catalogue_fingerprint": "ec0a700325c6587f37e54721eecc415bda2c2990ac283306c40107f8ed26eb28",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "English explanatory FAQ; content key DOC-14. Sources: SU FAQ and documentation page; GUIDE §§4.3 and 7.2.",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P06",
+      "catalogue_fingerprint": "43e68d754732c2fe4115156b89796ec3b0089ba1a545ece6f69705cfece5f9eb",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "English explanatory FAQ; content key DOC-REDACT. Sources: SU documentation page, “Sådan skaffer du din dokumentation”.",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P07",
+      "catalogue_fingerprint": "15f6f4c60a1b8bc2e358158653be7f60df87792256f6bd8c115f46a1cd117946",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "English explanatory FAQ; content key CASE-04. Sources: SU FAQ, “Can others help me contact the authority?”",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P08",
+      "catalogue_fingerprint": "4ba947750097aea19a53a3282cbaf7e11fdf6a1ed38ae2fcefda22b95cd20f60",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "English explanatory FAQ; content key CASE-02. Sources: SU status page; REPORT, “How long does it take?”",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P09",
+      "catalogue_fingerprint": "27c175c64208d352de7154353c3f82faa2ea9dc46d0b32daa907512066398fbf",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "English explanatory FAQ; content key PAY-05. Sources: SU FAQ, “May I perform voluntary work?”",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P10",
+      "catalogue_fingerprint": "43282117aef368153b61cf447a712a56871a14ca44090dc89812528cd3ee381e",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "English explanatory FAQ; content key PAY-08. Sources: SU FAQ, “If I change education or resume after leave”.",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P11",
+      "catalogue_fingerprint": "2614f857b84f02ac7064ded290815ffb10960ef695b88f8cb9360f8ac3daf8da",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "English explanatory FAQ; content key PAY-09. Sources: SU FAQ, “If I move to a final loan”.",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    },
+    {
+      "id": "FAQ_P12",
+      "catalogue_fingerprint": "8582ca9d086e1a90a70b5ed30297c89d1da464082ee792d006548623f35ae403",
+      "catalogue_status": "practical_expanded_graph",
+      "source_citation_as_recorded": "English explanatory FAQ; content key PAY-SCHOLARSHIP. Sources: SU FAQ, “Kan jeg modtage legater, når jeg modtager handicaptillæg?”.",
+      "source_locator_verified": null,
+      "source_version_or_effective_date": null,
+      "applicability_and_exclusions": null,
+      "owner": null,
+      "review": {
+        "state": "unreviewed",
+        "reviewer": null,
+        "review_date": null,
+        "evidence": null,
+        "next_review_date": null
+      }
+    }
+  ],
+  "index_snapshot": {
+    "records": "cd33501ec3c70c783f89ec54ac5a995c35d2f544839ebd227365d7baf7f8b4c4",
+    "vectors": "249c5bb9d3c0a3f67e18df550f0208e0b711a7a161fbb464d72f1445f7d1092e",
+    "metadata": "bddd5e17f6cd21aa286cda7ab890a7efae17922a34ea0e8db275073274ff8c2f"
+  }
+}

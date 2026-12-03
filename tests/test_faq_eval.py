@@ -20,7 +20,7 @@ from unittest import mock
 
 import numpy as np
 
-from evals import calibrate_thresholds as cal
+from evals.support import calibrate_thresholds as cal
 
 DATA = Path(__file__).resolve().parent.parent / "faq_search" / "data"
 QUERIES = cal.load_queries(DATA.parent.parent / "evals" / "cases" / "eval_queries.json")

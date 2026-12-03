@@ -1,0 +1,142 @@
+{
+  "description": "Fictional paired context evaluation; expectations require review. Prior answer must actually be shown.",
+  "review_status": "draft_needs_human_review",
+  "cases": [
+    {
+      "id": "general_faq_ambiguous",
+      "surface": "general_faq",
+      "message": "Does it have to be recent?",
+      "category": "ambiguous",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "general_faq_explicit",
+      "surface": "general_faq",
+      "message": "How recent must medical records be?",
+      "category": "explicit",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "general_faq_switch",
+      "surface": "general_faq",
+      "message": "How much can I earn?",
+      "category": "switch",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "general_faq_no_context",
+      "surface": "general_faq",
+      "message": "What about that?",
+      "category": "no_context",
+      "context": [],
+      "setup": {}
+    },
+    {
+      "id": "application_help_ambiguous",
+      "surface": "application_help",
+      "message": "Does it have to be recent?",
+      "category": "ambiguous",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "application_help_explicit",
+      "surface": "application_help",
+      "message": "How recent must medical records be?",
+      "category": "explicit",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "application_help_switch",
+      "surface": "application_help",
+      "message": "How much can I earn?",
+      "category": "switch",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      }
+    },
+    {
+      "id": "application_help_no_context",
+      "surface": "application_help",
+      "message": "What about that?",
+      "category": "no_context",
+      "context": [],
+      "setup": {}
+    }
+  ]
+}

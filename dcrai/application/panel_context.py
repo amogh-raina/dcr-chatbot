@@ -3,7 +3,7 @@
 The panel used to keep "which FAQs did I just show, what did the applicant say, what was the previous message" only in the
 Flask session. Now the host also writes it to the text event Panel_Context of the graph, once per panel request, and reads
 it back from the event list it already fetched. The session fields stay as the fallback (graphs without the event,
-an unreadable value, PANEL_CONTEXT_IN_DCR=0).
+an unreadable value).
 
 Value, JSON, at most LIMIT characters, no answer text:
 
@@ -17,19 +17,15 @@ Value, JSON, at most LIMIT characters, no answer text:
     build(state, previous, faq)   the record: previous entries, a new first entry when given, the current field and message
     fit(record)                   JSON text within LIMIT (drops faqs[1], then cuts msg, then said and asked) or None
     read(payload)                 the parsed record when the event is executed and valid (v == 1, types match), else None
-    current(state, payload)       read() with the flag and the presence check; remembers what it saw in the session
-    last_faq(record), last_message(record), shown_id(state, payload)    what the panel needs from a record
-    expand(faq_id)                question, topic and answer start of a FAQ, from the FAQ records (prompt context only)
+    current(state, payload)       read() with a presence check; remembers what it saw in the session
     @persist                      decorator for panel ask and confirm: writes the event after the wrapped call returned
 """
 import functools
 import json
 import logging
-from functools import lru_cache
 
 import dcrai.dcr.dcr_repository as repo
 import dcrai.observability.turn_trace as turn_trace
-from dcrai import paths, registry
 
 log = logging.getLogger(__name__)
 
@@ -125,12 +121,9 @@ def read(payload):
 
 
 def current(state, payload):
-    """The record the panel should use for its model context, or None to use the session fields.
-
-    Also learns, from the event list the caller already fetched, whether the graph has the event.
-    """
+    """Load the record from the DCR events and remember whether the event exists."""
     state['panel_context_present'] = present(payload)
-    if not registry.flag('PANEL_CONTEXT_IN_DCR') or not state['panel_context_present']:
+    if not state['panel_context_present']:
         return None
     record = read(payload)
     if record is not None and 'panel_context_record' not in state:
@@ -138,54 +131,9 @@ def current(state, payload):
     return record
 
 
-@lru_cache(maxsize=4)
-def _records(path):
-    try:
-        with open(path, encoding='utf-8') as handle:
-            return {r['id']: (r.get('canonical_question', ''), r.get('topic', ''), r.get('answer_text', ''))
-                    for r in json.load(handle)['records']}
-    except (OSError, ValueError, KeyError) as error:
-        log.warning('FAQ records unavailable for the panel context: %s', type(error).__name__)
-        return {}
-
-
-def expand(faq_id):
-    """Canonical question, topic and the start of the answer (whitespace normalised) of a FAQ, or None. Prompt context
-    only: an answer shown to the applicant always comes through the DCR search."""
-    found = _records(str(paths.FAQ_DATA / 'faq_qa_records.json')).get(faq_id)
-    if not found:
-        return None
-    question, topic, answer = found
-    return dict(question=question, topic=topic,
-                answer_start=' '.join(str(answer or '').split())[:registry.get('ANSWER_PREVIEW_CHARS')])
-
-
-def last_faq(record):
-    """{id, question, answer_start} of the newest FAQ in the record, or {}."""
-    faqs = (record or {}).get('faqs') or []
-    if not faqs:
-        return {}
-    first = faqs[0]
-    expanded = expand(first['id']) or {}
-    return dict(id=first['id'], question=expanded.get('question') or first.get('asked') or first.get('said') or '',
-                answer_start=expanded.get('answer_start', ''))
-
-
-def last_message(record):
-    return (record or {}).get('msg')
-
-
-def shown_id(state, payload):
-    """Id of the FAQ shown last: from the record, else from the session."""
-    record = current(state, payload)
-    if record is not None:
-        return (record.get('faqs') or [{}])[0].get('id')
-    return (state.get('help_last_faq') or {}).get('id')
-
-
 def _write(state, data, before):
     """Execute Panel_Context once for this request. Records the outcome in the turn line as context_write."""
-    if not registry.flag('PANEL_CONTEXT_IN_DCR') or state.get('panel_context_present') is not True:
+    if state.get('panel_context_present') is not True:
         turn_trace.note(context_write='skipped')
         return
     shown = state.get('help_last_faq') or {}

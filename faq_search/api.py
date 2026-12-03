@@ -10,6 +10,13 @@ a DCR effect can pick values out by simple key lookup.
     GET  /api/faq/search?q=<user message>
     POST /api/faq/search      {"q": "<user message>"}
     GET  /health              liveness only, no auth, reveals nothing
+    GET/POST /api/faq/search/v3  experimental compact candidate IDs/scores and version hashes
+
+The experimental route accepts candidate_count=3|5|10|20|55 (default 10).
+For an existing whole-JSON DCR effect, /api/faq/search also recognizes the
+reserved query envelope produced by faq_search.contract.encode_query. Only the
+unwrapped question reaches the encoder; ordinary baseline queries are unchanged.
+Host code must validate and hydrate this contract before checking full answers.
 
 Response (every key is always present; unused ones are "" / 0):
 
@@ -58,8 +65,11 @@ import sys
 import threading
 import time
 from collections import OrderedDict
+from contextlib import contextmanager
 
 from flask import Flask, jsonify, request
+
+from faq_search import contract
 
 log = logging.getLogger("faq_search.api")
 
@@ -124,15 +134,29 @@ def build_payload(decision: str, results, settings) -> dict:
 
 
 def create_app(retriever=None, settings=None, api_key: str | None = None,
-               allow_query_key: bool = False) -> Flask:
+               allow_query_key: bool = False, health_identity=None) -> Flask:
     """Build the Flask app. `retriever` and `settings` are injectable for tests."""
     app = Flask(__name__)
     app.json.ensure_ascii = False  # return real UTF-8 (æøå), not \\u escapes
 
     state = {"retriever": retriever, "settings": settings}
     cache: OrderedDict[str, dict] = OrderedDict()
+    wide_cache: OrderedDict[tuple, dict] = OrderedDict()
     cache_lock = threading.Lock()
     search_lock = threading.Lock()  # one embedding at a time keeps memory flat
+
+    @contextmanager
+    def search_slot():
+        from dcrai import reliability
+        with reliability.operation(8, 'retrieval'):
+            acquired = search_lock.acquire(timeout=reliability.remaining())
+            if not acquired:
+                raise reliability.BusyError('retrieval_queue')
+            try:
+                reliability.ensure_active('retrieval')
+                yield
+            finally:
+                search_lock.release()
 
     def get_settings():
         if state["settings"] is None:
@@ -175,9 +199,7 @@ def create_app(retriever=None, settings=None, api_key: str | None = None,
     def authorized() -> bool:
         if not api_key:
             return True
-        # FAQ_API_EXTRA_KEYS (comma separated): further accepted values, e.g. the stored token DCR sends
-        extras = [k.strip() for k in os.getenv("FAQ_API_EXTRA_KEYS", "").split(",") if k.strip()]
-        expected_all = [k.encode("utf-8") for k in [api_key, *extras]]
+        expected_all = [api_key.encode("utf-8")]
         return any(hmac.compare_digest(candidate.encode("utf-8"), expected)
                    for candidates in supplied_credentials().values() for candidate in candidates
                    for expected in expected_all)
@@ -200,7 +222,7 @@ def create_app(retriever=None, settings=None, api_key: str | None = None,
 
     @app.get("/health")
     def health():
-        return jsonify({"status": "ok"})
+        return jsonify(status='ok', **(health_identity or {}))
 
     @app.route("/api/faq/search", methods=["GET", "POST"])
     def search():
@@ -221,6 +243,12 @@ def create_app(retriever=None, settings=None, api_key: str | None = None,
                         sorted(name.lower() for name in request.headers.keys()))
             return error(400, "missing query parameter 'q'")
         query = query.strip()
+        try:
+            experimental = contract.decode_query(query)
+        except contract.ContractError:
+            return error(400, "invalid experimental query")
+        if experimental is not None:
+            return search_wide(*experimental)
         if len(query) > MAX_QUERY_CHARS:
             return error(400, f"query longer than {MAX_QUERY_CHARS} characters")
 
@@ -234,12 +262,12 @@ def create_app(retriever=None, settings=None, api_key: str | None = None,
         if cached is None:
             try:
                 settings_ = get_settings()
-                with search_lock:
+                with search_slot():
                     results = get_retriever().retrieve(query, top_k=MAX_OPTIONS)
                 cached = build_payload(decide(results, settings_), results, settings_)
-            except Exception:
-                # Never log the query text itself.
-                log.error("search failed (query_chars=%d)", len(query))
+            except Exception as exc:
+                # Never log query text, exception text or stack traces.
+                log.error("search failed (error_type=%s query_chars=%d)", type(exc).__name__, len(query))
                 return error(503, "search unavailable")
             with cache_lock:
                 cache[key] = cached
@@ -252,6 +280,68 @@ def create_app(retriever=None, settings=None, api_key: str | None = None,
         body["latency_ms"] = elapsed_ms
         log.info("search decision=%s score=%.3f query_chars=%d cached=%s ms=%.1f",
                  body["decision"], body["score"], len(query), was_cached, elapsed_ms)
+        resp = jsonify(body)
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+
+    @app.route("/api/faq/search/v3", methods=["GET", "POST"])
+    def search_wide(query_override=None, count_override=None):
+        """Experimental compact list; score never reduces the pool before answer checking."""
+        started = time.perf_counter()
+        if not authorized():
+            return error(401, "unauthorized")
+        query = query_override if query_override is not None else extract_query()
+        if not isinstance(query, str) or not query.strip():
+            return error(400, "missing query parameter 'q'")
+        query = query.strip()
+        if len(query) > MAX_QUERY_CHARS:
+            return error(400, f"query longer than {MAX_QUERY_CHARS} characters")
+        raw_count = count_override if count_override is not None else request.args.get("candidate_count")
+        if raw_count is None and request.method == "POST":
+            data = request.get_json(silent=True)
+            raw_count = (data.get("candidate_count") if isinstance(data, dict)
+                         else request.form.get("candidate_count"))
+        if raw_count is None:
+            from dcrai import registry
+            count = registry.get('FAQ_INTERNAL_CANDIDATES')
+        elif type(raw_count) is int:
+            count = raw_count
+        elif isinstance(raw_count, str) and raw_count.isdecimal():
+            count = int(raw_count)
+        else:
+            return error(400, "invalid candidate_count")
+        if count not in contract.CANDIDATE_COUNTS:
+            return error(400, "candidate_count must be 3, 5, 10, 20 or 55")
+        key = (normalize_query(query), count)
+        with cache_lock:
+            cached = wide_cache.get(key)
+            if cached is not None:
+                wide_cache.move_to_end(key)
+        was_cached = cached is not None
+        if cached is None:
+            try:
+                retriever_ = get_retriever()
+                with search_slot():
+                    results = retriever_.retrieve(query, top_k=count)
+                    cached = contract.build_candidates(results, retriever_._records_by_id,
+                                                       retriever_._meta, count)
+            except Exception as exc:
+                if isinstance(exc, contract.ContractError):
+                    # Codes are allowlisted and score is numeric; never log the
+                    # exception message, record ID, query text or stack trace.
+                    log.error("wide search unavailable (error_type=ContractError code=%s score=%s query_chars=%d)",
+                              exc.code, exc.score, len(query))
+                else:
+                    log.error("wide search unavailable (error_type=%s query_chars=%d)", type(exc).__name__, len(query))
+                return error(503, "search unavailable")
+            with cache_lock:
+                wide_cache[key] = cached
+                while len(wide_cache) > CACHE_SIZE:
+                    wide_cache.popitem(last=False)
+        elapsed_ms = round((time.perf_counter() - started) * 1000, 1)
+        body = dict(cached, cached=was_cached, latency_ms=elapsed_ms)
+        log.info("wide search candidates=%d query_chars=%d cached=%s ms=%.1f",
+                 len(body["candidates"]), len(query), was_cached, elapsed_ms)
         resp = jsonify(body)
         resp.headers["Cache-Control"] = "no-store"
         return resp
@@ -273,11 +363,7 @@ def main(argv=None) -> int:
                         help="bind address (default 127.0.0.1; use a tunnel to expose it)")
     parser.add_argument("--port", type=int,
                         default=int(os.getenv("FAQ_API_PORT", str(DEFAULT_PORT))))
-    parser.add_argument("--threads", type=int, default=4)
-    parser.add_argument("--allow-query-key", action="store_true",
-                        help="also accept the API key as ?key=... (ends up in logs)")
-    parser.add_argument("--no-auth", action="store_true",
-                        help="run without an API key (local testing only)")
+    parser.add_argument("--threads", type=int, default=8)
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -288,22 +374,21 @@ def main(argv=None) -> int:
     except ImportError:
         pass
 
-    api_key = os.getenv("FAQ_API_KEY", "").strip()
-    if not api_key and not args.no_auth:
-        print("FAQ_API_KEY is not set. Set it, or pass --no-auth for local testing only.",
-              file=sys.stderr)
+    if not os.environ.get('KNOWLEDGE_BUNDLE_DIR'):
+        print('KNOWLEDGE_BUNDLE_DIR must select a validated release bundle.', file=sys.stderr)
         return 2
-    if args.no_auth:
-        api_key = ""
-        log.warning("Running WITHOUT authentication. Do not expose this through a tunnel.")
+    from dcrai.release_config import activate_release
+    activate_release(validate_secrets=True, role='retrieval')
+    api_key = os.environ['FAQ_API_KEY'].strip()
     if args.host not in ("127.0.0.1", "localhost", "::1"):
         log.warning("Binding to %s: the service is reachable from the network.", args.host)
 
-    # Load the model before accepting traffic so the first DCR call is not slow.
+    # Hosted encoders need no model download or billed startup request.
     from faq_search.retriever import get_retriever
     started = time.perf_counter()
     retriever = get_retriever()
-    retriever.retrieve("warm up", top_k=1)
+    if 'embedding_config' not in retriever._meta:
+        retriever.retrieve("warm up", top_k=1)
     log.info("Model and vectors ready in %.1fs", time.perf_counter() - started)
 
     # Same thresholds as the chat app (FAQ_SINGLE_THRESHOLD etc.), validated at startup.
@@ -312,8 +397,9 @@ def main(argv=None) -> int:
     log.info("Thresholds: single>=%.2f margin>=%.2f minimum>=%.2f max_options=%d",
              settings.single, settings.margin, settings.minimum, settings.maximum)
 
+    from dcrai.health import knowledge_identity
     app = create_app(retriever=retriever, settings=settings, api_key=api_key,
-                     allow_query_key=args.allow_query_key)
+                     health_identity=knowledge_identity(os.environ['KNOWLEDGE_BUNDLE_DIR']))
 
     from waitress import serve
     log.info("Listening on http://%s:%d (auth %s)", args.host, args.port,

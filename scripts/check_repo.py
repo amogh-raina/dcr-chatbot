@@ -17,8 +17,21 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 REQUIRED = (
     'AGENTS.md', '.env.example', 'faq_search/answer_edits.json',
+    'dcrai/dev.py', 'dcrai/web/access.py', 'deploy/release.py', 'deploy/publish.py',
+    'deploy/infrastructure.yaml', 'evals/runners/container_smoke.py',
+    'docs/handoffs/DEMO_V1_CURRENT.md',
+    'docs/handoffs/HANDOFF_2026-12-03_DEMO_V1_CLEAN_RELEASE.md',
+    'docs/specs/2026-12-03_demo_v1_release.md',
+    'evals/results/release/2026-12-03-demo-v1/REPORT.md',
+    'config/release.json', 'requirements-runtime.lock', 'Dockerfile',
+    'docker-compose.yml', '.github/workflows/checks.yml', '.github/workflows/deploy.yml',
     'xml graphs/SU_handicaptillaeg_FAQ_Application_Structured.xml',
     'xml graphs/SU_handicaptillaeg_FAQ_Application_Demo.xml',
+    'xml graphs/SU_handicaptillaeg_FAQ_Application_Lean.xml',
+    'xml graphs/SU_handicaptillaeg_FAQ_MVP.xml',
+    'xml graphs/SU (Handicap).xml',
+    'xml graphs/DMN chatbot - english.xml',
+    'xml graphs/Corona - ChatBot SOP.xml',
     '.agents/skills/dcr-xml-builder/scripts/validate_dcr_xml.py',
     'docs/sources/Question_upmapping_chatbot.docx',
     'tools/clean_graph/build_clean_graph.py', 'tools/clean_graph/split_steps.py',
@@ -41,10 +54,12 @@ def git(*args):
 def main():
     names = set(git('ls-files', '-z', '--cached', '--others', '--exclude-standard').split('\0')) - {''}
     files = sorted(name for name in names if (ROOT / name).is_file())
+    release_files = set(files)
     problems = []
     for name in files:
         path = Path(name)
         if (set(path.parts) & {'node_modules', '__pycache__', '.pytest_cache', '.ruff_cache', '.jj', '.claude'}
+                or path.parts[0] == 'external_scripts'
                 or (path.parts[0] == 'traces' and name != 'traces/README.md')
                 or (path.name.startswith('.env') and name != '.env.example')):
             problems.append(f'private/generated file is a commit candidate: {name}')
@@ -65,6 +80,11 @@ def main():
                 local = ((ROOT / path).parent / unquote(parsed.path)).resolve()
                 if not local.exists():
                     problems.append(f'broken documentation link in {name}: {target}')
+                elif local.is_relative_to(ROOT):
+                    relative = local.relative_to(ROOT).as_posix()
+                    if relative != '.' and relative not in release_files and not (
+                            local.is_dir() and any(item.startswith(relative + '/') for item in release_files)):
+                        problems.append(f'documentation link depends on an ignored/untracked-release file in {name}: {target}')
     for name in REQUIRED:
         if name not in files:
             problems.append(f'required reproducible input is missing or ignored: {name}')

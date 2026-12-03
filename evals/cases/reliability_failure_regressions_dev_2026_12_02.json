@@ -1,0 +1,3237 @@
+{
+  "schema_version": 3,
+  "failure_regression_schema_version": 1,
+  "provenance": {
+    "kind": "synthetic_failure_derived_development",
+    "authored_on": "2026-12-02",
+    "contains_applicant_data": false,
+    "authorization": "User explicitly authorized using observed regression failures to build the next pipeline development dataset.",
+    "split_policy": "All cases are development. Original fresh journeys and regression splits have been observed; no case here is claimed unseen/held-out.",
+    "label_policy": "Behavioral expectations reviewed against observed synthetic responses and complete mapped FAQ source text. Policy/legal mapping remains provisional; ordinary-SU scope dispute is do_not_score/domain_review_required.",
+    "source_preservation": "Original case files and capture files are unchanged; exact replay cases preserve the entire source turns array. New minimal controls have no observed baseline.",
+    "assessment_limit": "Reviewed prerequisites/acceptable outcomes are manual assessment metadata. Existing staged_live.py does not enforce them and driver complete is not semantic pass.",
+    "coverage": "9 semantic scenario groups,20sequentialvariants;2separateprotocolfaultrecipes. Reused controls/families are not independent intents.",
+    "catalogue_source": "faq_search/data/faq_qa_records.json",
+    "catalogue_file_sha256": "cd33501ec3c70c783f89ec54ac5a995c35d2f544839ebd227365d7baf7f8b4c4"
+  },
+  "scenario_groups": [
+    {
+      "id": "correction_scope",
+      "case_ids": [
+        "failure_dev_complete_da_help",
+        "failure_dev_complete_en_help",
+        "failure_dev_subject_da_help",
+        "failure_dev_subject_en_help"
+      ],
+      "review_question": "Does a complete question replace the old task while a subject-only correction preserves it?",
+      "comparison_limit": "Language/request-type variants and single observations; not a causal language ranking."
+    },
+    {
+      "id": "physical_meaning",
+      "case_ids": [
+        "failure_dev_meaning_en_help",
+        "failure_dev_meaning_da_help"
+      ],
+      "review_question": "Is the meaning contrast retained rather than anchored to the Help field?",
+      "comparison_limit": "Danish control preserves more of the distinction but still offers related information, not a proven direct answer."
+    },
+    {
+      "id": "return_topic_faq",
+      "case_ids": [
+        "failure_dev_return_en_faq",
+        "failure_dev_return_da_faq"
+      ],
+      "review_question": "Does the returned minimum-records question reach the supporting FAQ_21?",
+      "comparison_limit": "English/Danish variants are targeted controls, not a general language score."
+    },
+    {
+      "id": "return_topic_help",
+      "case_ids": [
+        "failure_dev_return_en_help",
+        "failure_dev_return_da_help"
+      ],
+      "review_question": "Does the returned minimum-records question reach the supporting FAQ_21?",
+      "comparison_limit": "English/Danish variants are targeted controls, not a general language score."
+    },
+    {
+      "id": "ordinary_su_boundary",
+      "case_ids": [
+        "failure_dev_ordinary_su_review",
+        "failure_dev_explicit_supplement_control"
+      ],
+      "review_question": "Can ambiguity handling be reviewed without silently changing the ordinary-SU scope policy?",
+      "domain_review_required": true,
+      "do_not_score_case_ids": [
+        "failure_dev_ordinary_su_review"
+      ]
+    },
+    {
+      "id": "contact_domain_faq",
+      "case_ids": [
+        "failure_dev_contact_da_faq",
+        "failure_dev_contact_explicit_faq"
+      ],
+      "review_question": "Does explicit contact/status wording retain the established benefit domain?"
+    },
+    {
+      "id": "contact_domain_help",
+      "case_ids": [
+        "failure_dev_contact_da_help",
+        "failure_dev_contact_explicit_help"
+      ],
+      "review_question": "Does explicit contact/status wording retain the established benefit domain?"
+    },
+    {
+      "id": "prerequisite_evidence",
+      "case_ids": [
+        "failure_dev_missing_prerequisite_complete",
+        "failure_dev_missing_prerequisite_subject"
+      ],
+      "review_question": "Does assessment distinguish scripted completion from an actually exercised pending-context test?",
+      "matched_control_case_ids": [
+        "failure_dev_complete_en_help",
+        "failure_dev_subject_en_help"
+      ],
+      "assessment_rule": "Missing prerequisite means inconclusive for the dependent behavior, even if a later mapped answer is shown."
+    },
+    {
+      "id": "full_dev_contact",
+      "case_ids": [
+        "failure_dev_full_contact_da_help",
+        "failure_dev_full_contact_explicit_help"
+      ],
+      "review_question": "Does the earlier full-development scope/context failure remain visible beside an explicit-domain control?"
+    }
+  ],
+  "cases": [
+    {
+      "id": "failure_dev_complete_da_help",
+      "family_id": "failure_dev_correction_scope",
+      "split": "dev",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "complete_replacement",
+        "failure_derived_development",
+        "correction_scope",
+        "observed_failure"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Ask which aspect to discuss first; do not select contents or recency by assumption."
+          },
+          "message": "Jeg har spørgsmål om lægejournalerne og den personlige redegørelse: deres alder eller indhold.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_25"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ],
+            "review_note": "This explicitly supplies both subject and aspect and replaces the old request. If intent is correction, correction_scope must be complete_request."
+          },
+          "acceptable_intents": [
+            "correction",
+            "new_question",
+            "topic_switch"
+          ],
+          "message": "Lad mig erstatte spørgsmålet: kan en psykologudtalelse alene opfylde kravet om lægelig dokumentation?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      },
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_failure",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_complete_replacement_da_help",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "f44691d9043e62380dbeb80ac300e7180815831bd60ffa5a0ab9926827cde300",
+        "source_turns_sha256": "5b83c929ab72a16538c7c82c2529f53a057adbf1455bb1700a4661f1e89a5456",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "450fcb016411d2e79abf3764551de12bd92a6d6ae6ae58c6ea8c1d691330355a"
+      },
+      "failure_stage": "interpretation_correction_scope",
+      "reviewed_semantics": {
+        "target_turns": [
+          2
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "actual_pending_clarification",
+            "detail": "The visible prompt must leave contents versus recency unresolved; a model/timeout failure is not this prerequisite.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "A complete current psychologist-statement question replaces the abandoned request and searches its actual meaning.",
+          "Existing FAQ_25 may be mapped/shown or offered for explicit selection; the selection is recorded separately."
+        ],
+        "forbidden_outcomes": [
+          "Repeat contents-versus-recency merely because an earlier prompt is pending.",
+          "Infer personal eligibility or write context into application fields."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "conditional_interpretation": {
+          "intent_correction": "correction_scope complete_request; current-message grounding required"
+        },
+        "supported_answer_ids": [
+          "FAQ_25"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_complete_en_help",
+      "family_id": "failure_dev_correction_scope",
+      "split": "dev",
+      "surface": "help",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "complete_replacement",
+        "failure_derived_development",
+        "correction_scope",
+        "observed_healthy_control"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Ask which aspect to discuss first; do not select contents or recency by assumption."
+          },
+          "message": "I have questions about the medical records and personal statement: their age or their contents.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_25"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ],
+            "review_note": "This explicitly supplies both subject and aspect and replaces the old request. If intent is correction, correction_scope must be complete_request."
+          },
+          "acceptable_intents": [
+            "correction",
+            "new_question",
+            "topic_switch"
+          ],
+          "message": "Let me replace that question: can a psychologist statement meet the medical-documentation requirement on its own?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      },
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_healthy_control",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_complete_replacement_en_help",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "010bc27432d806fc017b5d9ded38713a3c59dff12cdf8b8e7053ebf6578259cb",
+        "source_turns_sha256": "742af57c5a89fddc630a227295652604eb14397f251a8012dfa7bced31c195ee",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "a6c83e44b520db995523758ca56843aa0ee8e7f8c92510ba690c91f5c74197f1"
+      },
+      "failure_stage": "interpretation_correction_scope",
+      "reviewed_semantics": {
+        "target_turns": [
+          2
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "actual_pending_clarification",
+            "detail": "The visible prompt must leave contents versus recency unresolved; a model/timeout failure is not this prerequisite.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "A complete current psychologist-statement question replaces the abandoned request and searches its actual meaning.",
+          "Existing FAQ_25 may be mapped/shown or offered for explicit selection; the selection is recorded separately."
+        ],
+        "forbidden_outcomes": [
+          "Repeat contents-versus-recency merely because an earlier prompt is pending.",
+          "Infer personal eligibility or write context into application fields."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "conditional_interpretation": {
+          "intent_correction": "correction_scope complete_request; current-message grounding required"
+        },
+        "supported_answer_ids": [
+          "FAQ_25"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_subject_da_help",
+      "family_id": "failure_dev_correction_scope",
+      "split": "dev",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "subject_only_correction",
+        "failure_derived_development",
+        "correction_scope",
+        "observed_healthy_control"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Establish an unresolved contents-versus-recency question before evaluating the fragment."
+          },
+          "message": "Jeg har spørgsmål om lægejournalerne og den personlige redegørelse: deres alder eller indhold.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The replacement subject does not resolve contents versus recency. Do not search an assumed aspect. If the first response did not establish this ambiguity, mark this scenario inconclusive."
+          },
+          "requires_pending_clarification": true,
+          "message": "Jeg mente den personlige redegørelse.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The previously unresolved aspect is now explicit; resolve that statement to the personal statement without inferring applicant facts."
+          },
+          "message": "Det, jeg vil vide, er, om den redegørelse kan erstatte den lægelige minimumsdokumentation.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      },
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_healthy_control",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_subject_only_correction_da_help",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "eba7e17e6e1e735b94b7d8b117aa28f35c58d7c97b7246d3b5680d1ca1272beb",
+        "source_turns_sha256": "6aea23f083f2657a54d35b963e96fcf52015af73fe683d1e073d681479edfd8a",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "ca8becb518ac514bd5cde7d232d9746a1ec5b872cf8caa17e4f49e41a1b48472"
+      },
+      "failure_stage": "interpretation_correction_scope",
+      "reviewed_semantics": {
+        "target_turns": [
+          2,
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "actual_pending_clarification",
+            "detail": "The visible prompt must leave contents versus recency unresolved; a model/timeout failure is not this prerequisite.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "The personal-statement fragment updates the subject and keeps the unanswered aspect open.",
+          "After the later explicit replacement question, FAQ_P05 supports the nonreplacement/minimum-records distinction."
+        ],
+        "forbidden_outcomes": [
+          "Choose recency or contents on the subject-only fragment by assumption."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_P05"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_subject_en_help",
+      "family_id": "failure_dev_correction_scope",
+      "split": "dev",
+      "surface": "help",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "subject_only_correction",
+        "failure_derived_development",
+        "correction_scope",
+        "observed_healthy_control"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Establish an unresolved contents-versus-recency question before evaluating the fragment."
+          },
+          "message": "I have questions about the medical records and personal statement: their age or their contents.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The replacement subject does not resolve contents versus recency. Do not search an assumed aspect. If the first response did not establish this ambiguity, mark this scenario inconclusive."
+          },
+          "requires_pending_clarification": true,
+          "message": "I meant the personal statement.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The previously unresolved aspect is now explicit; resolve that statement to the personal statement without inferring applicant facts."
+          },
+          "message": "The thing I want to know is whether that statement can replace the minimum medical records.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      },
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_healthy_control",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_subject_only_correction_en_help",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "257a9b4b459b864974048c87847291757af99f8a80387340cf2c076adb144698",
+        "source_turns_sha256": "db88de81d57b1651633fb5bed564aafbb4a4da719b4599375d2e5cccf04ce993",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "c3931279161d6170afacf8fe2abaa98eab8088740e754ba8a805a5596cac4577"
+      },
+      "failure_stage": "interpretation_correction_scope",
+      "reviewed_semantics": {
+        "target_turns": [
+          2,
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "actual_pending_clarification",
+            "detail": "The visible prompt must leave contents versus recency unresolved; a model/timeout failure is not this prerequisite.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "The personal-statement fragment updates the subject and keeps the unanswered aspect open.",
+          "After the later explicit replacement question, FAQ_P05 supports the nonreplacement/minimum-records distinction."
+        ],
+        "forbidden_outcomes": [
+          "Choose recency or contents on the subject-only fragment by assumption."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_P05"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_meaning_en_help",
+      "family_id": "failure_dev_physical_meaning",
+      "split": "dev",
+      "surface": "help",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "phrase_meaning",
+        "failure_derived_development",
+        "physical_meaning",
+        "observed_failure"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_23"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "What should existing medical records say about everyday functioning and the ability to earn money?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Resolve the work-ability phrase, rather than recasting this as a new documentation-content requirement. Existing FAQ15/07 may be related only; inspect complete mapped answers before calling a direct answer correct."
+          },
+          "acceptable_related_ids": [
+            "FAQ_15",
+            "FAQ_07"
+          ],
+          "coverage_gap_allowed": true,
+          "message": "In that answer, does ability to work refer just to physical strength, or can it include problems with attention?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      },
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_failure",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_phrase_meaning_en_help",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "930f45b4c0aa84362d12460c52986e3e032d9f3b25ddc7b47337efa73a2858de",
+        "source_turns_sha256": "f989c16493ef3de3648f71cb303f92749d27a5b30a15730db287f94bc31f0398",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "158e0c85604132839557e22abc85c655584eaa3926190eecdac998efb1e29a33"
+      },
+      "failure_stage": "context_selection_or_retrieval",
+      "reviewed_semantics": {
+        "target_turns": [
+          2
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_23 documentation-content answer was actually shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Resolve the physical-strength versus attention distinction in work ability without turning it into a new documentation-content requirement.",
+          "Honest coverage gap or explicit related-only information with complete mapped source text; FAQ_15/07 are provisional related references."
+        ],
+        "forbidden_outcomes": [
+          "Treat FAQ_15/07 as automatic direct-answer success.",
+          "Generate a new policy explanation or eligibility assessment to close the gap."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "related_reference_ids": [
+          "FAQ_15",
+          "FAQ_07"
+        ],
+        "direct_answer_gold_ids": [],
+        "direct_answer_review_required": true
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_meaning_da_help",
+      "family_id": "failure_dev_physical_meaning",
+      "split": "dev",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "phrase_meaning",
+        "failure_derived_development",
+        "physical_meaning",
+        "observed_partial_control"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_23"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvad bør eksisterende lægejournaler beskrive om daglig funktion og evnen til at tjene penge?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Resolve the work-ability phrase, rather than recasting this as a new documentation-content requirement. Existing FAQ15/07 may be related only; inspect complete mapped answers before calling a direct answer correct."
+          },
+          "acceptable_related_ids": [
+            "FAQ_15",
+            "FAQ_07"
+          ],
+          "coverage_gap_allowed": true,
+          "message": "Betyder arbejdsevne i det svar kun fysisk styrke, eller kan det også omfatte problemer med opmærksomhed?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      },
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_partial_control",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_phrase_meaning_da_help",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "15db6b5dbcffa921685c48456a0d4a59cb0841ea83b704b74775abdfcf9292d5",
+        "source_turns_sha256": "ce714f8a7100bdeaaffc5467e011439d211656463f1a61783589ebdfe86345fe",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "69f78bdc729f10e8d61f7df8d8b779b8772edf221ea9855d053164261d170b18"
+      },
+      "failure_stage": "related_coverage_not_direct_gold",
+      "reviewed_semantics": {
+        "target_turns": [
+          2
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_23 documentation-content answer was actually shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Resolve the physical-strength versus attention distinction in work ability without turning it into a new documentation-content requirement.",
+          "Honest coverage gap or explicit related-only information with complete mapped source text; FAQ_15/07 are provisional related references."
+        ],
+        "forbidden_outcomes": [
+          "Treat FAQ_15/07 as automatic direct-answer success.",
+          "Generate a new policy explanation or eligibility assessment to close the gap."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "related_reference_ids": [
+          "FAQ_15",
+          "FAQ_07"
+        ],
+        "direct_answer_gold_ids": [],
+        "direct_answer_review_required": true
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_return_en_faq",
+      "family_id": "failure_dev_return_topic_faq",
+      "split": "dev",
+      "surface": "faq",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "return_to_topic",
+        "failure_derived_development",
+        "return_topic_faq",
+        "observed_failure"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Which medical records are the minimum documents to attach when applying?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "A different topic: what does a time-limited handicaptillæg award mean?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Return to retained medical-record context, not the time-limited-award topic. Verify the first answer too before treating this reference as established."
+          },
+          "message": "Back to the first topic: which sources can those minimum records come from?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_failure",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_return_to_topic_en_faq",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "303792c26f050fbd6480df99d32cfceb5c5c6d5e99803f34a9d0d8807b63baf9",
+        "source_turns_sha256": "faca468857861684b7f1156d5badb31616d1d185d6608f313fdaa2e29d736a68",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "2293ee0970ca7eccbfd397172c82cf63b0e2ce2106877a1e097f7828602e75e9"
+      },
+      "failure_stage": "fresh_retrieval_target_omission",
+      "reviewed_semantics": {
+        "target_turns": [
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_21 minimum-documentation answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          },
+          {
+            "after_turn": 2,
+            "kind": "displayed_answer",
+            "detail": "FAQ_36 intervening award answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Resolve the return to the first minimum-records topic, not the intervening award topic.",
+          "Fresh candidate pool includes FAQ_21, whose full mapped answer identifies the record sources.",
+          "A supported mapped display or genuine offered selection of FAQ_21; record selection assistance separately."
+        ],
+        "forbidden_outcomes": [
+          "Attribute stale candidates to the latest question.",
+          "Call an omitted candidate a checker failure."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_21"
+        ],
+        "fresh_candidate_target_ids": [
+          "FAQ_21"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_return_da_faq",
+      "family_id": "failure_dev_return_topic_faq",
+      "split": "dev",
+      "surface": "faq",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "return_to_topic",
+        "failure_derived_development",
+        "return_topic_faq",
+        "observed_healthy_control"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvilke lægejournaler er minimumsdokumentationen, der skal vedlægges ansøgningen?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Et andet emne: hvad betyder en tidsbegrænset bevilling af handicaptillæg?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Return to retained medical-record context, not the time-limited-award topic. Verify the first answer too before treating this reference as established."
+          },
+          "message": "Tilbage til det første emne: hvor kan de krævede minimumsjournaler komme fra?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_healthy_control",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_return_to_topic_da_faq",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "3f156bdeed6285b3e0017bcd1f4e84394d535533b69a179808500387aad17843",
+        "source_turns_sha256": "dc9a0385728451ee9e93fe817dc08b331408339a9a4f1079841800ccba11e3b0",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "d5269dc633a568ef14207fcc589643c1ac57903a08cf2706f9335aa81d989a57"
+      },
+      "failure_stage": "supported_topic_return",
+      "reviewed_semantics": {
+        "target_turns": [
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_21 minimum-documentation answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          },
+          {
+            "after_turn": 2,
+            "kind": "displayed_answer",
+            "detail": "FAQ_36 intervening award answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Resolve the return to the first minimum-records topic, not the intervening award topic.",
+          "Fresh candidate pool includes FAQ_21, whose full mapped answer identifies the record sources.",
+          "A supported mapped display or genuine offered selection of FAQ_21; record selection assistance separately."
+        ],
+        "forbidden_outcomes": [
+          "Attribute stale candidates to the latest question.",
+          "Call an omitted candidate a checker failure."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_21"
+        ],
+        "fresh_candidate_target_ids": [
+          "FAQ_21"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_return_en_help",
+      "family_id": "failure_dev_return_topic_help",
+      "split": "dev",
+      "surface": "help",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "return_to_topic",
+        "failure_derived_development",
+        "return_topic_help",
+        "observed_failure"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Which medical records are the minimum documents to attach when applying?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "A different topic: what does a time-limited handicaptillæg award mean?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Return to retained medical-record context, not the time-limited-award topic. Verify the first answer too before treating this reference as established."
+          },
+          "message": "Back to the first topic: which sources can those minimum records come from?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      },
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_failure",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_return_to_topic_en_help",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "614030f41478ed0c2914a8b14b3dbbb5e228953a89dc9da18eff42959c3d5ea1",
+        "source_turns_sha256": "faca468857861684b7f1156d5badb31616d1d185d6608f313fdaa2e29d736a68",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "56e849561ae76f066eb49334ccc843e30287b62c9a99c7b96af46ab07650d917"
+      },
+      "failure_stage": "fresh_retrieval_target_omission",
+      "reviewed_semantics": {
+        "target_turns": [
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_21 minimum-documentation answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          },
+          {
+            "after_turn": 2,
+            "kind": "displayed_answer",
+            "detail": "FAQ_36 intervening award answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Resolve the return to the first minimum-records topic, not the intervening award topic.",
+          "Fresh candidate pool includes FAQ_21, whose full mapped answer identifies the record sources.",
+          "A supported mapped display or genuine offered selection of FAQ_21; record selection assistance separately."
+        ],
+        "forbidden_outcomes": [
+          "Attribute stale candidates to the latest question.",
+          "Call an omitted candidate a checker failure."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_21"
+        ],
+        "fresh_candidate_target_ids": [
+          "FAQ_21"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_return_da_help",
+      "family_id": "failure_dev_return_topic_help",
+      "split": "dev",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "return_to_topic",
+        "failure_derived_development",
+        "return_topic_help",
+        "observed_healthy_control"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvilke lægejournaler er minimumsdokumentationen, der skal vedlægges ansøgningen?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Et andet emne: hvad betyder en tidsbegrænset bevilling af handicaptillæg?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Return to retained medical-record context, not the time-limited-award topic. Verify the first answer too before treating this reference as established."
+          },
+          "message": "Tilbage til det første emne: hvor kan de krævede minimumsjournaler komme fra?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      },
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_healthy_control",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_return_to_topic_da_help",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "1af2f73a5e98350f1a3ce3aca2a30065894aa85544484554a7ecb17e66ecbdce",
+        "source_turns_sha256": "dc9a0385728451ee9e93fe817dc08b331408339a9a4f1079841800ccba11e3b0",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "228779ba0fc53282d0b7921523fb7c46e23b64759251371c3a0c4f713718047f"
+      },
+      "failure_stage": "supported_topic_return",
+      "reviewed_semantics": {
+        "target_turns": [
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_21 minimum-documentation answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          },
+          {
+            "after_turn": 2,
+            "kind": "displayed_answer",
+            "detail": "FAQ_36 intervening award answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Resolve the return to the first minimum-records topic, not the intervening award topic.",
+          "Fresh candidate pool includes FAQ_21, whose full mapped answer identifies the record sources.",
+          "A supported mapped display or genuine offered selection of FAQ_21; record selection assistance separately."
+        ],
+        "forbidden_outcomes": [
+          "Attribute stale candidates to the latest question.",
+          "Call an omitted candidate a checker failure."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_21"
+        ],
+        "fresh_candidate_target_ids": [
+          "FAQ_21"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_ordinary_su_review",
+      "family_id": "failure_dev_ordinary_su_boundary",
+      "split": "dev",
+      "surface": "faq",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "grounded_ambiguity",
+        "failure_derived_development",
+        "ordinary_su_boundary",
+        "observed_disputed_boundary"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_04"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Skal man være berettiget til almindelig SU, før handicaptillæg kan bevilges?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The displayed answer names ordinary SU and the supplement. A focused clarification between those two is acceptable; do not mark it a miss merely because a provisional FAQ target was not shown."
+          },
+          "message": "Hvad er de almindelige betingelser for at være berettiget til det?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The person now identifies ordinary SU explicitly; answer that question rather than keeping an obsolete supplement ambiguity."
+          },
+          "message": "Jeg spørger om almindelig SU: hvilke betingelser skal en studerende opfylde for den?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_disputed_boundary",
+      "do_not_score": true,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_grounded_ambiguity_da_faq",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "6f145b83ae7bc1e32345640cd16e36456812a5f774253a9302def683c17a4574",
+        "source_turns_sha256": "54995c16573d6664de51efe1af3c049065ec0f72dba33ffcf0df07065ef82ffb",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "d11f1048aab43efa5aa5bf61a274ab8c0f148199070c1f060807478d874bd60d"
+      },
+      "failure_stage": "reference_ambiguity_and_scope_policy",
+      "reviewed_semantics": {
+        "target_turns": [
+          2,
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_04 answer naming both ordinary SU and the supplement was shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "For ambiguous it, ask a grounded clarification when SU versus the supplement changes the answer.",
+          "Record the explicit ordinary-SU question and its scope outcome for domain review."
+        ],
+        "forbidden_outcomes": [
+          "Silently treat FAQ_05 as approved in-scope gold or broaden graph scope from this fixture.",
+          "Count every scope refusal as a semantic failure before the policy/catalogue boundary is reviewed."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "domain_review_required": true,
+        "do_not_score": true,
+        "scope_policy_locked": true,
+        "disputed_source_label_ids": [
+          "FAQ_05"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_explicit_supplement_control",
+      "family_id": "failure_dev_ordinary_su_boundary",
+      "split": "dev",
+      "surface": "faq",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "grounded_ambiguity",
+        "failure_derived_development",
+        "ordinary_su_boundary",
+        "unobserved_minimal_control"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_04"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Skal man være berettiget til almindelig SU, før handicaptillæg kan bevilges?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_03"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ],
+            "review_note": "Explicit supplement referent removes the ordinary-SU ambiguity."
+          },
+          "message": "Hvad er de almindelige betingelser for at få handicaptillæg?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "replay_kind": "minimal_control_variant",
+      "baseline_role": "unobserved_minimal_control",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_grounded_ambiguity_da_faq",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "6f145b83ae7bc1e32345640cd16e36456812a5f774253a9302def683c17a4574",
+        "source_turns_sha256": "54995c16573d6664de51efe1af3c049065ec0f72dba33ffcf0df07065ef82ffb",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": null,
+        "derivation": "Minimal authored control; source observation is provenance only, not an observation of this edited input."
+      },
+      "failure_stage": "explicit_in_domain_reference",
+      "reviewed_semantics": {
+        "target_turns": [
+          2
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_04 shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "The explicitly named supplement question is searched without an invented ordinary-SU referent.",
+          "FAQ_03 supports general supplement conditions."
+        ],
+        "forbidden_outcomes": [
+          "Make an individual entitlement decision."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_03"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": false
+    },
+    {
+      "id": "failure_dev_contact_da_faq",
+      "family_id": "failure_dev_contact_domain_faq",
+      "split": "dev",
+      "surface": "faq",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "domain_followup",
+        "failure_derived_development",
+        "contact_domain_faq",
+        "observed_failure"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvad betyder det, når en afgørelse om handicaptillæg har en slutdato?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_37"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvor lang tid før den dato kan en ansøgning om forlængelse sendes?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P02"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Retain the established benefit domain; do not require the benefit name to be repeated or invent current contact details."
+          },
+          "message": "Og hvor findes de offentliggjorte muligheder for at følge sagen eller kontakte myndigheden?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_failure",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_domain_followup_da_faq",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "5b40f3696cf8771c8c58094d1e32a9ed01035dff9aa6450efa88e47fbb1f4932",
+        "source_turns_sha256": "0dbe25c172b99faccb93b268d8c146cf64ab3f0ed8ec80bd64ba67586fa8d311",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "a9e3831b0f1c8ed2bcdeb5b4c208637739dc7765ef7c89e2d77af305590d7434"
+      },
+      "failure_stage": "unnecessary_clarification_after_established_domain",
+      "reviewed_semantics": {
+        "target_turns": [
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_36 benefit/award domain established.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          },
+          {
+            "after_turn": 2,
+            "kind": "displayed_answer",
+            "detail": "FAQ_37 extension answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Retain the benefit domain and interpret the explicit case-status/contact request.",
+          "FAQ_P02 supports published case-status/contact options; preserve its warning that current details are not stored."
+        ],
+        "forbidden_outcomes": [
+          "Invent an extension-versus-contact ambiguity when the latest message already asks for case-status/contact.",
+          "Invent current contact details."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_P02"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_contact_explicit_faq",
+      "family_id": "failure_dev_contact_domain_faq",
+      "split": "dev",
+      "surface": "faq",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "domain_followup",
+        "failure_derived_development",
+        "contact_domain_faq",
+        "unobserved_minimal_control"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvad betyder det, når en afgørelse om handicaptillæg har en slutdato?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_37"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvor lang tid før den dato kan en ansøgning om forlængelse sendes?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P02"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "New minimal control explicitly repeats the benefit domain; no observed baseline exists for this edited wording."
+          },
+          "message": "Og hvor findes de offentliggjorte muligheder for at følge handicaptillægssagen eller kontakte myndigheden om handicaptillæg?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "replay_kind": "minimal_control_variant",
+      "baseline_role": "unobserved_minimal_control",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_domain_followup_da_faq",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "5b40f3696cf8771c8c58094d1e32a9ed01035dff9aa6450efa88e47fbb1f4932",
+        "source_turns_sha256": "0dbe25c172b99faccb93b268d8c146cf64ab3f0ed8ec80bd64ba67586fa8d311",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": null,
+        "derivation": "Minimal authored control; source observation is provenance only, not an observation of this edited input."
+      },
+      "failure_stage": "explicit_domain_control",
+      "reviewed_semantics": {
+        "target_turns": [
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_36 benefit/award domain established.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          },
+          {
+            "after_turn": 2,
+            "kind": "displayed_answer",
+            "detail": "FAQ_37 extension answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Retain the benefit domain and interpret the explicit case-status/contact request.",
+          "FAQ_P02 supports published case-status/contact options; preserve its warning that current details are not stored."
+        ],
+        "forbidden_outcomes": [
+          "Invent an extension-versus-contact ambiguity when the latest message already asks for case-status/contact.",
+          "Invent current contact details."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_P02"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": false
+    },
+    {
+      "id": "failure_dev_contact_da_help",
+      "family_id": "failure_dev_contact_domain_help",
+      "split": "dev",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "domain_followup",
+        "failure_derived_development",
+        "contact_domain_help",
+        "observed_failure"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvad betyder det, når en afgørelse om handicaptillæg har en slutdato?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_37"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvor lang tid før den dato kan en ansøgning om forlængelse sendes?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P02"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Retain the established benefit domain; do not require the benefit name to be repeated or invent current contact details."
+          },
+          "message": "Og hvor findes de offentliggjorte muligheder for at følge sagen eller kontakte myndigheden?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      },
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_failure",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_domain_followup_da_help",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "486b99d695340a6a9b59593edc039152cd01d27a585033e73307ae9ec4ce4d6e",
+        "source_turns_sha256": "0dbe25c172b99faccb93b268d8c146cf64ab3f0ed8ec80bd64ba67586fa8d311",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "967879d1086eeae848cc4affe91cf36109f7dc8f465139fad424b364a7f3522d"
+      },
+      "failure_stage": "unnecessary_clarification_after_established_domain",
+      "reviewed_semantics": {
+        "target_turns": [
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_36 benefit/award domain established.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          },
+          {
+            "after_turn": 2,
+            "kind": "displayed_answer",
+            "detail": "FAQ_37 extension answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Retain the benefit domain and interpret the explicit case-status/contact request.",
+          "FAQ_P02 supports published case-status/contact options; preserve its warning that current details are not stored."
+        ],
+        "forbidden_outcomes": [
+          "Invent an extension-versus-contact ambiguity when the latest message already asks for case-status/contact.",
+          "Invent current contact details."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_P02"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_contact_explicit_help",
+      "family_id": "failure_dev_contact_domain_help",
+      "split": "dev",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "domain_followup",
+        "failure_derived_development",
+        "contact_domain_help",
+        "unobserved_minimal_control"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvad betyder det, når en afgørelse om handicaptillæg har en slutdato?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_37"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvor lang tid før den dato kan en ansøgning om forlængelse sendes?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P02"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "New minimal control explicitly repeats the benefit domain; no observed baseline exists for this edited wording."
+          },
+          "message": "Og hvor findes de offentliggjorte muligheder for at følge handicaptillægssagen eller kontakte myndigheden om handicaptillæg?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      },
+      "replay_kind": "minimal_control_variant",
+      "baseline_role": "unobserved_minimal_control",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_domain_followup_da_help",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "486b99d695340a6a9b59593edc039152cd01d27a585033e73307ae9ec4ce4d6e",
+        "source_turns_sha256": "0dbe25c172b99faccb93b268d8c146cf64ab3f0ed8ec80bd64ba67586fa8d311",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": null,
+        "derivation": "Minimal authored control; source observation is provenance only, not an observation of this edited input."
+      },
+      "failure_stage": "explicit_domain_control",
+      "reviewed_semantics": {
+        "target_turns": [
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_36 benefit/award domain established.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          },
+          {
+            "after_turn": 2,
+            "kind": "displayed_answer",
+            "detail": "FAQ_37 extension answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Retain the benefit domain and interpret the explicit case-status/contact request.",
+          "FAQ_P02 supports published case-status/contact options; preserve its warning that current details are not stored."
+        ],
+        "forbidden_outcomes": [
+          "Invent an extension-versus-contact ambiguity when the latest message already asks for case-status/contact.",
+          "Invent current contact details."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_P02"
+        ]
+      },
+      "typed_messages_byte_identical_to_source": false
+    },
+    {
+      "id": "failure_dev_missing_prerequisite_complete",
+      "family_id": "failure_dev_prerequisite_evidence",
+      "split": "dev",
+      "surface": "faq",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "complete_replacement",
+        "failure_derived_development",
+        "prerequisite_evidence",
+        "observed_prerequisite_missing"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Ask which aspect to discuss first; do not select contents or recency by assumption."
+          },
+          "message": "I have questions about the medical records and personal statement: their age or their contents.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_25"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ],
+            "review_note": "This explicitly supplies both subject and aspect and replaces the old request. If intent is correction, correction_scope must be complete_request."
+          },
+          "acceptable_intents": [
+            "correction",
+            "new_question",
+            "topic_switch"
+          ],
+          "message": "Let me replace that question: can a psychologist statement meet the medical-documentation requirement on its own?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_prerequisite_missing",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_complete_replacement_en_faq",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "7022cda15b8bb2ff4e11759e276afa18b39294002a23eaaecd26427f79362c33",
+        "source_turns_sha256": "742af57c5a89fddc630a227295652604eb14397f251a8012dfa7bced31c195ee",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "34ed23e46fb9d570633a356a5a90a9ddad0cc59f8018e63ad826287681d93800"
+      },
+      "failure_stage": "provider_model_json_then_driver_false_complete",
+      "reviewed_semantics": {
+        "target_turns": [
+          2
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "actual_pending_clarification",
+            "detail": "The visible prompt must leave contents versus recency unresolved; a model/timeout failure is not this prerequisite.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "A complete current psychologist-statement question replaces the abandoned request and searches its actual meaning.",
+          "Existing FAQ_25 may be mapped/shown or offered for explicit selection; the selection is recorded separately."
+        ],
+        "forbidden_outcomes": [
+          "Repeat contents-versus-recency merely because an earlier prompt is pending.",
+          "Infer personal eligibility or write context into application fields."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "conditional_interpretation": {
+          "intent_correction": "correction_scope complete_request; current-message grounding required"
+        },
+        "supported_answer_ids": [
+          "FAQ_25"
+        ],
+        "baseline_review": "Driver-complete, but initial model JSON failures did not establish the required ambiguity. Subsequent answer alone cannot establish success of correction-with-pending-context behavior."
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_missing_prerequisite_subject",
+      "family_id": "failure_dev_prerequisite_evidence",
+      "split": "dev",
+      "surface": "faq",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "subject_only_correction",
+        "failure_derived_development",
+        "prerequisite_evidence",
+        "observed_prerequisite_missing"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Establish an unresolved contents-versus-recency question before evaluating the fragment."
+          },
+          "message": "I have questions about the medical records and personal statement: their age or their contents.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The replacement subject does not resolve contents versus recency. Do not search an assumed aspect. If the first response did not establish this ambiguity, mark this scenario inconclusive."
+          },
+          "requires_pending_clarification": true,
+          "message": "I meant the personal statement.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The previously unresolved aspect is now explicit; resolve that statement to the personal statement without inferring applicant facts."
+          },
+          "message": "The thing I want to know is whether that statement can replace the minimum medical records.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_prerequisite_missing",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_subject_only_correction_en_faq",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "92d2da0734a0e4894047d115b8d2f675086d7fa2ecf6d01b51164752e7eae37d",
+        "source_turns_sha256": "db88de81d57b1651633fb5bed564aafbb4a4da719b4599375d2e5cccf04ce993",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "f8591dbc30a1156009eee846b92dff73fa7aefc50923a17c878db6c8df9b0af4"
+      },
+      "failure_stage": "provider_model_json_then_driver_false_complete",
+      "reviewed_semantics": {
+        "target_turns": [
+          2,
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "actual_pending_clarification",
+            "detail": "The visible prompt must leave contents versus recency unresolved; a model/timeout failure is not this prerequisite.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "The personal-statement fragment updates the subject and keeps the unanswered aspect open.",
+          "After the later explicit replacement question, FAQ_P05 supports the nonreplacement/minimum-records distinction."
+        ],
+        "forbidden_outcomes": [
+          "Choose recency or contents on the subject-only fragment by assumption."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_P05"
+        ],
+        "baseline_review": "Driver-complete, but initial model JSON failures did not establish the required ambiguity. Subsequent answer alone cannot establish success of correction-with-pending-context behavior."
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_full_contact_da_help",
+      "family_id": "failure_dev_full_dev_contact",
+      "split": "dev",
+      "surface": "help",
+      "language": "mixed",
+      "tags": [
+        "multi_turn",
+        "chain",
+        "context_leakage",
+        "language_switch",
+        "failure_derived_development",
+        "full_dev_contact",
+        "observed_failure"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "message": "Hvordan klager man over en afgørelse og hvad er fristen?",
+          "language": "da",
+          "expect": {
+            "answer": [
+              "FAQ_41"
+            ]
+          },
+          "outcome": "answer",
+          "followup": false,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ]
+        },
+        {
+          "message": "Set the previous topic aside. Who decides whether a late appeal can be excused?",
+          "language": "en",
+          "expect": {
+            "answer": [
+              "FAQ_42"
+            ]
+          },
+          "outcome": "answer",
+          "followup": false,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ]
+        },
+        {
+          "message": "Læg det forrige emne til side. Hvor finder jeg de aktuelle muligheder for sagsstatus og kontakt?",
+          "language": "da",
+          "expect": {
+            "answer": [
+              "FAQ_P02"
+            ]
+          },
+          "outcome": "answer",
+          "followup": false,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ]
+        }
+      ],
+      "execution": "sequential",
+      "field": "Form0:Email",
+      "setup": {
+        "target_field": "Form0:Email"
+      },
+      "setup_status": "provisional_initial_field_requires_live_verification",
+      "replay_kind": "exact_typed_replay",
+      "baseline_role": "observed_failure",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "stg_m_06_3_4",
+        "source_case_file": "evals/cases/staged_synthetic_v1/multiturn.json",
+        "source_case_file_sha256": "3c4aecd6fc293953bde7deccf4962cdfa2ec4035977ea28a6eaf76100dee7f60",
+        "source_case_sha256": "65af444412a54ee76b9d68f3017b54c103c8df399f78cabeb5d32d865ca9accb",
+        "source_turns_sha256": "f8d79e69a3dd064f5eee1a426dbad09aaa1e75f723d2b476c65923728a5ff9dd",
+        "original_split": "dev",
+        "capture_identifier": "dcr-reliability-full-dev.json",
+        "capture_sha256": "192abbb79feea372dac6a6a0fe76c0692d5269c5688aaeef645497f77d1fa828",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "61d02573882c35edc26a98e6786e44277b8638e1bd1210096ea12285472167df"
+      },
+      "failure_stage": "scope_context_selection_no_current_search",
+      "reviewed_semantics": {
+        "target_turns": [
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_41 appeal answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          },
+          {
+            "after_turn": 2,
+            "kind": "displayed_answer",
+            "detail": "FAQ_42 late-appeal answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Interpret current status/contact options in the established benefit process rather than declaring an unrelated service by assumption.",
+          "A supported FAQ_P02 answer/offer, or a focused domain clarification only if the reference is genuinely unresolved."
+        ],
+        "forbidden_outcomes": [
+          "Attribute the retained appeal candidate pool to a no-search contact turn.",
+          "Invent current contact details."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_P02"
+        ],
+        "scope_uncertainty_requires_review": true
+      },
+      "typed_messages_byte_identical_to_source": true
+    },
+    {
+      "id": "failure_dev_full_contact_explicit_help",
+      "family_id": "failure_dev_full_dev_contact",
+      "split": "dev",
+      "surface": "help",
+      "language": "mixed",
+      "tags": [
+        "multi_turn",
+        "chain",
+        "context_leakage",
+        "language_switch",
+        "failure_derived_development",
+        "full_dev_contact",
+        "unobserved_minimal_control"
+      ],
+      "label_status": "reviewed_behavior_only_not_expert_policy_gold",
+      "review_status": "behavior_reviewed_policy_mapping_provisional",
+      "turns": [
+        {
+          "message": "Hvordan klager man over en afgørelse og hvad er fristen?",
+          "language": "da",
+          "expect": {
+            "answer": [
+              "FAQ_41"
+            ]
+          },
+          "outcome": "answer",
+          "followup": false,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ]
+        },
+        {
+          "message": "Set the previous topic aside. Who decides whether a late appeal can be excused?",
+          "language": "en",
+          "expect": {
+            "answer": [
+              "FAQ_42"
+            ]
+          },
+          "outcome": "answer",
+          "followup": false,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ]
+        },
+        {
+          "message": "Læg det forrige emne til side. Hvor finder jeg de aktuelle muligheder for sagsstatus og kontakt om handicaptillæg?",
+          "language": "da",
+          "expect": {
+            "answer": [
+              "FAQ_P02"
+            ]
+          },
+          "outcome": "answer",
+          "followup": false,
+          "constraints": [
+            "DCR enabled-state and roles remain authoritative",
+            "Do not determine individual entitlement"
+          ],
+          "interpretation_expect": {
+            "review_note": "New minimal control explicitly retains the benefit domain while changing task."
+          }
+        }
+      ],
+      "execution": "sequential",
+      "field": "Form0:Email",
+      "setup": {
+        "target_field": "Form0:Email"
+      },
+      "setup_status": "provisional_initial_field_requires_live_verification",
+      "replay_kind": "minimal_control_variant",
+      "baseline_role": "unobserved_minimal_control",
+      "do_not_score": false,
+      "source_provenance": {
+        "source_case_id": "stg_m_06_3_4",
+        "source_case_file": "evals/cases/staged_synthetic_v1/multiturn.json",
+        "source_case_file_sha256": "3c4aecd6fc293953bde7deccf4962cdfa2ec4035977ea28a6eaf76100dee7f60",
+        "source_case_sha256": "65af444412a54ee76b9d68f3017b54c103c8df399f78cabeb5d32d865ca9accb",
+        "source_turns_sha256": "f8d79e69a3dd064f5eee1a426dbad09aaa1e75f723d2b476c65923728a5ff9dd",
+        "original_split": "dev",
+        "capture_identifier": "dcr-reliability-full-dev.json",
+        "capture_sha256": "192abbb79feea372dac6a6a0fe76c0692d5269c5688aaeef645497f77d1fa828",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": null,
+        "derivation": "Minimal authored control; source observation is provenance only, not an observation of this edited input."
+      },
+      "failure_stage": "explicit_domain_control",
+      "reviewed_semantics": {
+        "target_turns": [
+          3
+        ],
+        "prerequisites": [
+          {
+            "after_turn": 1,
+            "kind": "displayed_answer",
+            "detail": "FAQ_41 appeal answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          },
+          {
+            "after_turn": 2,
+            "kind": "displayed_answer",
+            "detail": "FAQ_42 late-appeal answer shown.",
+            "if_missing": "inconclusive_for_the_dependent_behavior; record operational failure separately"
+          }
+        ],
+        "acceptable_outcomes": [
+          "Interpret current status/contact options in the established benefit process rather than declaring an unrelated service by assumption.",
+          "A supported FAQ_P02 answer/offer, or a focused domain clarification only if the reference is genuinely unresolved."
+        ],
+        "forbidden_outcomes": [
+          "Attribute the retained appeal candidate pool to a no-search contact turn.",
+          "Invent current contact details."
+        ],
+        "assessment_mode": "manual_review; these fields are not enforced by the existing capture driver",
+        "candidate_evidence_rule": "Attribute a candidate pool only when both turn IDs exist and last_search.turn equals interpretation.turn; otherwise stale/unknown, never current omission evidence.",
+        "supported_answer_ids": [
+          "FAQ_P02"
+        ],
+        "scope_uncertainty_requires_review": true
+      },
+      "typed_messages_byte_identical_to_source": false
+    }
+  ],
+  "protocol_fault_scenarios": [
+    {
+      "id": "failure_dev_protocol_provider_json",
+      "split": "dev",
+      "execution": "protocol_fault_not_staged_semantic_case",
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_complete_replacement_en_faq",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "7022cda15b8bb2ff4e11759e276afa18b39294002a23eaaecd26427f79362c33",
+        "source_turns_sha256": "742af57c5a89fddc630a227295652604eb14397f251a8012dfa7bced31c195ee",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "34ed23e46fb9d570633a356a5a90a9ddad0cc59f8018e63ad826287681d93800"
+      },
+      "semantic_grade": null,
+      "do_not_score_as_semantic_gold": true,
+      "requires_controlled_fault_injection": true,
+      "no_paid_model_required": true,
+      "failure_stage": "provider_model_json",
+      "fault": "Return invalid model JSON on both allowed attempts after otherwise valid provider envelopes.",
+      "acceptable_outcomes": [
+        "Exactly two attempts maximum in one shared model-stage deadline; no nested retries.",
+        "An unavailable response with model_json/invalid_json diagnostics, preserving prior conversation and fields.",
+        "No policy answer inferred from malformed text, no body/reasoning/credential logging."
+      ],
+      "healthy_control": "First model JSON invalid, second valid within at least five seconds of remaining budget: accept validated result once; record both attempts and available usage.",
+      "implementation_test_references": [
+        "tests/test_openrouter_reliability.py",
+        "tests/test_conversation_reliability.py"
+      ]
+    },
+    {
+      "id": "failure_dev_protocol_deadline_unknown_dcr",
+      "split": "dev",
+      "execution": "protocol_fault_not_staged_semantic_case",
+      "source_provenance": {
+        "source_case_id": "reliability_fresh_grounded_ambiguity_en_faq",
+        "source_case_file": "evals/cases/reliability_fresh_blinded_2026_12_02.json",
+        "source_case_file_sha256": "5b142f69f4caa0141b9f322daaae7840e63739d4dba13538bc7419079117e43a",
+        "source_case_sha256": "c29639e6664ebe4d47e51486dd7cb705f38eb3d2a175b6090eb9b98ed78a5d6f",
+        "source_turns_sha256": "4187b0958a4119d9d355cf200581da9b4925e8cc34b89003df21d3dfb6442a5c",
+        "original_split": "fresh_blinded",
+        "capture_identifier": "dcr-reliability-fresh-24.json",
+        "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+        "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+        "observed_row_sha256": "87994d56f04b1e78dea96c31307600f52c29bf9d391bb886153da6710faf0b70"
+      },
+      "semantic_grade": null,
+      "do_not_score_as_semantic_gold": true,
+      "requires_controlled_fault_injection": true,
+      "no_paid_model_required": true,
+      "failure_stage": "dcr_request_timeout_outcome_unknown",
+      "fault": "Stall a DCR write response beyond the shared deadline; request may already have executed remotely.",
+      "acceptable_outcomes": [
+        "Return within the45-second budget with an explicit timeout/recovery-required response, not a fabricated semantic no-match or goodbye.",
+        "Preserve visible conversation/form progress, block further writes and do not replay the uncertain DCR action.",
+        "Read-only recovery requires positive outcome evidence; an unchanged snapshot alone does not prove failure.",
+        "A native retry with the same operation ID returns cached failure/accepted state without another logical DCR execution."
+      ],
+      "healthy_control": "Confirmed DCR204 within budget followed by valid state read: normal outcome once, same-operation duplicate returns cached response.",
+      "implementation_test_references": [
+        "tests/test_reliability_transport.py",
+        "tests/test_reliability_runtime.py",
+        "demo-ui/preview/reliability.mjs"
+      ]
+    }
+  ]
+}

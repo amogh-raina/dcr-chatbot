@@ -1,8 +1,21 @@
 name: Repository checks
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_call:
 permissions:
   contents: read
 jobs:
+  infrastructure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install cfn-lint==1.61.0
+      - run: cfn-lint deploy/infrastructure.yaml
+      - run: bash -n deploy/publish.sh deploy/host_init.sh deploy/egress-route.sh
   python:
     runs-on: ubuntu-latest
     steps:
@@ -20,7 +33,7 @@ jobs:
       - run: python -m unittest discover -s tests -t .
       - run: python scripts/check_repo.py
       - run: python -m pip install pip-audit
-      - run: python -m pip_audit
+      - run: python -m pip_audit --disable-pip --no-deps -r requirements-runtime.lock
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -42,3 +55,16 @@ jobs:
       - run: npm run test:ui
       - name: Built demo matches source
         run: git diff --exit-code -- ../static/demo && test -z "$(git ls-files --others --exclude-standard ../static/demo)"
+  container-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install -r requirements.txt -r faq_search/requirements.txt
+      - run: python -m evals.support.build_fixture_bundle "$RUNNER_TEMP/fixture-knowledge"
+      - run: docker build --platform linux/amd64 --provenance=false --sbom=false --build-context "release_bundle=$RUNNER_TEMP/fixture-knowledge" --target app-release -t dcr-pilot-app:ci .
+      - run: docker build --platform linux/amd64 --provenance=false --sbom=false --build-context "release_bundle=$RUNNER_TEMP/fixture-knowledge" --target retrieval-release -t dcr-pilot-retrieval:ci .
+      - run: docker build --platform linux/amd64 --target gateway -t dcr-pilot-gateway:ci .
+      - name: Verify local release, rollback and restart
+        run: python -m evals.runners.container_smoke --bundle "$RUNNER_TEMP/fixture-knowledge"

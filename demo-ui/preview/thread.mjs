@@ -67,6 +67,10 @@ const MOCKS = {
 };
 const TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.gif': 'image/gif' };
 const server = http.createServer((req, res) => {
+  if (req.url.split('?')[0] === '/api/config') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ default_graph_id: '1' })); return;
+  }
   const url = new URL(req.url, 'http://x');
   if (req.method === 'POST' && MOCKS[url.pathname]) {
     let raw = ''; req.on('data', c => { raw += c; });

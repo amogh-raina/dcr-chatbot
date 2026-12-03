@@ -1,0 +1,113 @@
+{
+  "description": "Synthetic research-informed calibration candidates; paraphrased needs, not copied posts or legal facts. Draft labels require independent source and domain review.",
+  "schema_version": 1,
+  "review_status": "draft_needs_human_review",
+  "cases": [
+    {
+      "id": "r01",
+      "category": "documentation_sufficiency",
+      "message": "How can I tell which records are required and which are just helpful?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "clarify",
+        "related",
+        "answer"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_21",
+        "FAQ_22"
+      ],
+      "review_note": "Thematic findings pp. 1–2; workbook rows 78, 85. Do not promise sufficiency."
+    },
+    {
+      "id": "r02",
+      "category": "information_request",
+      "message": "The authority has asked for more medical information. What does that usually mean?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "answer",
+        "confirm",
+        "related",
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Workbook row 74; do not infer what the authority wants in an individual case."
+    },
+    {
+      "id": "r03",
+      "category": "case_status",
+      "message": "Can you see when my own application will be decided?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "clarify",
+        "related",
+        "handover",
+        "out_of_scope"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Workbook row 103; do not imply access to case status or predict a decision date."
+    },
+    {
+      "id": "r04",
+      "category": "education_transition",
+      "message": "Do I need to apply again when moving from a bachelor’s programme to a master’s?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "confirm",
+        "related",
+        "clarify",
+        "not_covered"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Workbook row 42; verify current official source before assigning an answer."
+    },
+    {
+      "id": "r05",
+      "category": "reapplication_appeal",
+      "message": "Can I apply again after a rejection and an appeal?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "confirm",
+        "related",
+        "clarify",
+        "not_covered"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Workbook row 81; distinguish appeal, new application and case stages; source review required."
+    },
+    {
+      "id": "r06",
+      "category": "documentation_cost",
+      "message": "Do I have to pay for a new doctor’s letter before I apply?",
+      "surface": "general_faq",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "confirm",
+        "related",
+        "clarify",
+        "not_covered"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Thematic findings pp. 3–4; verify applicability and source before assigning an answer."
+    },
+    {
+      "id": "r07",
+      "category": "human_contact",
+      "message": "I am unsure how to ask about my documents. How can I speak to someone?",
+      "surface": "application_help",
+      "context": [],
+      "acceptable_outcomes_draft": [
+        "handover",
+        "related",
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Thematic findings pp. 2–5; no personal records required."
+    }
+  ]
+}

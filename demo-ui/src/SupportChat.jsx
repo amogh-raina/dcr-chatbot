@@ -1,5 +1,6 @@
 import { createElement, useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
+import { getGraphId } from './runtimeConfig';
 import botIcon from './assets/icons8-bot.gif';
 
 // A retrieval chat with no activity for this long is ended (recorded in DCR as FAQ_Triage = 4, goodbye shown).
@@ -165,11 +166,13 @@ export default function SupportChat() {
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
+  const [recovery, setRecovery] = useState(false);
   const [ended, setEnded] = useState(null);   // null, 'idle' or 'closed'
   const session = useRef(newId());
   const busyRef = useRef(false);
   const initialized = useRef(false);
   const controller = useRef(null);
+  const turnTimeout = useRef(null);
   const launcher = useRef(null);
   const panel = useRef(null);
   const inputRef = useRef(null);
@@ -180,12 +183,21 @@ export default function SupportChat() {
     busyRef.current = true; setBusy(true); setError('');
     if (text) setMessages(current => [...current, { id: newId(), text }]);
     const abort = new AbortController(); controller.current = abort;
+    const timer = turnTimeout.current ? setTimeout(() => abort.abort(), (turnTimeout.current + 5) * 1000) : null;
     try {
-      const response = await fetch(path, { method: 'POST', signal: abort.signal, headers: { 'Content-Type': 'application/json', 'X-Session-ID': session.current }, body: JSON.stringify(payload) });
+      const response = await fetch(path, { method: 'POST', signal: abort.signal, headers: { 'Content-Type': 'application/json', 'X-Session-ID': session.current, 'X-Conversation-Request-ID': newId() }, body: JSON.stringify(payload) });
       const data = await response.json();
+      if (data.reliability && Number.isFinite(data.turn_timeout_seconds)) turnTimeout.current = data.turn_timeout_seconds;
+      if (data.reliability && (data.failure || data.recovery_required)) {
+        setRecovery(!!data.recovery_required);
+        setReady(!data.recovery_required);
+        if (data.recovery_required) setError(data.response || 'Please check session status before continuing.');
+        else setMessages(current => [...current, { id: newId(), data }]);
+        return;
+      }
       if (!response.ok) throw new Error(data.error || 'The chat could not complete your request.');
       if (!data.faq) throw new Error('This chat needs a FAQ graph. Please check the selected graph.');
-      setMessages(current => [...current, { id: newId(), data }]);
+      setMessages(current => [...current, { id: newId(), data: path === '/api/conversation/recover' && data.last_response ? data.last_response : data }]);
       if (data.retrieval && data.status === 'ended') setEnded(payload?.reason === 'idle' ? 'idle' : 'closed');
       // Safety net: the server asks to leave the chat for the application (MitID first). Same-site paths only.
       if (data.status === 'navigate' && typeof data.navigate === 'string' && data.navigate.startsWith('/mitid')) {
@@ -193,17 +205,23 @@ export default function SupportChat() {
       }
       if (data.navigation) setNavigation(data.navigation);
       setReady(!data.error_code);
+      setRecovery(false);
       if (data.error_code) setError('Please start a new chat to continue.');
     } catch (failure) {
-      if (failure.name !== 'AbortError') { setError('We couldn’t complete that request. Please start a new chat to continue.'); setReady(false); }
+      if (turnTimeout.current) {
+        setRecovery(true); setReady(false);
+        setError('We couldn’t confirm the result. Your conversation is preserved. Please check session status.');
+      } else if (failure.name !== 'AbortError') { setError('We couldn’t complete that request. Please start a new chat to continue.'); setReady(false); }
     } finally {
+      if (timer) clearTimeout(timer);
       busyRef.current = false; setBusy(false);
     }
   }
   function initialize() {
     if (busyRef.current) return;
     initialized.current = true; session.current = newId(); setReady(false); setMessages([]); setNavigation([]); setInput(''); setEnded(null);
-    const graph = new URLSearchParams(window.location.search).get('graphid') || '2012701';
+    setRecovery(false); turnTimeout.current = null;
+    const graph = getGraphId();
     request('/init', { graph_id: graph });
   }
   function show() { setOpen(true); if (!initialized.current) initialize(); }
@@ -216,7 +234,7 @@ export default function SupportChat() {
     // own. The inline handover below remains only as a safety net.
     // The retrieval chat's Start button (and the 'Start the application' action) does the same.
     if (text?.trim().toLowerCase() === 'proceed to application' || payload?.action === 'apply') {
-      const graph = new URLSearchParams(window.location.search).get('graphid') || '2012701';
+      const graph = getGraphId();
       window.location.assign(`/mitid?graphid=${encodeURIComponent(graph)}`);
       return;
     }
@@ -273,7 +291,7 @@ export default function SupportChat() {
         {messages.map((message, index) => message.data ? <Reply key={message.id} data={message.data} active={!disabled && index === messages.length - 1} onAction={submit} /> : <div key={message.id} className="chat-row user"><div className="chat-bubble">{message.text}</div></div>)}
         {busy && <div className="typing-indicator" role="status" aria-label="SU-support is replying"><span /><span /><span /></div>}
         {ended && <div className="support-ended" role="status"><p>{ended === 'idle' ? `This chat ended after ${IDLE_SECONDS / 60} minutes without activity.` : 'This chat has ended.'}</p><button type="button" onClick={initialize}>Start a new chat</button></div>}
-        {error && <div className="support-error" role="alert"><p>{error}</p><button type="button" onClick={initialize}>Start a new chat</button></div>}
+        {error && <div className="support-error" role="alert"><p>{error}</p>{recovery && <button type="button" disabled={busy} onClick={() => request('/api/conversation/recover', {})}>Check session status</button>}<button type="button" disabled={busy} onClick={initialize}>Start a new chat</button></div>}
       </div>
       <nav className="support-navigation" aria-label="Chat navigation">{retrieval ? <button className="apply" disabled={busy || !ready} onClick={() => submit({ action: 'apply' }, 'Start the application')}>Start the application</button> : <><button disabled={disabled} onClick={() => submit(back ? choicePayload(back.option, back.menu) : { action: 'topics' }, 'Back to topics')}>← Back to topics</button>{apply && <button className="apply" disabled={disabled} onClick={() => submit(choicePayload(apply.option, apply.menu), label(apply.option))}>Proceed to application ↗</button>}</>}</nav>
       <form className="support-composer" onSubmit={event => { event.preventDefault(); if (!input.trim() || disabled || busyRef.current) return; submit({ message: input.trim() }, input.trim()); setInput(''); }}><input ref={inputRef} value={input} onChange={event => setInput(event.target.value)} placeholder="Type your question…" aria-label="Message SU-support" disabled={disabled} /><button type="submit" aria-label="Send message" disabled={disabled || !input.trim()}><Icon name="send" size={20} /></button></form>

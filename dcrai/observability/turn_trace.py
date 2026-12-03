@@ -131,13 +131,14 @@ class Recorder:
         self.fields['error'] = type(error).__name__
 
     def rewrite(self):
-        """{from, text, call} of the first query_rewrite call, or None."""
+        """{from, text, call} of the first accepted interpreted rewrite, or None."""
         for index, call in enumerate(self.calls):
-            if call.get('name') == 'query_rewrite':
+            if call.get('name') == 'conversation_turn_v3' and call.get('status') == 'ok':
                 payload = call.get('input')
                 output = call.get('output')
-                return {'from': payload.get('message') if isinstance(payload, dict) else None,
-                        'text': output.get('search_query') if isinstance(output, dict) else None, 'call': index}
+                if (isinstance(payload, dict) and isinstance(output, dict)
+                        and output.get('search_behavior') == 'search_resolved'):
+                    return {'from': payload.get('message'), 'text': output.get('resolved_question'), 'call': index}
         return None
 
     def write(self):
@@ -246,40 +247,10 @@ def add_dcr_event(record):
     return _add('dcr_events', record)
 
 
-RELEVANCE_QUESTION = re.compile(r'^(fits|answers|topic)_(\d+)$')
 HELP_COMMENT = re.compile(r'application help \(([^)]+)\)')
 
 
-def _retrieval_payload(state):
-    """The active surface's retrieval continuation, parsed, or None. Same event selection as rr.search_ids."""
-    after = (state.get('simulation_state') or {}).get('events') or []
-    ok_id = 'Help_RetrievalOk' if state.get('panel_search') and 'application_answers' in state else 'FAQ_RetrievalOk'
-    ok = next((e for e in after if e.get('id') == ok_id), None)
-    if not ok or not ok.get('executed'):
-        return None
-    data = json.loads(ok.get('value') or '')
-    while isinstance(data, str):
-        data = json.loads(data)
-    return data if isinstance(data, dict) else None
-
-
-def _relevance(calls, ids):
-    """{id: {fits | answers, topic: probability}} from the Decisions calls made during one search, by candidate order."""
-    out = {}
-    for call in calls:
-        output = call.get('output')
-        if call.get('api') != 'decisions' or not isinstance(output, dict):
-            continue
-        for name, answer in output.items():
-            match = RELEVANCE_QUESTION.match(str(name))
-            if not match or int(match.group(2)) >= len(ids) or not isinstance(answer, dict):
-                continue
-            if answer.get('probability') is not None:
-                out.setdefault(ids[int(match.group(2))], {})[match.group(1)] = answer['probability']
-    return out
-
-
-def _search_record(recorder, state, args, kwargs, result, mark, started, error):
+def _search_record(state, args, kwargs, result, started, error):
     query = args[0] if args else kwargs.get('query')
     comment = args[1] if len(args) > 1 else kwargs.get('comment', '')
     judge = args[2] if len(args) > 2 else kwargs.get('judge')
@@ -293,20 +264,11 @@ def _search_record(recorder, state, args, kwargs, result, mark, started, error):
     if status:
         record['status'] = status
     if status in ('found', 'no_match'):
-        data = _retrieval_payload(state)
-        if data:
-            record['decision'] = data.get('decision')
-            record['top_score'] = data.get('score')
-            scores = {data[f'option{n}_id']: data.get(f'option{n}_score') for n in (1, 2, 3)
-                      if data.get(f'option{n}_id') and data.get(f'option{n}_score') is not None}
-            if scores:
-                record['option_scores'] = scores
-        retrieved = (state.get('last_search') or {}).get('retrieved')
-        if retrieved is not None:
-            record['retrieved'] = list(retrieved)
-            relevance = _relevance(recorder.calls[mark:], list(retrieved))
-            if relevance:
-                record['relevance'] = relevance
+        search = state.get('last_search') or {}
+        for key in ('decision', 'contract_version', 'catalogue_version', 'index_version',
+                    'candidate_count', 'candidate_scores', 'retrieved'):
+            if key in search:
+                record[key] = search[key]
         kept = result[1] if len(result) > 1 and isinstance(result[1], list) else []
         record['kept'] = [c.get('id') for c in kept if isinstance(c, dict)]
         tiers = {c['id']: c['tier'] for c in kept if isinstance(c, dict) and c.get('tier') and c.get('id')}
@@ -319,16 +281,15 @@ def _search_record(recorder, state, args, kwargs, result, mark, started, error):
 def traced_search(fn):
     """Decorator for rr.search(state, query, comment='', judge=None): add one search record to the open turn.
 
-    Reads the interface's API payload from state['simulation_state'] (FAQ_RetrievalOk or Help_RetrievalOk), the retrieved ids from
-    state['last_search'], the kept candidates and their tiers from the return value, and the relevance probabilities from
-    the Decisions calls made during the search. Never changes the result or raises.
+    Records the validated candidate metadata from state['last_search'] and the kept FAQ IDs and tiers from
+    the return value. Never changes the result or raises.
     """
     @functools.wraps(fn)
     def wrapper(state, *args, **kwargs):
         recorder = _current.get()
         if recorder is None:
             return fn(state, *args, **kwargs)
-        mark, started, result, error = len(recorder.calls), time.monotonic(), None, None
+        started, result, error = time.monotonic(), None, None
         try:
             result = fn(state, *args, **kwargs)
             return result
@@ -337,7 +298,7 @@ def traced_search(fn):
             raise
         finally:
             try:
-                recorder.searches.append(_search_record(recorder, state, args, kwargs, result, mark, started, error))
+                recorder.searches.append(_search_record(state, args, kwargs, result, started, error))
             except Exception:
                 log.warning('Search not traced', exc_info=False)
     return wrapper

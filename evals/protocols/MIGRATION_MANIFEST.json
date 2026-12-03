@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "old": "evals/staged_live.py",
+      "new": "evals/runners/staged_live.py",
+      "original_sha256": "c96c6ecb772f0f040a9cf973474d6c74030359a54b363358c389e00720910a47",
+      "new_sha256": "320d62b5251ff86601ea22e7572926f11a7a2da1eae22ebaaae5f2b3cf05a9d6"
+    },
+    {
+      "old": "evals/phase4_component_eval.py",
+      "new": "external_scripts/archive/evals/phase4_component_eval.py",
+      "original_sha256": "720f2a21e0fa7b44890d3801b1a5edf29051761f4e7f70392b828faee00a9a0f",
+      "new_sha256": "ee276584494a336072720f55a75b91d9c96c20295f9ee4bdf4bc1d847014fb3e"
+    },
+    {
+      "old": "evals/calibrate_thresholds.py",
+      "new": "evals/support/calibrate_thresholds.py",
+      "original_sha256": "e18ef2ffe233893026ba874758938f0d26c202a6df18ad203d7069f16647f1dd",
+      "new_sha256": "0785d444ff93cee333c51620785143afe7e464e3170c0d201218a1f33e52ddec"
+    },
+    {
+      "old": "evals/phase3_frozen.py",
+      "new": "external_scripts/archive/evals/phase3_frozen.py",
+      "original_sha256": "7c0317dc88fef2cf415fa2fcf1d63837bf90d5dfc3598dee655a36cda895e7f0",
+      "new_sha256": "5fe41da6f5b8955a27306cf2598f745241cbac805b6360e6153652e7e2d05edf"
+    },
+    {
+      "old": "evals/phase2_live.py",
+      "new": "evals/support/phase2_live.py",
+      "original_sha256": "924c49781ce8bb755ba8ae5efd9165c3ac8f03b33cfc07cf8c7665228d5f88b8",
+      "new_sha256": "ef6e475b8137d506ea54c1d868b1d217602bff20579559073ffe06fa124c7f96"
+    },
+    {
+      "old": "evals/conversation_modes_paired.py",
+      "new": "evals/support/conversation_modes_paired.py",
+      "original_sha256": "019a6863d874b460e871ae99837718a8fe56a3bc90aa39a946bdc754b9b2f8e1",
+      "new_sha256": "ac96da857336a8682247ea20fd64a334d0623a35dc194a67e6a03ddb8f7b603a"
+    },
+    {
+      "old": "evals/conversation_redesign_matrix.py",
+      "new": "external_scripts/archive/evals/conversation_redesign_matrix.py",
+      "original_sha256": "9049806fd35d69ce0ab315d832947d6b616882cf8e7b65bfb1efbdd0869ec989",
+      "new_sha256": "4d5e8dcde3569dfa19a583583b2b3e72997447b144f93b8820e4cb9ddab22959"
+    },
+    {
+      "old": "evals/stage_documentation_variants.py",
+      "new": "external_scripts/archive/evals/stage_documentation_variants.py",
+      "original_sha256": "32050a731eb47b794a22db04997a2f732a1b40872e3adafbe9903ee41bb7c4e3",
+      "new_sha256": "6ad71c74e7a2a8ba729402ac1151176eb5cdd580e7c6baa44181c15f171873d3"
+    },
+    {
+      "old": "evals/eval_live.py",
+      "new": "external_scripts/archive/evals/eval_live.py",
+      "original_sha256": "90f772b588ced27522a0f661e7dbce40959d4e05070652b4d8d3f1e92801654d",
+      "new_sha256": "8924e826a38b46a25496a8000e8ac028e708803ce1faafcfeb71f98addccf44a"
+    },
+    {
+      "old": "evals/wide_recall.py",
+      "new": "external_scripts/archive/evals/wide_recall.py",
+      "original_sha256": "8c02c24c06be4561923357cdebc1232366e5bbb60afb63bb87b064d940df96b9",
+      "new_sha256": "e6f8a580b9e4436fcc71ad128ef12c45d7fb93f4246b0d97ec1fa0931de23224"
+    },
+    {
+      "old": "evals/physical_meaning_regression_live.py",
+      "new": "evals/runners/physical_meaning_regression_live.py",
+      "original_sha256": "ae75c537d07c458154d8ed68efc0f8f71462fc0d0c2c1cdc0c31742940fd647c",
+      "new_sha256": "16b4801a3d84582c649dd2b0163f4b65aa9bfe150158bbc4d1535ab87d59b6a6"
+    },
+    {
+      "old": "evals/eval_followups.py",
+      "new": "evals/support/eval_followups.py",
+      "original_sha256": "ab8a41286ece32f35ae949d0d3baeaefa81d6e8cc292aa5b758338822d78c134",
+      "new_sha256": "cbdcb9f713c94bdb75bb6545b9c828ab88001de155fc0ba66098694c4db9d4f8"
+    },
+    {
+      "old": "evals/eval_composed.py",
+      "new": "evals/support/eval_composed.py",
+      "original_sha256": "fef4d49057dc517546513b4ca897f80382e8356a5b091915c0d04a28f9ae53e2",
+      "new_sha256": "4d822b4977bd274de280d53d11f055760d5f42662f36593e5634c31e36aaf3d3"
+    },
+    {
+      "old": "evals/openrouter_regression_live.py",
+      "new": "evals/runners/openrouter_regression_live.py",
+      "original_sha256": "2448d5f0c329fc9860c09fb5557a70bd37fcc08334ef47e7fcc72c0e2b57d489",
+      "new_sha256": "69cb43cc2ef65ee70d9ea9a7507d9d4f9c5a649bb0e49607d7e3d9b86880cac3"
+    },
+    {
+      "old": "evals/documentation_retrieval_probe.py",
+      "new": "external_scripts/archive/evals/documentation_retrieval_probe.py",
+      "original_sha256": "fdf9309a6b74881fc711788bec4bb110d5d14863f4e7cda8cf676e3445951471",
+      "new_sha256": "8a4cbe94bc89a965ffdbaf3e3d3a96dd7a89d80faacf98a4728a05575c250e60"
+    },
+    {
+      "old": "evals/phase1_paired.py",
+      "new": "external_scripts/archive/evals/phase1_paired.py",
+      "original_sha256": "3cb42eede75361a557b5aa2167c1eca0e35c5c09b3e491e7e459bf7cae51f9c0",
+      "new_sha256": "df43bb4286cf8e6c7e1cd408e0476ee1c0d5467730090fbad990d939278b3cec"
+    },
+    {
+      "old": "evals/openrouter_capabilities_live.py",
+      "new": "external_scripts/archive/evals/openrouter_capabilities_live.py",
+      "original_sha256": "5d0075920a358e5304e75333a30ac91f5f741ff14e2471689118c02d45f6043a",
+      "new_sha256": "5d0075920a358e5304e75333a30ac91f5f741ff14e2471689118c02d45f6043a"
+    },
+    {
+      "old": "evals/conversation_poc_live.py",
+      "new": "evals/support/conversation_poc_live.py",
+      "original_sha256": "eb82a27e6eb5f7800c4be69a4a1b8ed887630c8a89e755cf38a9c54243290346",
+      "new_sha256": "755afc50aa3e80cd506f1f7c639bc7b30c98516683fddc94721cbd23f6e384ab"
+    },
+    {
+      "old": "evals/documentation_candidate_comparison.py",
+      "new": "external_scripts/archive/evals/documentation_candidate_comparison.py",
+      "original_sha256": "ac9bde550281dc90c6cdab558473d6fc7ace75fe3cc6176f107465d0243cabc8",
+      "new_sha256": "a727e894c976eaee90d3851a4dd5ccd3576dbf6dc04a1db1aa5da514f4036536"
+    },
+    {
+      "old": "evals/phase2_observations.py",
+      "new": "evals/support/phase2_observations.py",
+      "original_sha256": "b283ce1d9c89cb238726ba38b81f0463fad0c55bf366ee4f773be92f7fc25e82",
+      "new_sha256": "b283ce1d9c89cb238726ba38b81f0463fad0c55bf366ee4f773be92f7fc25e82"
+    },
+    {
+      "old": "evals/diagnose_queries.py",
+      "new": "external_scripts/archive/evals/diagnose_queries.py",
+      "original_sha256": "feed7d068e4f1a79633907d367dfde1a903c5d15c6a7274f49d51f7ba37b13c9",
+      "new_sha256": "7d7eb924d9faf92bcb6237f7cfe41f0321ae8a769dfcc2b82a311221e270ea5b"
+    },
+    {
+      "old": "evals/phase2_provenance.py",
+      "new": "evals/support/phase2_provenance.py",
+      "original_sha256": "2cadc04d0cfbd667d5abba8f5454fd46b1cb601e73583b46c301a8721954e40e",
+      "new_sha256": "adda268661ad963c6762c4d29620f041966e6a6f2afef9c9c2a87e5c30532f5d"
+    },
+    {
+      "old": "evals/phase4_EVALUATION.md",
+      "new": "evals/protocols/phase4_EVALUATION.md",
+      "original_sha256": "3605efd81fb4f456ae5580ab69a6912a5908c4f408be41f6d4ce8d8324624838",
+      "new_sha256": "2a575b3c4ab95a2810f71b9e738559cbe0880a8fcd75b4758a98a2c843d7f637"
+    },
+    {
+      "old": "evals/CONVERSATION_POC_EVALUATION.md",
+      "new": "evals/protocols/CONVERSATION_POC_EVALUATION.md",
+      "original_sha256": "60ffcb6c80704125068be83b1886f8af5b0fd1bf252be2b575501b431b3b2952",
+      "new_sha256": "ce1987f936646cfcb81471c9b8ec26ce5bcebeb6d9f3bb99baebb6450b16ce11"
+    },
+    {
+      "old": "evals/PHASE2_EVALUATION_PROTOCOL.md",
+      "new": "evals/protocols/PHASE2_EVALUATION_PROTOCOL.md",
+      "original_sha256": "34635f1c30a5ab3ce2fdf10545df5f8d5508913fe2f03f6ea296fcecbbb8c672",
+      "new_sha256": "6e1c19a8d1c558094dd7a97e9be81dff25c16916df0b93daeb513fffcc666d22"
+    },
+    {
+      "old": "evals/README.md",
+      "new": "evals/protocols/LEGACY_README.md",
+      "original_sha256": "440119b2875c09be55a83e0682a753077a12cc1a7c4a8fac0880a4f52048cc1c",
+      "new_sha256": "77ea4a6d139d2769dcff1c8d210f0b9099f8b6cffb3d980556e87cb0f414c28d"
+    },
+    {
+      "old": "evals/STAGED_LIVE.md",
+      "new": "evals/protocols/STAGED_LIVE.md",
+      "original_sha256": "23bb3de3f0a8e9a32b0a8d1939dc3b3fce6b0fd7c4942b668786a834d274de7b",
+      "new_sha256": "4dbb6d9018926744262f85d342e0b3e2b734344ff5a63ddba032d5b166c41822"
+    },
+    {
+      "old": "evals/CONVERSATION_MODES_PAIRED.md",
+      "new": "evals/protocols/CONVERSATION_MODES_PAIRED.md",
+      "original_sha256": "471e92b4ef290fcd9ac9e933d80de5c54549cbeb4f672d86c276e13549067e12",
+      "new_sha256": "880b4560f20fcb636372e97af6e852098ec48d9535c4d437cf49b020a6df963d"
+    }
+  ]
+}

@@ -68,116 +68,92 @@ class HookCase(TraceCase):
 
 
 class DecisionsCallTests(HookCase):
-    ANSWERS = [{'name': 'q1', 'type': 'predicate', 'probability': 0.9},
-               {'name': 'q2', 'type': 'predicate', 'probability': 0.1}]
-
-    def test_decisions_call_is_recorded(self):
-        http = Http(self.ANSWERS)
-        row, error = self.traced(lambda: llm._decide('E', [Q1, Q2], http))
+    def test_decisions_request_and_safe_trace(self):
+        response = Mock(status_code=200, json=lambda: {'answers': {
+            'q1': {'type': 'noul', 'noul': .9}, 'q2': {'type': 'noul', 'noul': .1}}})
+        with patch.dict(os.environ, {'OPENROUTER_API_KEY': 'fixture-key'}), \
+                patch('dcrai.llm.provider._request', return_value=response) as transport:
+            row, error = self.traced(lambda: llm._decide('E', [Q1, Q2]))
         self.assertIsNone(error)
+        body = transport.call_args.kwargs['json']
+        self.assertEqual(body['state'], 'E')
+        self.assertEqual(body['questions']['q1'], {'type': 'noul', 'instructions': 'First?'})
         call = row['calls'][0]
-        self.assertEqual((call['api'], call['name'], call['input'], call['status']), ('decisions', 'q1+q2', 'E', 'ok'))
-        self.assertEqual(call['model'], 'gpt-6-luna')
-        self.assertEqual(call['questions'], http.sent['questions'])
-        self.assertEqual(call['output'], {a['name']: a for a in self.ANSWERS})
-        self.assertIsInstance(call['latency_s'], float)
-        self.assertNotIn('error', call)
-        self.assertNotIn('sk-test-123', json.dumps(row))
+        self.assertEqual((call['api'], call['name'], call['status']), ('openrouter_decisions', 'q1+q2', 'ok'))
+        self.assertNotIn('fixture-key', json.dumps(row))
+        self.assertNotIn('input', call)
 
-    def test_decisions_http_error_is_recorded_and_still_raises(self):
-        row, error = self.traced(lambda: llm._decide('E', [Q1], Http(status=500)))
+    def test_decisions_failures_are_classified_without_provider_content(self):
+        responses = [(Mock(status_code=503), 'error', 'http_status'),
+                     (Mock(status_code=200, json=Mock(side_effect=ValueError('secret'))), 'invalid', 'invalid_json'),
+                     (Mock(status_code=200, json=lambda: {'answers': {'q1': {'type': 'refusal', 'reason': 'secret'}}}),
+                      'refusal', 'refusal')]
+        for response, status, code in responses:
+            with self.subTest(code=code), patch.dict(os.environ, {'OPENROUTER_API_KEY': 'fixture-key'}), \
+                    patch('dcrai.llm.provider._request', return_value=response):
+                row, error = self.traced(lambda: llm._decide('E', [Q1]))
+            self.assertIsInstance(error, llm.LLMError)
+            self.assertEqual((row['calls'][0]['status'], row['calls'][0]['error_code']), (status, code))
+            self.assertNotIn('secret', json.dumps(row))
+
+    def test_missing_key_fails_without_transport(self):
+        with patch.dict(os.environ, {'OPENROUTER_API_KEY': ''}), \
+                patch('dcrai.llm.provider._request') as transport:
+            row, error = self.traced(lambda: llm._decide('E', [Q1]))
         self.assertIsInstance(error, llm.LLMError)
-        self.assertEqual(str(error), 'Decisions returned 500')
-        call = row['calls'][0]
-        self.assertEqual((call['status'], call['error'], call['name']), ('error', 'Decisions returned 500', 'q1'))
-        self.assertNotIn('output', call)
-
-    def test_decisions_transport_failure_is_recorded(self):
-        row, error = self.traced(lambda: llm._decide('E', [Q1], Http(error=TimeoutError('slow'))))
-        self.assertIsInstance(error, llm.LLMError)
-        self.assertEqual(row['calls'][0]['error'], 'Decisions request failed: TimeoutError')
-
-    def test_decisions_invalid_json_and_refusal_are_recorded(self):
-        row, error = self.traced(lambda: llm._decide('E', [Q1], Http(bad_json=True)))
-        self.assertEqual((row['calls'][0]['status'], row['calls'][0]['error']),
-                         ('invalid', 'Decisions returned invalid JSON'))
-        refusal = [{'name': 'q1', 'type': 'refusal'}]
-        row, error = self.traced(lambda: llm._decide('E', [Q1], Http(refusal)))
-        self.assertIsInstance(error, llm.LLMError)
-        self.assertEqual(row['calls'][0]['status'], 'refusal')
-        self.assertEqual(row['calls'][0]['output'], {'q1': refusal[0]})
-
-    def test_a_caller_error_after_the_call_does_not_duplicate_the_record(self):
-        row, _ = self.traced(lambda: llm._decide('E', [Q1, Q2], Http(self.ANSWERS)))
-        self.assertEqual(len(row['calls']), 1)
-
-    def test_missing_key_is_not_a_call(self):
-        with patch.dict(os.environ, {'OPENAI_API_KEY': ''}):
-            row, error = self.traced(lambda: llm._decide('E', [Q1], Http(self.ANSWERS)))
-        self.assertIsInstance(error, llm.LLMError)
-        self.assertNotIn('calls', row)
-
-    def test_no_record_outside_a_request(self):
-        http = Http(self.ANSWERS)
-        self.assertEqual(set(llm._decide('E', [Q1, Q2], http)), {'q1', 'q2'})
-        with self.assertRaises(llm.LLMError):
-            llm._decide('E', [Q1], Http(status=500))
-        self.assertEqual(self.lines(self.state, 'turn'), [])
-        self.assertEqual(llm.rewrite('m', {}, client=Client({'search_query': 'x'}), settings=openchat.Settings()), 'x')
-
-    def test_request_body_is_unchanged_by_tracing(self):
-        http = Http(self.ANSWERS)
-        self.traced(lambda: llm._decide('E', [Q1, Q2], http))
-        self.assertEqual(http.sent, {'model': 'gpt-6-luna', 'input': 'E', 'questions': [Q1, Q2]})
+        self.assertEqual(row['calls'][0]['error_code'], 'configuration')
+        transport.assert_not_called()
 
 
 class ResponsesCallTests(HookCase):
-    def test_responses_call_is_recorded_with_attempts(self):
-        client = Client({'search_query': 'Standalone question?'})
-        row, error = self.traced(lambda: llm.rewrite('and the hours?', {'last_answered_faq': 'FAQ_1'}, client=client,
-                                                     settings=openchat.Settings()))
+    OUTPUT = {'answers': ['FAQ_1'], 'related': [], 'reason': 'Fictional reason'}
+
+    def check(self, client, candidates=None):
+        if candidates is None:
+            candidates = [{'id': 'FAQ_1', 'question': 'Fictional FAQ?', 'answer': 'Fictional answer.'}]
+        return llm.relevance_tiers('Fictional question?', candidates, client=client,
+                                   settings=openchat.Settings(), strict=True)
+
+    def test_responses_call_records_input_and_output(self):
+        client = Client(self.OUTPUT)
+        row, error = self.traced(lambda: self.check(client))
         self.assertIsNone(error)
         call = row['calls'][0]
         self.assertEqual((call['api'], call['name'], call['status'], call['attempts']),
-                         ('responses', 'query_rewrite', 'ok', 1))
-        self.assertEqual(call['instructions'], llm.REWRITE_PROMPT)
-        self.assertEqual(call['input'], {'message': 'and the hours?', 'context': {'last_answered_faq': 'FAQ_1'}})
-        self.assertEqual(call['output'], {'search_query': 'Standalone question?'})
-        self.assertEqual(call['model'], openchat.Settings().model)
-        self.assertEqual(row['rewrite'], {'from': 'and the hours?', 'text': 'Standalone question?', 'call': 0})
+                         ('openrouter_chat_completions', 'result_relevance_tiers', 'ok', 1))
+        self.assertEqual(call['instructions'], llm.RELEVANCE_TIERS_PROMPT)
+        self.assertEqual(call['input'], {'message': 'Fictional question?', 'faq_questions': [
+            {'id': 'FAQ_1', 'question': 'Fictional FAQ?', 'answer': 'Fictional answer.'}]})
+        self.assertEqual(call['output'], self.OUTPUT)
 
-    def test_a_retry_after_invalid_output_is_one_record_with_two_attempts(self):
-        client = Client('not json', {'search_query': 'ok?'})
-        row, error = self.traced(lambda: llm.rewrite('m', {}, client=client, settings=openchat.Settings()))
+    def test_invalid_output_retry_has_separate_attempt_records(self):
+        client = Client('not json', self.OUTPUT)
+        row, error = self.traced(lambda: self.check(client))
         self.assertIsNone(error)
         self.assertEqual(client.calls, 2)
-        self.assertEqual([(c['status'], c['attempts']) for c in row['calls']], [('ok', 2)])
+        self.assertEqual([(c['status'], c['attempts']) for c in row['calls']], [('invalid', 1), ('ok', 1)])
 
-    def test_two_invalid_outputs_are_recorded_as_invalid(self):
-        client = Client('nope', 'still nope')
-        row, error = self.traced(lambda: llm.rewrite('m', {}, client=client, settings=openchat.Settings()))
+    def test_two_invalid_outputs_are_recorded_without_content(self):
+        client = Client('private invalid', 'still invalid')
+        row, error = self.traced(lambda: self.check(client))
         self.assertIsInstance(error, llm.LLMError)
-        call = row['calls'][0]
-        self.assertEqual((call['status'], call['attempts'], call['error']),
-                         ('invalid', 2, 'query_rewrite returned invalid output'))
+        self.assertEqual([c['error_code'] for c in row['calls']], ['invalid_json', 'invalid_json'])
+        self.assertNotIn('private invalid', json.dumps(row))
 
-    def test_a_provider_failure_is_recorded_as_error(self):
+    def test_provider_exception_is_sanitized(self):
         client = Client(RuntimeError('503 upstream detail'))
-        row, error = self.traced(lambda: llm.rewrite('m', {}, client=client, settings=openchat.Settings()))
+        row, error = self.traced(lambda: self.check(client))
         self.assertIsInstance(error, llm.LLMError)
-        call = row['calls'][0]
-        self.assertEqual((call['status'], call['error']), ('error', 'query_rewrite is temporarily unavailable'))
+        self.assertEqual(row['calls'][0]['error_code'], 'provider_failure')
         self.assertNotIn('upstream detail', json.dumps(row))
 
-    def test_the_payload_is_copied_at_call_time(self):
-        payload_context = {'last_answered_faq': 'FAQ_1'}
-        client = Client({'search_query': 'q?'})
-
+    def test_payload_copied_at_call_time(self):
+        candidate = {'id': 'FAQ_1', 'question': 'Before'}
         def run():
-            llm.rewrite('m', payload_context, client=client, settings=openchat.Settings())
-            payload_context['last_answered_faq'] = 'changed afterwards'
+            self.check(Client(self.OUTPUT), [candidate])
+            candidate['question'] = 'Changed afterwards'
         row, _ = self.traced(run)
-        self.assertEqual(row['calls'][0]['input']['context'], {'last_answered_faq': 'FAQ_1'})
+        self.assertEqual(row['calls'][0]['input']['faq_questions'][0]['question'], 'Before')
 
 
 class DcrEventTests(HookCase):
@@ -236,9 +212,8 @@ class DcrEventTests(HookCase):
 # ------------------------------------------------------------------ T5: the real entry points
 import dcrai.application.application_runtime as app
 import dcrai.chat.retrieval_runtime as rt
-from tests.test_retrieval_runtime import FakeDCR, clarify, patch_tiers, single
+from tests.test_retrieval_runtime import FakeDCR, clarify, interpret_new_question, patch_tiers, single
 
-ORIGINAL_TIERS_DECISIONS = llm.relevance_tiers_decisions     # the test modules patch it in setUp
 
 
 class RealEntryCase(TraceCase):
@@ -248,15 +223,13 @@ class RealEntryCase(TraceCase):
     def setUp(self):
         super().setUp()
         self.dcr = FakeDCR()
+        self.dcr.mock_catalogue(self)
+        self.interpreter = patch.object(rt.cv3, 'interpret', side_effect=interpret_new_question).start()
         self.state = {'graph_id': 1, 'simulation_id': 2, 'graph_xml': '<dcrgraph/>'}
         patch.object(rt.repo, 'get_raw_events', side_effect=self.dcr.read).start()
         patch.object(rt.repo, 'execute_raw_event', side_effect=self.dcr.execute).start()
-        patch.object(llm, 'decisions_enabled', return_value=False).start()
-        patch.object(llm, 'relevant', side_effect=lambda m, c, **k: [x['id'] for x in c]).start()
         patch_tiers()
-        patch.object(llm, 'pick_followup', return_value=None).start()
-        patch.object(llm, 'triage', return_value=dict(value='1', reply_value=None, search_query=None, reason='r')).start()
-        patch.object(llm, 'route', return_value=('new_question', None)).start()
+        patch.object(llm, 'pick_followup_decisions', return_value=None).start()
 
     def begin(self, interface):
         ilog.start(self.state, '1', '2', interface=interface)
@@ -290,7 +263,7 @@ class ChatEntryTests(RealEntryCase):
         self.assertEqual(row['outcome'], 'answer')
         self.assertEqual(row['outcome_row'], 4)
         self.assertEqual(row['faq_ids'], ['FAQ_31'])
-        self.assertEqual(row['context'], {'last_answered_faq': None, 'last_followup': None})
+        self.assertEqual(row['searches'][0]['candidate_count'], registry.get('FAQ_INTERNAL_CANDIDATES'))
         self.assertEqual(self.state['turn'], 1)
 
     def test_one_increment_per_request_for_every_entry(self):
@@ -319,30 +292,33 @@ class ChatEntryTests(RealEntryCase):
         self.assertEqual(self.turn_lines()[0]['error'], 'StateError')
 
     def test_search_record_for_a_clarify_result(self):
-        self.dcr.api = dict(clarify(), score=0.83, option1_score=0.83, option2_score=0.71, option3_score=0.6)
+        self.dcr.api = clarify(scores=(0.83, 0.71, 0.6))
         rt.handle(self.state, {'message': 'medical docs'})
         record = self.turn_lines()[0]['searches'][0]
-        self.assertEqual((record['decision'], record['top_score'], record['status']), ('clarify_match', 0.83, 'found'))
-        self.assertEqual(record['option_scores'], {'FAQ_11': 0.83, 'FAQ_21': 0.71, 'FAQ_99': 0.6})
+        self.assertEqual((record['decision'], record['status']), ('clarify_match', 'found'))
+        self.assertEqual(record['contract_version'], 'faq-candidates-v1')
+        self.assertTrue(record['catalogue_version'].startswith('sha256:'))
+        self.assertTrue(record['index_version'].startswith('sha256:'))
+        self.assertEqual(record['candidate_scores'], {'FAQ_11': 0.83, 'FAQ_21': 0.71, 'FAQ_99': 0.6})
         self.assertEqual(record['retrieved'], ['FAQ_11', 'FAQ_21', 'FAQ_99'])
         self.assertEqual(record['kept'], ['FAQ_11', 'FAQ_21', 'FAQ_99'])
         self.assertEqual(record['judge'], 'medical docs')
         self.assertNotIn('how', record)
 
-    def test_search_record_for_a_single_match_has_no_option_scores(self):
-        self.dcr.api = dict(single(), score=0.95)
+    def test_search_record_for_a_single_result_keeps_its_score(self):
+        self.dcr.api = single(score=0.95)
         rt.handle(self.state, {'message': 'who can get it?'})
         record = self.turn_lines()[0]['searches'][0]
-        self.assertEqual((record['decision'], record['top_score']), ('single_match', 0.95))
-        self.assertNotIn('option_scores', record)
+        self.assertEqual(record['decision'], 'single_match')
+        self.assertEqual(record['candidate_scores'], {'FAQ_31': 0.95})
         self.assertEqual(record['retrieved'], ['FAQ_31'])
 
     def test_search_record_for_no_match(self):
-        self.dcr.api = dict(decision='no_match')
+        self.dcr.api = []
         rt.handle(self.state, {'message': 'weather in Rome'})
         record = self.turn_lines()[0]['searches'][0]
         self.assertEqual((record['status'], record['decision'], record['retrieved'], record['kept']),
-                         ('no_match', 'no_match', [], []))
+                         ('no_match', 'clarify_match', [], []))
 
     def test_search_record_reads_tiers_when_present(self):
         self.dcr.api = clarify()
@@ -359,34 +335,6 @@ class ChatEntryTests(RealEntryCase):
         self.assertEqual(record['status'], 'unavailable')
         for key in ('decision', 'retrieved', 'kept'):
             self.assertNotIn(key, record)
-
-    def test_search_record_maps_decisions_probabilities_to_candidates(self):
-        probabilities = {'answers_0': 0.9, 'topic_0': 0.95, 'answers_1': 0.1, 'topic_1': 0.7,
-                         'answers_2': 0.8, 'topic_2': 0.2}
-
-        def post(url, **kwargs):
-            names = [q['name'] for q in kwargs['json']['questions']]
-            answers = [{'name': n, 'type': 'predicate', 'probability': probabilities[n]} for n in names]
-            return Mock(status_code=200, json=lambda: {'answers': answers})
-        self.dcr.api = clarify()
-        patch.object(llm, 'decisions_enabled', return_value=True).start()
-        patch.object(llm, 'relevance_tiers_decisions', ORIGINAL_TIERS_DECISIONS).start()
-        patch.dict(os.environ, {'OPENAI_API_KEY': 'k'}).start()
-        patch('requests.post', side_effect=post).start()
-
-        self.dcr.execute(self.state, 'FAQ_Triage', '1')
-
-        @tt.turn('chat')
-        def request(state, data):
-            return {'result': rt.search(state, 'medical docs')}
-        request(self.state, {'message': 'medical docs'})
-        record = self.turn_lines()[0]['searches'][0]
-        self.assertEqual(record['relevance'], {'FAQ_11': {'answers': 0.9, 'topic': 0.95},
-                                               'FAQ_21': {'answers': 0.1, 'topic': 0.7},
-                                               'FAQ_99': {'answers': 0.8, 'topic': 0.2}})
-        self.assertEqual(record['tiers'], {'FAQ_11': 'answers', 'FAQ_99': 'answers', 'FAQ_21': 'related'})
-        call = self.turn_lines()[0]['calls'][0]
-        self.assertEqual(call['name'], 'answers_0+topic_0+answers_1+topic_1+answers_2+topic_2')
 
     def test_search_outside_a_request_is_untouched(self):
         self.dcr.api = single()
@@ -418,13 +366,15 @@ class PanelEntryTests(RealEntryCase):
         self.assertEqual(first['context'], {'faq_ids': [], 'field': 'Form0:Email', 'source': 'session'})
         self.assertEqual(self.state['turn'], 2)
 
-    def test_panel_search_records_how_each_step_was_tried(self):
-        self.dcr.api = dict(decision='no_match')
+    def test_panel_search_records_the_interpreted_query(self):
+        self.dcr.api = []
+        self.interpreter.side_effect = lambda *args, **kwargs: interpret_new_question(
+            *args, **kwargs, search_behavior='search_resolved', resolved_question='Which documents are accepted?')
         app.ask(self.state, {'message': 'medical docs', 'scope': 'field'})
-        hows = [s.get('how') for s in self.turn_lines()[0]['searches']]
-        self.assertEqual(hows, ['field-typed', 'field-composed'])
-        self.assertEqual(self.turn_lines()[0]['searches'][1]['query'], 'Your email? medical docs')
-        self.assertEqual(self.turn_lines()[0]['searches'][1]['judge'], 'medical docs')
+        search, = self.turn_lines()[0]['searches']
+        self.assertEqual(search['how'], 'conversation')
+        self.assertEqual(search['query'], 'Which documents are accepted?')
+        self.assertEqual(search['judge'], search['query'])
 
     def test_panel_confirm_after_prompt_sets_reacts_to(self):
         self.dcr.api = clarify()
@@ -466,6 +416,7 @@ class PanelEntryTests(RealEntryCase):
             return ok
         rt.repo.execute_raw_event.side_effect = execute
         self.dcr.api = single()
+        self.interpreter.side_effect = lambda *a, **k: interpret_new_question(*a, **k, intent='handover_request')
         result = app.ask(self.state, {'message': 'I want to talk to a real person'})
         self.assertEqual(result['status'], 'handover')
         self.assertEqual(self.turn_lines()[0]['handover'], {'reason': 1})
