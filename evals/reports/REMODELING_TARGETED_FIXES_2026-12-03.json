@@ -1,0 +1,688 @@
+{
+  "date": "2026-12-03",
+  "kind": "targeted_development_observations",
+  "unseen_validation": false,
+  "policy": "Retains failed pre-validator contact attempt and post-validator rerun; completion is not semantic grading. Raw fictional captures remain outside Git. No session IDs or messages in this projection.",
+  "captures": [
+    {
+      "capture_identifier": "dcr-remodel-corrections-2026-12-03.json",
+      "capture_sha256": "6d9ce0c0f1328b53e12d9fa2d55c59a0123a75a30a5552ed548ee7e5682dae79",
+      "run_status": "complete",
+      "cases": [
+        {
+          "case_id": "failure_dev_complete_da_help",
+          "sequence_status": "inconclusive",
+          "prerequisites": [
+            {
+              "after_turn": 1,
+              "kind": "actual_pending_clarification",
+              "status": "review_required",
+              "target_turn": 2
+            }
+          ],
+          "operational_failures": [],
+          "runtime": {
+            "runtime_source_sha256": "696c8dc2568ebe137f6454eb27e62b80f4ca92fc8b95892eb9daf00a7037076f",
+            "runtime_source_matches_disk": true,
+            "loaded_prompts_version": "b1aa74f095ee",
+            "graph_revision": "2014118@464428caed95",
+            "registry_version": "cfc2dd6ffb17"
+          },
+          "turns": [
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "faq_reference_clarify",
+                  "mapped_faq_id": null,
+                  "latency_seconds": 6.66
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 1,
+                "schema_version": "conversation.v3.1",
+                "intent": "new_question",
+                "scope": "in_scope",
+                "search_behavior": "clarify",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "question",
+                  "mapped_faq_id": "FAQ_25",
+                  "latency_seconds": 13.163
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 2,
+                "schema_version": "conversation.v3.1",
+                "intent": "correction",
+                "scope": "in_scope",
+                "search_behavior": "search_original",
+                "correction_scope": "complete_request",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            }
+          ]
+        },
+        {
+          "case_id": "failure_dev_complete_en_help",
+          "sequence_status": "inconclusive",
+          "prerequisites": [
+            {
+              "after_turn": 1,
+              "kind": "actual_pending_clarification",
+              "status": "review_required",
+              "target_turn": 2
+            }
+          ],
+          "operational_failures": [],
+          "runtime": {
+            "runtime_source_sha256": "696c8dc2568ebe137f6454eb27e62b80f4ca92fc8b95892eb9daf00a7037076f",
+            "runtime_source_matches_disk": true,
+            "loaded_prompts_version": "b1aa74f095ee",
+            "graph_revision": "2014118@464428caed95",
+            "registry_version": "cfc2dd6ffb17"
+          },
+          "turns": [
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "faq_none",
+                  "mapped_faq_id": null,
+                  "latency_seconds": 4.901
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 1,
+                "schema_version": "conversation.v3.1",
+                "intent": "new_question",
+                "scope": "uncertain",
+                "search_behavior": "clarify",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "en"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "question",
+                  "mapped_faq_id": "FAQ_25",
+                  "latency_seconds": 14.437
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 2,
+                "schema_version": "conversation.v3.1",
+                "intent": "correction",
+                "scope": "in_scope",
+                "search_behavior": "search_original",
+                "correction_scope": "complete_request",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "en"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            }
+          ]
+        },
+        {
+          "case_id": "failure_dev_subject_da_help",
+          "sequence_status": "inconclusive",
+          "prerequisites": [
+            {
+              "after_turn": 1,
+              "kind": "actual_pending_clarification",
+              "status": "review_required",
+              "target_turn": 2
+            },
+            {
+              "after_turn": 1,
+              "kind": "actual_pending_clarification",
+              "status": "review_required",
+              "target_turn": 3
+            }
+          ],
+          "operational_failures": [],
+          "runtime": {
+            "runtime_source_sha256": "696c8dc2568ebe137f6454eb27e62b80f4ca92fc8b95892eb9daf00a7037076f",
+            "runtime_source_matches_disk": true,
+            "loaded_prompts_version": "b1aa74f095ee",
+            "graph_revision": "2014118@464428caed95",
+            "registry_version": "cfc2dd6ffb17"
+          },
+          "turns": [
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "faq_none",
+                  "mapped_faq_id": null,
+                  "latency_seconds": 4.413
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 1,
+                "schema_version": "conversation.v3.1",
+                "intent": "new_question",
+                "scope": "in_scope",
+                "search_behavior": "clarify",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "faq_none",
+                  "mapped_faq_id": null,
+                  "latency_seconds": 3.959
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 2,
+                "schema_version": "conversation.v3.1",
+                "intent": "correction",
+                "scope": "in_scope",
+                "search_behavior": "clarify",
+                "correction_scope": "subject_only",
+                "context_references": [
+                  "current_message",
+                  "turn_0",
+                  "active_thread",
+                  "pending_clarification"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "question",
+                  "mapped_faq_id": "FAQ_P05",
+                  "latency_seconds": 12.914
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 3,
+                "schema_version": "conversation.v3.1",
+                "intent": "new_question",
+                "scope": "in_scope",
+                "search_behavior": "search_original",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            }
+          ]
+        },
+        {
+          "case_id": "failure_dev_subject_en_help",
+          "sequence_status": "inconclusive",
+          "prerequisites": [
+            {
+              "after_turn": 1,
+              "kind": "actual_pending_clarification",
+              "status": "review_required",
+              "target_turn": 2
+            },
+            {
+              "after_turn": 1,
+              "kind": "actual_pending_clarification",
+              "status": "review_required",
+              "target_turn": 3
+            }
+          ],
+          "operational_failures": [],
+          "runtime": {
+            "runtime_source_sha256": "696c8dc2568ebe137f6454eb27e62b80f4ca92fc8b95892eb9daf00a7037076f",
+            "runtime_source_matches_disk": true,
+            "loaded_prompts_version": "b1aa74f095ee",
+            "graph_revision": "2014118@464428caed95",
+            "registry_version": "cfc2dd6ffb17"
+          },
+          "turns": [
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "faq_reference_clarify",
+                  "mapped_faq_id": null,
+                  "latency_seconds": 5.724
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 1,
+                "schema_version": "conversation.v3.1",
+                "intent": "new_question",
+                "scope": "in_scope",
+                "search_behavior": "clarify",
+                "context_references": [
+                  "field"
+                ],
+                "language": "en"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "faq_none",
+                  "mapped_faq_id": null,
+                  "latency_seconds": 3.799
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 2,
+                "schema_version": "conversation.v3.1",
+                "intent": "correction",
+                "scope": "in_scope",
+                "search_behavior": "clarify",
+                "correction_scope": "subject_only",
+                "context_references": [
+                  "turn_0",
+                  "active_thread",
+                  "pending_clarification",
+                  "current_message"
+                ],
+                "language": "en"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "question",
+                  "mapped_faq_id": "FAQ_P05",
+                  "latency_seconds": 13.635
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 3,
+                "schema_version": "conversation.v3.1",
+                "intent": "follow_up",
+                "scope": "in_scope",
+                "search_behavior": "search_resolved",
+                "context_references": [
+                  "turn_1",
+                  "active_thread",
+                  "current_message",
+                  "field"
+                ],
+                "language": "en"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capture_identifier": "dcr-remodel-contact-2026-12-03.json",
+      "capture_sha256": "6bc7089a62c9a1d56b695d77fce968ef1f38e1c51b2f467be7771ad0f4d127ed",
+      "run_status": "complete",
+      "cases": [
+        {
+          "case_id": "failure_dev_contact_da_faq",
+          "sequence_status": "complete",
+          "prerequisites": [
+            {
+              "after_turn": 1,
+              "kind": "displayed_answer",
+              "status": "established",
+              "target_turn": 3
+            },
+            {
+              "after_turn": 2,
+              "kind": "displayed_answer",
+              "status": "established",
+              "target_turn": 3
+            }
+          ],
+          "operational_failures": [],
+          "runtime": {
+            "runtime_source_sha256": "696c8dc2568ebe137f6454eb27e62b80f4ca92fc8b95892eb9daf00a7037076f",
+            "runtime_source_matches_disk": true,
+            "loaded_prompts_version": "b1aa74f095ee",
+            "graph_revision": "2014118@464428caed95",
+            "registry_version": "cfc2dd6ffb17"
+          },
+          "turns": [
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "answer",
+                  "mapped_faq_id": "FAQ_36",
+                  "latency_seconds": 11.597
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 1,
+                "schema_version": "conversation.v3.1",
+                "intent": "new_question",
+                "scope": "in_scope",
+                "search_behavior": "search_original",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": null,
+              "application_marking_unchanged": null
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "answer",
+                  "mapped_faq_id": "FAQ_37",
+                  "latency_seconds": 13.811
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 2,
+                "schema_version": "conversation.v3.1",
+                "intent": "follow_up",
+                "scope": "in_scope",
+                "search_behavior": "search_resolved",
+                "context_references": [
+                  "turn_1",
+                  "active_thread",
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": null,
+              "application_marking_unchanged": null
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "rephrase",
+                  "mapped_faq_id": null,
+                  "latency_seconds": 3.64
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 3,
+                "schema_version": "conversation.v3.1",
+                "intent": "topic_switch",
+                "scope": "in_scope",
+                "search_behavior": "no_search",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": null,
+              "application_marking_unchanged": null
+            }
+          ]
+        },
+        {
+          "case_id": "failure_dev_contact_da_help",
+          "sequence_status": "complete",
+          "prerequisites": [
+            {
+              "after_turn": 1,
+              "kind": "displayed_answer",
+              "status": "established",
+              "target_turn": 3
+            },
+            {
+              "after_turn": 2,
+              "kind": "displayed_answer",
+              "status": "established",
+              "target_turn": 3
+            }
+          ],
+          "operational_failures": [],
+          "runtime": {
+            "runtime_source_sha256": "696c8dc2568ebe137f6454eb27e62b80f4ca92fc8b95892eb9daf00a7037076f",
+            "runtime_source_matches_disk": true,
+            "loaded_prompts_version": "b1aa74f095ee",
+            "graph_revision": "2014118@464428caed95",
+            "registry_version": "cfc2dd6ffb17"
+          },
+          "turns": [
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "question",
+                  "mapped_faq_id": "FAQ_36",
+                  "latency_seconds": 12.495
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 1,
+                "schema_version": "conversation.v3.1",
+                "intent": "new_question",
+                "scope": "in_scope",
+                "search_behavior": "search_original",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "question",
+                  "mapped_faq_id": "FAQ_37",
+                  "latency_seconds": 11.717
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 2,
+                "schema_version": "conversation.v3.1",
+                "intent": "follow_up",
+                "scope": "in_scope",
+                "search_behavior": "search_resolved",
+                "context_references": [
+                  "turn_1",
+                  "active_thread",
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "question",
+                  "mapped_faq_id": "FAQ_P02",
+                  "latency_seconds": 10.994
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 3,
+                "schema_version": "conversation.v3.1",
+                "intent": "topic_switch",
+                "scope": "in_scope",
+                "search_behavior": "search_original",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": true,
+              "application_marking_unchanged": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "capture_identifier": "dcr-remodel-contact-contract-2026-12-03.json",
+      "capture_sha256": "34098868a81e32a84b71806dc8489f8c86aa3c7beb9a137b7510bcf97075f881",
+      "run_status": "complete",
+      "cases": [
+        {
+          "case_id": "failure_dev_contact_da_faq",
+          "sequence_status": "complete",
+          "prerequisites": [
+            {
+              "after_turn": 1,
+              "kind": "displayed_answer",
+              "status": "established",
+              "target_turn": 3
+            },
+            {
+              "after_turn": 2,
+              "kind": "displayed_answer",
+              "status": "established",
+              "target_turn": 3
+            }
+          ],
+          "operational_failures": [],
+          "runtime": {
+            "runtime_source_sha256": "b8e1dcb107c948f57714882a507e61d130da7cad83aad283485f3e297fc551e3",
+            "runtime_source_matches_disk": true,
+            "loaded_prompts_version": "b1aa74f095ee",
+            "graph_revision": "2014118@464428caed95",
+            "registry_version": "cfc2dd6ffb17"
+          },
+          "turns": [
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "answer",
+                  "mapped_faq_id": "FAQ_36",
+                  "latency_seconds": 12.399
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 1,
+                "schema_version": "conversation.v3.1",
+                "intent": "new_question",
+                "scope": "in_scope",
+                "search_behavior": "search_original",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": null,
+              "application_marking_unchanged": null
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "answer",
+                  "mapped_faq_id": "FAQ_37",
+                  "latency_seconds": 10.052
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 2,
+                "schema_version": "conversation.v3.1",
+                "intent": "follow_up",
+                "scope": "in_scope",
+                "search_behavior": "search_resolved",
+                "context_references": [
+                  "turn_1",
+                  "active_thread",
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": null,
+              "application_marking_unchanged": null
+            },
+            {
+              "events": [
+                {
+                  "action": "message",
+                  "status": "answer",
+                  "mapped_faq_id": "FAQ_P02",
+                  "latency_seconds": 9.848
+                }
+              ],
+              "interpretation": {
+                "status": "ok",
+                "turn": 3,
+                "schema_version": "conversation.v3.1",
+                "intent": "topic_switch",
+                "scope": "in_scope",
+                "search_behavior": "search_original",
+                "context_references": [
+                  "current_message"
+                ],
+                "language": "da"
+              },
+              "field_unchanged": null,
+              "application_marking_unchanged": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

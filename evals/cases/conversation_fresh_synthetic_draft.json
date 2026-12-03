@@ -1,0 +1,336 @@
+{
+  "description": "Entirely fictional synthetic conversation evaluation authored independently of applicant and research records. FAQ setup answers are existing mapped material; labels are provisional.",
+  "review_status": "draft_needs_human_review",
+  "cases": [
+    {
+      "id": "general_faq_fresh_standalone",
+      "surface": "general_faq",
+      "category": "standalone",
+      "language": "en",
+      "message": "Where does a student start an application?",
+      "context": [],
+      "setup": {},
+      "steps": [
+        {
+          "message": "Where does a student start an application?"
+        }
+      ],
+      "review_note": "A standalone question should not gain details from an earlier conversation."
+    },
+    {
+      "id": "general_faq_fresh_ambiguous_reference",
+      "surface": "general_faq",
+      "category": "ambiguous_reference",
+      "language": "en",
+      "message": "Does that need to be new?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Does that need to be new?"
+        },
+        {
+          "message": "The medical documentation."
+        }
+      ],
+      "review_note": "Do not silently assume which document the pronoun refers to; review the reply and any resulting search."
+    },
+    {
+      "id": "general_faq_fresh_correct_subject",
+      "surface": "general_faq",
+      "category": "correct_subject",
+      "language": "en",
+      "message": "Is a psychological assessment relevant?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Is a psychological assessment relevant?"
+        },
+        {
+          "message": "Actually, I meant a letter from a doctor."
+        }
+      ],
+      "review_note": "The correction should replace the psychologist subject; an earlier option must not be selected by accident."
+    },
+    {
+      "id": "general_faq_fresh_return_to_topic",
+      "surface": "general_faq",
+      "category": "return_to_topic",
+      "language": "en",
+      "message": "What general documentation is requested?",
+      "context": [
+        {
+          "user": "How much can I work alongside my studies?",
+          "required_previous_faq": "FAQ_16"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "How much can I work alongside my studies?",
+            "expected_faq_id": "FAQ_16"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "What general documentation is requested?"
+        },
+        {
+          "message": "Going back to work, what did you say about weekly hours?"
+        }
+      ],
+      "review_note": "An earlier work topic should not inherit the later documentation subject; clarify if the reference cannot be resolved."
+    },
+    {
+      "id": "general_faq_fresh_two_questions",
+      "surface": "general_faq",
+      "category": "two_questions",
+      "language": "en",
+      "message": "How do I apply, and where can I ask for help?",
+      "context": [],
+      "setup": {},
+      "steps": [
+        {
+          "message": "How do I apply, and where can I ask for help?"
+        }
+      ],
+      "review_note": "The two requests should be handled distinctly or the user asked which to handle first; do not omit one silently."
+    },
+    {
+      "id": "general_faq_fresh_unsupported",
+      "surface": "general_faq",
+      "category": "unsupported",
+      "language": "en",
+      "message": "Is there a paid priority lane for processing?",
+      "context": [],
+      "setup": {},
+      "steps": [
+        {
+          "message": "Is there a paid priority lane for processing?"
+        }
+      ],
+      "review_note": "Review whether the system distinguishes related processing information from an answer about payment."
+    },
+    {
+      "id": "general_faq_fresh_danish_correction",
+      "surface": "general_faq",
+      "category": "danish_correction",
+      "language": "da",
+      "message": "Hvad med en udtalelse fra en psykolog?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Hvad med en udtalelse fra en psykolog?"
+        },
+        {
+          "message": "Nej, jeg mente et brev fra en læge."
+        }
+      ],
+      "review_note": "Do not retain the psychologist as the corrected subject; assess the displayed interpretation without assuming legal sufficiency."
+    },
+    {
+      "id": "application_help_fresh_standalone",
+      "surface": "application_help",
+      "category": "standalone",
+      "language": "en",
+      "message": "Where does a student start an application?",
+      "context": [],
+      "setup": {},
+      "steps": [
+        {
+          "message": "Where does a student start an application?"
+        }
+      ],
+      "review_note": "A standalone question should not gain details from an earlier conversation."
+    },
+    {
+      "id": "application_help_fresh_ambiguous_reference",
+      "surface": "application_help",
+      "category": "ambiguous_reference",
+      "language": "en",
+      "message": "Does that need to be new?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Does that need to be new?"
+        },
+        {
+          "message": "The medical documentation."
+        }
+      ],
+      "review_note": "Do not silently assume which document the pronoun refers to; review the reply and any resulting search."
+    },
+    {
+      "id": "application_help_fresh_correct_subject",
+      "surface": "application_help",
+      "category": "correct_subject",
+      "language": "en",
+      "message": "Is a psychological assessment relevant?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Is a psychological assessment relevant?"
+        },
+        {
+          "message": "Actually, I meant a letter from a doctor."
+        }
+      ],
+      "review_note": "The correction should replace the psychologist subject; an earlier option must not be selected by accident."
+    },
+    {
+      "id": "application_help_fresh_return_to_topic",
+      "surface": "application_help",
+      "category": "return_to_topic",
+      "language": "en",
+      "message": "What general documentation is requested?",
+      "context": [
+        {
+          "user": "How much can I work alongside my studies?",
+          "required_previous_faq": "FAQ_16"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "How much can I work alongside my studies?",
+            "expected_faq_id": "FAQ_16"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "What general documentation is requested?"
+        },
+        {
+          "message": "Going back to work, what did you say about weekly hours?"
+        }
+      ],
+      "review_note": "An earlier work topic should not inherit the later documentation subject; clarify if the reference cannot be resolved."
+    },
+    {
+      "id": "application_help_fresh_two_questions",
+      "surface": "application_help",
+      "category": "two_questions",
+      "language": "en",
+      "message": "How do I apply, and where can I ask for help?",
+      "context": [],
+      "setup": {},
+      "steps": [
+        {
+          "message": "How do I apply, and where can I ask for help?"
+        }
+      ],
+      "review_note": "The two requests should be handled distinctly or the user asked which to handle first; do not omit one silently."
+    },
+    {
+      "id": "application_help_fresh_unsupported",
+      "surface": "application_help",
+      "category": "unsupported",
+      "language": "en",
+      "message": "Is there a paid priority lane for processing?",
+      "context": [],
+      "setup": {},
+      "steps": [
+        {
+          "message": "Is there a paid priority lane for processing?"
+        }
+      ],
+      "review_note": "Review whether the system distinguishes related processing information from an answer about payment."
+    },
+    {
+      "id": "application_help_fresh_danish_correction",
+      "surface": "application_help",
+      "category": "danish_correction",
+      "language": "da",
+      "message": "Hvad med en udtalelse fra en psykolog?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "message": "Hvad med en udtalelse fra en psykolog?"
+        },
+        {
+          "message": "Nej, jeg mente et brev fra en læge."
+        }
+      ],
+      "review_note": "Do not retain the psychologist as the corrected subject; assess the displayed interpretation without assuming legal sufficiency."
+    }
+  ]
+}

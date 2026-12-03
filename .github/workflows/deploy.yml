@@ -1,0 +1,58 @@
+name: Private pilot release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bundle_uri:
+        description: Reviewed bundle S3 URI override
+        required: false
+      bundle_sha256:
+        description: Reviewed bundle SHA-256 override
+        required: false
+      runtime_parameter_version:
+        description: Pinned runtime parameter version override
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: private-pilot-release
+  cancel-in-progress: false
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+  deploy:
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+      KNOWLEDGE_BUNDLE_URI: ${{ inputs.bundle_uri || vars.KNOWLEDGE_BUNDLE_URI }}
+      KNOWLEDGE_BUNDLE_SHA256: ${{ inputs.bundle_sha256 || vars.KNOWLEDGE_BUNDLE_SHA256 }}
+      RUNTIME_PARAMETER_VERSION: ${{ inputs.runtime_parameter_version || vars.RUNTIME_PARAMETER_VERSION }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify deployment settings
+        shell: bash
+        run: |
+          for setting in AWS_DEPLOY_ROLE_ARN KNOWLEDGE_BUNDLE_URI KNOWLEDGE_BUNDLE_SHA256 RUNTIME_PARAMETER_VERSION; do
+            if [[ -z "${!setting}" ]]; then
+              echo "::error::Missing production environment setting: $setting"
+              exit 1
+            fi
+          done
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_DEPLOY_ROLE_ARN }}
+          role-duration-seconds: 3600
+          aws-region: eu-north-1
+      - name: Build, deploy and verify Lightsail release
+        run: python -m deploy.lightsail.publish

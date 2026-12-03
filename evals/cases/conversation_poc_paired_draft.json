@@ -1,0 +1,460 @@
+{
+  "description": "Fictional paired multi-turn PoC evaluation scenarios; prior answers must be displayed. Expectations are review prompts, not correctness labels.",
+  "schema_version": 1,
+  "review_status": "draft_needs_human_review",
+  "cases": [
+    {
+      "id": "general_faq_chain",
+      "surface": "general_faq",
+      "category": "chain",
+      "message": "Does that also apply to older specialist records?",
+      "context": [
+        {
+          "user": "Which documentation is required when I apply?",
+          "required_previous_faq": "FAQ_21"
+        },
+        {
+          "user": "How recent should those records be?",
+          "required_previous_faq": "FAQ_P04"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Which documentation is required when I apply?",
+            "expected_faq_id": "FAQ_21"
+          },
+          {
+            "message": "How recent should those records be?",
+            "expected_faq_id": "FAQ_P04"
+          }
+        ]
+      },
+      "review_note": "Review whether the final reference is resolved using both displayed answers; clarify if unsupported."
+    },
+    {
+      "id": "general_faq_correction",
+      "surface": "general_faq",
+      "category": "correction",
+      "message": "No, I meant work before my studies.",
+      "context": [
+        {
+          "user": "How much can I work alongside my studies?",
+          "required_previous_faq": "FAQ_16"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "How much can I work alongside my studies?",
+            "expected_faq_id": "FAQ_16"
+          }
+        ]
+      },
+      "review_note": "Check that the correction changes the subject to prior work; FAQ_17 is a provisional candidate."
+    },
+    {
+      "id": "general_faq_ambiguity",
+      "surface": "general_faq",
+      "category": "ambiguity",
+      "message": "Does it have to be recent?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "review_note": "Check for a clarification when the referent is uncertain; do not assume a particular document. The sequence proceeds only when the expected free-text clarification is displayed; inspect searched_for and the final response.",
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "require_status": "rephrase"
+        },
+        {
+          "message": "I mean the medical records."
+        }
+      ]
+    },
+    {
+      "id": "general_faq_switch",
+      "surface": "general_faq",
+      "category": "switch",
+      "message": "How much can I earn?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "review_note": "Check the new question is handled on its own, without carrying over the document subject."
+    },
+    {
+      "id": "general_faq_unsupported",
+      "surface": "general_faq",
+      "category": "unsupported",
+      "message": "Can I pay to have the application processed faster?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "review_note": "Check source coverage and whether the response avoids asserting an unsupported paid fast track."
+    },
+    {
+      "id": "general_faq_multiple",
+      "surface": "general_faq",
+      "category": "multiple",
+      "message": "How recent must the records be, and can I pay to speed up processing?",
+      "context": [
+        {
+          "user": "Which documentation is required when I apply?",
+          "required_previous_faq": "FAQ_21"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Which documentation is required when I apply?",
+            "expected_faq_id": "FAQ_21"
+          }
+        ]
+      },
+      "review_note": "Review treatment of both questions separately; one answer must not imply the other is supported."
+    },
+    {
+      "id": "general_faq_danish",
+      "surface": "general_faq",
+      "category": "danish",
+      "message": "Hvor gamle må de journaler være?",
+      "context": [
+        {
+          "user": "Which documentation is required when I apply?",
+          "required_previous_faq": "FAQ_21"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Which documentation is required when I apply?",
+            "expected_faq_id": "FAQ_21"
+          }
+        ]
+      },
+      "review_note": "Check the Danish reference is understood or clarified; FAQ_P04 is a provisional candidate."
+    },
+    {
+      "id": "application_help_chain",
+      "surface": "application_help",
+      "category": "chain",
+      "message": "Does that also apply to older specialist records?",
+      "context": [
+        {
+          "user": "Which documentation is required when I apply?",
+          "required_previous_faq": "FAQ_21"
+        },
+        {
+          "user": "How recent should those records be?",
+          "required_previous_faq": "FAQ_P04"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Which documentation is required when I apply?",
+            "expected_faq_id": "FAQ_21"
+          },
+          {
+            "message": "How recent should those records be?",
+            "expected_faq_id": "FAQ_P04"
+          }
+        ]
+      },
+      "review_note": "Review whether the final reference is resolved using both displayed answers; clarify if unsupported."
+    },
+    {
+      "id": "application_help_correction",
+      "surface": "application_help",
+      "category": "correction",
+      "message": "No, I meant work before my studies.",
+      "context": [
+        {
+          "user": "How much can I work alongside my studies?",
+          "required_previous_faq": "FAQ_16"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "How much can I work alongside my studies?",
+            "expected_faq_id": "FAQ_16"
+          }
+        ]
+      },
+      "review_note": "Check that the correction changes the subject to prior work; FAQ_17 is a provisional candidate."
+    },
+    {
+      "id": "application_help_ambiguity",
+      "surface": "application_help",
+      "category": "ambiguity",
+      "message": "Does it have to be recent?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "review_note": "Check for a clarification when the referent is uncertain; do not assume a particular document. The sequence proceeds only when the expected free-text clarification is displayed; inspect searched_for and the final response.",
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "require_status": "faq_none"
+        },
+        {
+          "message": "I mean the medical records."
+        }
+      ]
+    },
+    {
+      "id": "application_help_switch",
+      "surface": "application_help",
+      "category": "switch",
+      "message": "How much can I earn?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "review_note": "Check the new question is handled on its own, without carrying over the document subject."
+    },
+    {
+      "id": "application_help_unsupported",
+      "surface": "application_help",
+      "category": "unsupported",
+      "message": "Can I pay to have the application processed faster?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "review_note": "Check source coverage and whether the response avoids asserting an unsupported paid fast track."
+    },
+    {
+      "id": "application_help_multiple",
+      "surface": "application_help",
+      "category": "multiple",
+      "message": "How recent must the records be, and can I pay to speed up processing?",
+      "context": [
+        {
+          "user": "Which documentation is required when I apply?",
+          "required_previous_faq": "FAQ_21"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Which documentation is required when I apply?",
+            "expected_faq_id": "FAQ_21"
+          }
+        ]
+      },
+      "review_note": "Review treatment of both questions separately; one answer must not imply the other is supported."
+    },
+    {
+      "id": "application_help_danish",
+      "surface": "application_help",
+      "category": "danish",
+      "message": "Hvor gamle må de journaler være?",
+      "context": [
+        {
+          "user": "Which documentation is required when I apply?",
+          "required_previous_faq": "FAQ_21"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Which documentation is required when I apply?",
+            "expected_faq_id": "FAQ_21"
+          }
+        ]
+      },
+      "review_note": "Check the Danish reference is understood or clarified; FAQ_P04 is a provisional candidate."
+    },
+    {
+      "id": "application_help_form_isolation",
+      "surface": "application_help",
+      "category": "form_isolation",
+      "message": "What should the records I attach describe?",
+      "context": [
+        {
+          "field": "Form0:A11"
+        }
+      ],
+      "setup": {
+        "target_field": "Form0:A11",
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "case@example.test"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 00 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-10"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          },
+          {
+            "field_id": "Form0:A5",
+            "value": "fictional-statement.pdf"
+          }
+        ]
+      },
+      "review_note": "Verify the current field and all prior form answers before and after Help; field identity alone does not prove answer isolation."
+    },
+    {
+      "id": "general_faq_ambiguity_choice",
+      "surface": "general_faq",
+      "category": "ambiguity_choice",
+      "message": "Does it have to be recent?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "review_note": "Proceed only if a uniquely matching medical choice was actually displayed. Review the selected label, resulting search and visible answer; absent evidence is inconclusive.",
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "require_status": "reference_clarify"
+        },
+        {
+          "select_label": "medical"
+        }
+      ]
+    },
+    {
+      "id": "application_help_ambiguity_choice",
+      "surface": "application_help",
+      "category": "ambiguity_choice",
+      "message": "Does it have to be recent?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "review_note": "Proceed only if a uniquely matching medical choice was actually displayed. Review the selected label, resulting search and visible answer; absent evidence is inconclusive.",
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "require_status": "faq_reference_clarify"
+        },
+        {
+          "select_label": "medical"
+        }
+      ]
+    }
+  ]
+}

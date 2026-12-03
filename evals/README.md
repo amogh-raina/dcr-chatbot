@@ -1,0 +1,13 @@
+# Demo v1 evaluations
+
+For the shared-login demo, export `DCR_EVAL_USERNAME` and `DCR_EVAL_PASSWORD` privately in the evaluation shell. Supported runners use them in memory for HTTP Basic authentication; they never load `.env` or write credentials into captures. Leave both unset only for an explicitly isolated test factory without access middleware. Do not put a password in command-line arguments.
+
+Evaluations are development and test tooling only; `evals/support` and the runners are not part of the production images. The current release state and remaining gates are in the [operational handoff](../docs/handoffs/DEMO_V1_CURRENT.md) and [release evidence](results/release/2026-12-03-demo-v1/REPORT.md).
+
+CI builds an explicitly synthetic bundle with `python -m evals.support.build_fixture_bundle <temporary-path>`, then runs `python -m evals.runners.container_smoke --bundle <temporary-path>` against its three locally built images. This checks real Docker startup, an injected failed release and rollback, restart and five concurrent authenticated reads with fictional credentials and mocked AWS artifact/parameter boundaries. It makes no DCR or model calls. Never publish the synthetic CI bundle.
+
+Supported live runners are `python -m evals.runners.staged_live`, `python -m evals.runners.openrouter_regression_live`, and `python -m evals.runners.physical_meaning_regression_live`; each provides `--help`. Use fictional inputs and explicit authorization: live runs contact the app and may incur model charges. Record graph/effect, model, prompts, source and bundle versions; save new captures under a fresh `results/release/<run>/` path. The [staged protocol](protocols/STAGED_LIVE.md) explains setup and limitations.
+
+`cases/staged_synthetic_v1/` contains the 420-case staged set; the current development failure datasets and retained earlier cases support regression tests and review. Prior held-out inputs have been observed and cannot be represented as fresh acceptance. `support/` contains helpers required by runners and current tests. Retained reports preserve relevant baselines and failure evidence. Historical files removed from the distributed release are recorded by path and SHA-256 in the [archive index](../docs/handoffs/ARCHIVE_INDEX_2026-12-03.md); local ignored archives are not available in a clean checkout.
+
+The resumable regression runner stops after three consecutive operationally failed cases, finishing work already in flight. Semantic inconclusive cases alone do not trigger that guard. Diagnose the failure before resuming; missing usage is unknown, not zero cost.

@@ -1,12 +1,37 @@
-version: "3.8"
+# The publisher binds these services to immutable ECR image digests.
+x-runtime: &runtime
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: 5m
+      max-file: "2"
+
 services:
-  dcr-ai-app:
-    build: .
-    container_name: dcr-ai-app
-    ports:
-      - "8080:8080"
+  app:
+    <<: *runtime
+    image: ${APP_IMAGE:?Set APP_IMAGE to the release image}
     env_file:
-      - .env
-    volumes:
-      - .:/app
-    restart: unless-stopped
+      - path: ${APP_ENV_FILE:?Set APP_ENV_FILE to the app runtime file}
+        format: raw
+    environment:
+      APP_RELEASE_COMMIT: ${APP_RELEASE_COMMIT:?Set APP_RELEASE_COMMIT}
+    mem_limit: 384m
+  retrieval:
+    <<: *runtime
+    image: ${RETRIEVAL_IMAGE:?Set RETRIEVAL_IMAGE to the release image}
+    env_file:
+      - path: ${RETRIEVAL_ENV_FILE:?Set RETRIEVAL_ENV_FILE to the retrieval runtime file}
+        format: raw
+    environment:
+      APP_RELEASE_COMMIT: ${APP_RELEASE_COMMIT:?Set APP_RELEASE_COMMIT}
+    mem_limit: 256m
+  gateway:
+    <<: *runtime
+    image: ${GATEWAY_IMAGE:?Set GATEWAY_IMAGE to the release image}
+    ports:
+      - "${GATEWAY_BIND:?Set GATEWAY_BIND}:8080"
+    depends_on:
+      - app
+      - retrieval
+    mem_limit: 64m

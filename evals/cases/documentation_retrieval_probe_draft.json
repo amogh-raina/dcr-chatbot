@@ -1,0 +1,14 @@
+{
+  "description": "Synthetic retrieval probes, separate from proposed variant wording. Labels are provisional and are not legal or answerability judgments.",
+  "cases": [
+    {"id": "doc01", "query": "What do I need to attach as a minimum?", "candidate_id": "FAQ_21"},
+    {"id": "doc02", "query": "Hvilke journaler skal jeg vedhæfte som minimum?", "candidate_id": "FAQ_21"},
+    {"id": "doc03", "query": "What information should my medical records describe?", "candidate_id": "FAQ_23"},
+    {"id": "doc04", "query": "Hvad skal der stå i min lægejournal?", "candidate_id": "FAQ_23"},
+    {"id": "doc05", "query": "My latest medical records are old; what general guidance applies?", "candidate_id": "FAQ_P04"},
+    {"id": "doc06", "query": "Hvor gamle må mine lægejournaler være?", "candidate_id": "FAQ_P04"},
+    {"id": "doc07", "query": "How does my own explanation relate to my medical records?", "candidate_id": "FAQ_P05"},
+    {"id": "doc08", "query": "Can I hide information about another person in my records?", "candidate_id": "FAQ_P06"},
+    {"id": "doc09", "query": "Why might the agency request additional information?", "candidate_id": "FAQ_27"}
+  ]
+}

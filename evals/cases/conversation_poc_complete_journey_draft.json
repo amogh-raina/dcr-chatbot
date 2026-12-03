@@ -1,0 +1,94 @@
+{
+  "description": "Fictional multi-turn documentation journey; expected outcomes need review.",
+  "review_status": "draft_needs_human_review",
+  "cases": [
+    {
+      "id": "general_faq_complete_documentation_journey",
+      "surface": "general_faq",
+      "category": "ambiguity_choice",
+      "message": "Does it have to be recent?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "review_note": "Fictional full journey; record all outcomes and review corrections and topic switch. Missing required choices are inconclusive.",
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "require_status": "reference_clarify"
+        },
+        {
+          "select_label": "medical"
+        },
+        {
+          "select": "FAQ_P04"
+        },
+        {
+          "message": "What about a psychologist’s letter?"
+        },
+        {
+          "message": "No, I meant a letter from my doctor."
+        },
+        {
+          "message": "How much can I earn?"
+        }
+      ]
+    },
+    {
+      "id": "application_help_complete_documentation_journey",
+      "surface": "application_help",
+      "category": "ambiguity_choice",
+      "message": "Does it have to be recent?",
+      "context": [
+        {
+          "user": "Should I include a personal statement?",
+          "required_previous_faq": "FAQ_P05"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Should I include a personal statement?",
+            "expected_faq_id": "FAQ_P05"
+          }
+        ]
+      },
+      "review_note": "Fictional full journey; record all outcomes and review corrections and topic switch. Missing required choices are inconclusive.",
+      "steps": [
+        {
+          "message": "Does it have to be recent?"
+        },
+        {
+          "require_status": "faq_reference_clarify"
+        },
+        {
+          "select_label": "medical"
+        },
+        {
+          "select": "FAQ_P04"
+        },
+        {
+          "message": "What about a psychologist’s letter?"
+        },
+        {
+          "message": "No, I meant a letter from my doctor."
+        },
+        {
+          "message": "How much can I earn?"
+        }
+      ]
+    }
+  ]
+}

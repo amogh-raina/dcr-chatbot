@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "unpublished_prototype_candidates",
+  "description": "Synthetic paraphrases proposed against existing answers; not a legal review, an embedding index, or an instruction to publish. Check exact meaning and applicability before use.",
+  "candidates": [
+    {
+      "faq_id": "FAQ_21",
+      "variants": ["What are the minimum records I need to provide with my application?", "Hvilken lægelig dokumentation skal jeg mindst sende med min ansøgning?"],
+      "answer_scope": "General minimum documentation; no individual assessment.",
+      "source": "docs/sources/guideline.txt#L366"
+    },
+    {
+      "faq_id": "FAQ_23",
+      "variants": ["What details should my medical information describe?", "Hvad skal fremgå af mine lægelige oplysninger?"],
+      "answer_scope": "Existing medical information and its content, including qualifications about availability.",
+      "source": "docs/sources/guideline.txt#L405"
+    },
+    {
+      "faq_id": "FAQ_P04",
+      "variants": ["What is the general guidance when the latest available medical records are old?", "Hvad er den generelle vejledning, hvis mine seneste lægejournaler er gamle?"],
+      "answer_scope": "General recency guidance only; not a promise that a particular record is acceptable.",
+      "source": "docs/sources/cleaned_corpus/www.su.dk_handicaptillaeg_om-dokumentation.md"
+    },
+    {
+      "faq_id": "FAQ_P05",
+      "variants": ["How does a personal statement supplement my medical documentation?", "Hvordan supplerer min personlige redegørelse de lægelige oplysninger?"],
+      "answer_scope": "A personal statement can supplement, but does not replace, minimum medical documentation.",
+      "source": "docs/sources/guideline.txt#L442"
+    },
+    {
+      "faq_id": "FAQ_P06",
+      "variants": ["May I remove other people's information from my medical records before submitting them?", "Må jeg overstrege oplysninger om andre personer i min journal?"],
+      "answer_scope": "General redaction guidance with the qualification that relevant information remains readable.",
+      "source": "docs/sources/cleaned_corpus/www.su.dk_handicaptillaeg_om-dokumentation.md"
+    },
+    {
+      "faq_id": "FAQ_27",
+      "variants": ["Why could the agency ask me for more medical information after I apply?", "Hvorfor kan styrelsen bede om flere lægelige oplysninger?"],
+      "answer_scope": "General supplementary-information process; cannot explain an individual request.",
+      "source": "docs/sources/guideline.txt#L500"
+    }
+  ]
+}

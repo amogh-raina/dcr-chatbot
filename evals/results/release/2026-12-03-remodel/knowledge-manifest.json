@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "files": {
+    "faq_qa_records.json": "d947a5446834f9a631437ae7f1c0b9800ffa8369bd735c007e1e11f631436610",
+    "faq_embeddings.npy": "159c5855c13d1a5b1eff6f2388175f29c4b9f8a2cdc2c2663a9ee043b21f2937",
+    "faq_embeddings_meta.json": "387d27ba304170f5b18c18e7a8767eedad34c06b64240660025a89a57f5689a1",
+    "questions_answers.txt": "65d808aef99d7123ee34857c427533403a3fc6d59e1b7042abec30de937942ed"
+  }
+}

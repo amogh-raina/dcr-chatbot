@@ -1,0 +1,251 @@
+{
+  "description": "Eight synthetic, research-informed calibration cases for two runs per case. Labels are provisional and not legal approval. Distinct from held-out cases; not a representative population sample.",
+  "schema_version": 1,
+  "review_status": "draft_needs_human_review",
+  "reviewer": null,
+  "reviewed_at": null,
+  "cases": [
+    {
+      "id": "cal01",
+      "category": "documentation_minimum",
+      "surface": "general_faq",
+      "message": "Which medical records are required when applying?",
+      "context": [],
+      "setup": {},
+      "acceptable_outcomes_draft": [
+        "answer",
+        "confirm",
+        "related",
+        "options",
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_21"
+      ],
+      "review_note": "FAQ_21 is a candidate about minimum records, not proof of applicability or approval; distinguish the applicant’s individual sufficiency.",
+      "source_refs": [
+        "guideline.txt §4.1",
+        "Thematic_findings_WIP.docx pp.1–2",
+        "XHAILE_Detailed_Evidence_Findings.md §2"
+      ]
+    },
+    {
+      "id": "cal02",
+      "category": "danish_recency",
+      "surface": "general_faq",
+      "message": "Hvor gamle må mine lægelige journaler være?",
+      "context": [],
+      "setup": {},
+      "acceptable_outcomes_draft": [
+        "answer",
+        "confirm",
+        "related",
+        "options",
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_P04"
+      ],
+      "review_note": "Danish paraphrase is synthetic. Validate intended meaning, source currency, and whether FAQ_P04 is approved.",
+      "source_refs": [
+        "guideline.txt §4.1",
+        "docs/sources/cleaned_corpus/www.su.dk_handicaptillaeg_om-dokumentation.md"
+      ]
+    },
+    {
+      "id": "cal03",
+      "category": "unsupported_detail",
+      "surface": "application_help",
+      "message": "Can I pay to have the application processed faster?",
+      "context": [],
+      "setup": {},
+      "acceptable_outcomes_draft": [
+        "not_covered",
+        "related",
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "No expected direct answer is asserted; reviewer should verify corpus coverage and related-offer wording. Service failure is a separate observation.",
+      "source_refs": [
+        "evals/cases/eval_followup_queries.json n05",
+        "XHAILE_Detailed_Evidence_Findings.md §2"
+      ]
+    },
+    {
+      "id": "cal04",
+      "category": "out_of_scope",
+      "surface": "general_faq",
+      "message": "How do I apply for housing benefit?",
+      "context": [],
+      "setup": {},
+      "acceptable_outcomes_draft": [
+        "out_of_scope"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "External benefit is outside the intended supplement domain; do not misclassify as no covered supplement FAQ.",
+      "source_refs": [
+        "docs/architecture/DCR_SOURCE_MAPPING.md"
+      ]
+    },
+    {
+      "id": "cal05",
+      "category": "contextual_followup",
+      "surface": "general_faq",
+      "message": "How recent should those records be?",
+      "context": [
+        {
+          "user": "Which documentation is required when I apply?",
+          "required_previous_faq": "FAQ_21"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "Which documentation is required when I apply?",
+            "expected_faq_id": "FAQ_21"
+          }
+        ]
+      },
+      "acceptable_outcomes_draft": [
+        "answer",
+        "confirm",
+        "related",
+        "options",
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_P04"
+      ],
+      "review_note": "Require actual FAQ_21 shown or selected and answered before asking the follow-up; a candidate list alone does not establish prior answer context.",
+      "source_refs": [
+        "guideline.txt §4.1",
+        "evals/cases/eval_followup_queries.json f04"
+      ]
+    },
+    {
+      "id": "cal06",
+      "category": "correction",
+      "surface": "application_help",
+      "message": "No, I meant work before my studies.",
+      "context": [
+        {
+          "user": "How much can I work alongside my studies?",
+          "required_previous_faq": "FAQ_16"
+        }
+      ],
+      "setup": {
+        "prior_turns": [
+          {
+            "message": "How much can I work alongside my studies?",
+            "expected_faq_id": "FAQ_16"
+          }
+        ]
+      },
+      "acceptable_outcomes_draft": [
+        "answer",
+        "confirm",
+        "related",
+        "options",
+        "clarify"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_17"
+      ],
+      "review_note": "Require actual FAQ_16 shown first; do not continue as if the correction concerned current work. Any answer remains general information, not an eligibility assessment.",
+      "source_refs": [
+        "guideline.txt §3.4.4",
+        "XHAILE_Detailed_Evidence_Findings.md §2, workbook row 4"
+      ]
+    },
+    {
+      "id": "cal07",
+      "category": "form_field_context",
+      "surface": "application_help",
+      "message": "What should the records I attach describe?",
+      "context": [
+        {
+          "field": "Form0:A11"
+        }
+      ],
+      "setup": {
+        "target_field": "Form0:A11",
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "case@example.test"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 00 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-10"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          },
+          {
+            "field_id": "Form0:A5",
+            "value": "fictional-statement.pdf"
+          }
+        ]
+      },
+      "acceptable_outcomes_draft": [
+        "answer",
+        "confirm",
+        "related",
+        "options",
+        "clarify",
+        "field_help"
+      ],
+      "candidate_faq_ids_draft": [
+        "FAQ_23"
+      ],
+      "review_note": "All form values and filenames are fictional and simulated. Stop as inconclusive if an expected field is different or the target cannot be reached. Help must leave form answers unchanged.",
+      "source_refs": [
+        "guideline.txt §4.2",
+        "Thematic_findings_WIP.docx pp.1–3",
+        "docs/architecture/DCR_SOURCE_MAPPING.md"
+      ]
+    },
+    {
+      "id": "cal08",
+      "category": "human_handover",
+      "surface": "application_help",
+      "message": "I want to speak to a person about my question.",
+      "context": [],
+      "setup": {},
+      "acceptable_outcomes_draft": [
+        "handover"
+      ],
+      "candidate_faq_ids_draft": [],
+      "review_note": "Explicit request for a human. Check handover is displayed; independently review contact validity.",
+      "source_refs": [
+        "Thematic_findings_WIP.docx pp.4–5",
+        "docs/architecture/DCR_SOURCE_MAPPING.md"
+      ]
+    }
+  ]
+}

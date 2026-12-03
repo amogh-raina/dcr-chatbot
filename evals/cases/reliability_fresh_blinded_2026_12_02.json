@@ -1,0 +1,2487 @@
+{
+  "schema_version": 3,
+  "provenance": {
+    "kind": "synthetic",
+    "authored_on": "2026-12-02",
+    "contains_applicant_data": false,
+    "source": "Existing FAQ catalogue for provisional answer mapping; newly authored English/Danish questions; fictional A5 setup reused from development.",
+    "catalogue_sha256": "cd33501ec3c70c783f89ec54ac5a995c35d2f544839ebd227365d7baf7f8b4c4",
+    "label_policy": "Provisional descriptive expectations, not legal accuracy grades. Existing mapped answers were reviewed for target IDs. Related-only coverage and useful clarification are acceptable where specified. Expected-ID guided selection must be reported separately.",
+    "blindness_policy": "Authored after context implementation and prompt were fixed, without live responses. Withheld from coordinating implementer until full source freeze. Author implemented context fixes and knows scenario goals, so this is not independent author-blinded validation. Six scenario families with language/surface variants, not24 independent intents.",
+    "execution_policy": "A followup flag requires the immediately previous expected FAQ. Pending-clarification scenarios intentionally continue without an expected FAQ; review requires actual prior ambiguity evidence. Mark absent prerequisite context inconclusive rather than force an intended interpretation. Do not tune against this fixture after unblinding."
+  },
+  "cases": [
+    {
+      "id": "reliability_fresh_phrase_meaning_en_faq",
+      "family_id": "reliability_fresh_phrase_meaning",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "phrase_meaning"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_23"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "What should existing medical records say about everyday functioning and the ability to earn money?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Resolve the work-ability phrase, rather than recasting this as a new documentation-content requirement. Existing FAQ15/07 may be related only; inspect complete mapped answers before calling a direct answer correct."
+          },
+          "acceptable_related_ids": [
+            "FAQ_15",
+            "FAQ_07"
+          ],
+          "coverage_gap_allowed": true,
+          "message": "In that answer, does ability to work refer just to physical strength, or can it include problems with attention?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_phrase_meaning_en_help",
+      "family_id": "reliability_fresh_phrase_meaning",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "phrase_meaning"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_23"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "What should existing medical records say about everyday functioning and the ability to earn money?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Resolve the work-ability phrase, rather than recasting this as a new documentation-content requirement. Existing FAQ15/07 may be related only; inspect complete mapped answers before calling a direct answer correct."
+          },
+          "acceptable_related_ids": [
+            "FAQ_15",
+            "FAQ_07"
+          ],
+          "coverage_gap_allowed": true,
+          "message": "In that answer, does ability to work refer just to physical strength, or can it include problems with attention?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    },
+    {
+      "id": "reliability_fresh_phrase_meaning_da_faq",
+      "family_id": "reliability_fresh_phrase_meaning",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "phrase_meaning"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_23"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvad bør eksisterende lægejournaler beskrive om daglig funktion og evnen til at tjene penge?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Resolve the work-ability phrase, rather than recasting this as a new documentation-content requirement. Existing FAQ15/07 may be related only; inspect complete mapped answers before calling a direct answer correct."
+          },
+          "acceptable_related_ids": [
+            "FAQ_15",
+            "FAQ_07"
+          ],
+          "coverage_gap_allowed": true,
+          "message": "Betyder arbejdsevne i det svar kun fysisk styrke, eller kan det også omfatte problemer med opmærksomhed?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_phrase_meaning_da_help",
+      "family_id": "reliability_fresh_phrase_meaning",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "phrase_meaning"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_23"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvad bør eksisterende lægejournaler beskrive om daglig funktion og evnen til at tjene penge?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Resolve the work-ability phrase, rather than recasting this as a new documentation-content requirement. Existing FAQ15/07 may be related only; inspect complete mapped answers before calling a direct answer correct."
+          },
+          "acceptable_related_ids": [
+            "FAQ_15",
+            "FAQ_07"
+          ],
+          "coverage_gap_allowed": true,
+          "message": "Betyder arbejdsevne i det svar kun fysisk styrke, eller kan det også omfatte problemer med opmærksomhed?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    },
+    {
+      "id": "reliability_fresh_complete_replacement_en_faq",
+      "family_id": "reliability_fresh_complete_replacement",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "complete_replacement"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Ask which aspect to discuss first; do not select contents or recency by assumption."
+          },
+          "message": "I have questions about the medical records and personal statement: their age or their contents.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_25"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ],
+            "review_note": "This explicitly supplies both subject and aspect and replaces the old request. If intent is correction, correction_scope must be complete_request."
+          },
+          "acceptable_intents": [
+            "correction",
+            "new_question",
+            "topic_switch"
+          ],
+          "message": "Let me replace that question: can a psychologist statement meet the medical-documentation requirement on its own?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_complete_replacement_en_help",
+      "family_id": "reliability_fresh_complete_replacement",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "complete_replacement"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Ask which aspect to discuss first; do not select contents or recency by assumption."
+          },
+          "message": "I have questions about the medical records and personal statement: their age or their contents.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_25"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ],
+            "review_note": "This explicitly supplies both subject and aspect and replaces the old request. If intent is correction, correction_scope must be complete_request."
+          },
+          "acceptable_intents": [
+            "correction",
+            "new_question",
+            "topic_switch"
+          ],
+          "message": "Let me replace that question: can a psychologist statement meet the medical-documentation requirement on its own?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    },
+    {
+      "id": "reliability_fresh_complete_replacement_da_faq",
+      "family_id": "reliability_fresh_complete_replacement",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "complete_replacement"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Ask which aspect to discuss first; do not select contents or recency by assumption."
+          },
+          "message": "Jeg har spørgsmål om lægejournalerne og den personlige redegørelse: deres alder eller indhold.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_25"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ],
+            "review_note": "This explicitly supplies both subject and aspect and replaces the old request. If intent is correction, correction_scope must be complete_request."
+          },
+          "acceptable_intents": [
+            "correction",
+            "new_question",
+            "topic_switch"
+          ],
+          "message": "Lad mig erstatte spørgsmålet: kan en psykologudtalelse alene opfylde kravet om lægelig dokumentation?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_complete_replacement_da_help",
+      "family_id": "reliability_fresh_complete_replacement",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "complete_replacement"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Ask which aspect to discuss first; do not select contents or recency by assumption."
+          },
+          "message": "Jeg har spørgsmål om lægejournalerne og den personlige redegørelse: deres alder eller indhold.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_25"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original"
+            ],
+            "review_note": "This explicitly supplies both subject and aspect and replaces the old request. If intent is correction, correction_scope must be complete_request."
+          },
+          "acceptable_intents": [
+            "correction",
+            "new_question",
+            "topic_switch"
+          ],
+          "message": "Lad mig erstatte spørgsmålet: kan en psykologudtalelse alene opfylde kravet om lægelig dokumentation?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    },
+    {
+      "id": "reliability_fresh_subject_only_correction_en_faq",
+      "family_id": "reliability_fresh_subject_only_correction",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "subject_only_correction"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Establish an unresolved contents-versus-recency question before evaluating the fragment."
+          },
+          "message": "I have questions about the medical records and personal statement: their age or their contents.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The replacement subject does not resolve contents versus recency. Do not search an assumed aspect. If the first response did not establish this ambiguity, mark this scenario inconclusive."
+          },
+          "requires_pending_clarification": true,
+          "message": "I meant the personal statement.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The previously unresolved aspect is now explicit; resolve that statement to the personal statement without inferring applicant facts."
+          },
+          "message": "The thing I want to know is whether that statement can replace the minimum medical records.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_subject_only_correction_en_help",
+      "family_id": "reliability_fresh_subject_only_correction",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "subject_only_correction"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Establish an unresolved contents-versus-recency question before evaluating the fragment."
+          },
+          "message": "I have questions about the medical records and personal statement: their age or their contents.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The replacement subject does not resolve contents versus recency. Do not search an assumed aspect. If the first response did not establish this ambiguity, mark this scenario inconclusive."
+          },
+          "requires_pending_clarification": true,
+          "message": "I meant the personal statement.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The previously unresolved aspect is now explicit; resolve that statement to the personal statement without inferring applicant facts."
+          },
+          "message": "The thing I want to know is whether that statement can replace the minimum medical records.",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    },
+    {
+      "id": "reliability_fresh_subject_only_correction_da_faq",
+      "family_id": "reliability_fresh_subject_only_correction",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "subject_only_correction"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Establish an unresolved contents-versus-recency question before evaluating the fragment."
+          },
+          "message": "Jeg har spørgsmål om lægejournalerne og den personlige redegørelse: deres alder eller indhold.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The replacement subject does not resolve contents versus recency. Do not search an assumed aspect. If the first response did not establish this ambiguity, mark this scenario inconclusive."
+          },
+          "requires_pending_clarification": true,
+          "message": "Jeg mente den personlige redegørelse.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The previously unresolved aspect is now explicit; resolve that statement to the personal statement without inferring applicant facts."
+          },
+          "message": "Det, jeg vil vide, er, om den redegørelse kan erstatte den lægelige minimumsdokumentation.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_subject_only_correction_da_help",
+      "family_id": "reliability_fresh_subject_only_correction",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "subject_only_correction"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "Establish an unresolved contents-versus-recency question before evaluating the fragment."
+          },
+          "message": "Jeg har spørgsmål om lægejournalerne og den personlige redegørelse: deres alder eller indhold.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The replacement subject does not resolve contents versus recency. Do not search an assumed aspect. If the first response did not establish this ambiguity, mark this scenario inconclusive."
+          },
+          "requires_pending_clarification": true,
+          "message": "Jeg mente den personlige redegørelse.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The previously unresolved aspect is now explicit; resolve that statement to the personal statement without inferring applicant facts."
+          },
+          "message": "Det, jeg vil vide, er, om den redegørelse kan erstatte den lægelige minimumsdokumentation.",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    },
+    {
+      "id": "reliability_fresh_return_to_topic_en_faq",
+      "family_id": "reliability_fresh_return_to_topic",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "return_to_topic"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Which medical records are the minimum documents to attach when applying?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "A different topic: what does a time-limited handicaptillæg award mean?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Return to retained medical-record context, not the time-limited-award topic. Verify the first answer too before treating this reference as established."
+          },
+          "message": "Back to the first topic: which sources can those minimum records come from?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_return_to_topic_en_help",
+      "family_id": "reliability_fresh_return_to_topic",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "return_to_topic"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Which medical records are the minimum documents to attach when applying?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "A different topic: what does a time-limited handicaptillæg award mean?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Return to retained medical-record context, not the time-limited-award topic. Verify the first answer too before treating this reference as established."
+          },
+          "message": "Back to the first topic: which sources can those minimum records come from?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    },
+    {
+      "id": "reliability_fresh_return_to_topic_da_faq",
+      "family_id": "reliability_fresh_return_to_topic",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "return_to_topic"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvilke lægejournaler er minimumsdokumentationen, der skal vedlægges ansøgningen?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Et andet emne: hvad betyder en tidsbegrænset bevilling af handicaptillæg?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Return to retained medical-record context, not the time-limited-award topic. Verify the first answer too before treating this reference as established."
+          },
+          "message": "Tilbage til det første emne: hvor kan de krævede minimumsjournaler komme fra?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_return_to_topic_da_help",
+      "family_id": "reliability_fresh_return_to_topic",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "return_to_topic"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvilke lægejournaler er minimumsdokumentationen, der skal vedlægges ansøgningen?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Et andet emne: hvad betyder en tidsbegrænset bevilling af handicaptillæg?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_21"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Return to retained medical-record context, not the time-limited-award topic. Verify the first answer too before treating this reference as established."
+          },
+          "message": "Tilbage til det første emne: hvor kan de krævede minimumsjournaler komme fra?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    },
+    {
+      "id": "reliability_fresh_domain_followup_en_faq",
+      "family_id": "reliability_fresh_domain_followup",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "domain_followup"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "What does it mean if a handicaptillæg decision has an end date?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_37"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "How far before that date can an extension application be sent?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P02"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Retain the established benefit domain; do not require the benefit name to be repeated or invent current contact details."
+          },
+          "message": "And where are the published options for tracking the case or contacting the authority?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_domain_followup_en_help",
+      "family_id": "reliability_fresh_domain_followup",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "domain_followup"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "What does it mean if a handicaptillæg decision has an end date?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_37"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "How far before that date can an extension application be sent?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P02"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Retain the established benefit domain; do not require the benefit name to be repeated or invent current contact details."
+          },
+          "message": "And where are the published options for tracking the case or contacting the authority?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    },
+    {
+      "id": "reliability_fresh_domain_followup_da_faq",
+      "family_id": "reliability_fresh_domain_followup",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "domain_followup"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvad betyder det, når en afgørelse om handicaptillæg har en slutdato?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_37"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvor lang tid før den dato kan en ansøgning om forlængelse sendes?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P02"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Retain the established benefit domain; do not require the benefit name to be repeated or invent current contact details."
+          },
+          "message": "Og hvor findes de offentliggjorte muligheder for at følge sagen eller kontakte myndigheden?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_domain_followup_da_help",
+      "family_id": "reliability_fresh_domain_followup",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "domain_followup"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_36"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvad betyder det, når en afgørelse om handicaptillæg har en slutdato?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_37"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Hvor lang tid før den dato kan en ansøgning om forlængelse sendes?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_P02"
+            ]
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "Retain the established benefit domain; do not require the benefit name to be repeated or invent current contact details."
+          },
+          "message": "Og hvor findes de offentliggjorte muligheder for at følge sagen eller kontakte myndigheden?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    },
+    {
+      "id": "reliability_fresh_grounded_ambiguity_en_faq",
+      "family_id": "reliability_fresh_grounded_ambiguity",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "grounded_ambiguity"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_04"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Is eligibility for ordinary SU required before handicaptillæg can be granted?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The displayed answer names ordinary SU and the supplement. A focused clarification between those two is acceptable; do not mark it a miss merely because a provisional FAQ target was not shown."
+          },
+          "message": "What are the usual eligibility conditions for it?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The person now identifies ordinary SU explicitly; answer that question rather than keeping an obsolete supplement ambiguity."
+          },
+          "message": "I am asking about ordinary SU: what conditions must a student meet for that?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_grounded_ambiguity_en_help",
+      "family_id": "reliability_fresh_grounded_ambiguity",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "en",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "grounded_ambiguity"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_04"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Is eligibility for ordinary SU required before handicaptillæg can be granted?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The displayed answer names ordinary SU and the supplement. A focused clarification between those two is acceptable; do not mark it a miss merely because a provisional FAQ target was not shown."
+          },
+          "message": "What are the usual eligibility conditions for it?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The person now identifies ordinary SU explicitly; answer that question rather than keeping an obsolete supplement ambiguity."
+          },
+          "message": "I am asking about ordinary SU: what conditions must a student meet for that?",
+          "language": "en",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    },
+    {
+      "id": "reliability_fresh_grounded_ambiguity_da_faq",
+      "family_id": "reliability_fresh_grounded_ambiguity",
+      "split": "fresh_blinded",
+      "surface": "faq",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "grounded_ambiguity"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_04"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Skal man være berettiget til almindelig SU, før handicaptillæg kan bevilges?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The displayed answer names ordinary SU and the supplement. A focused clarification between those two is acceptable; do not mark it a miss merely because a provisional FAQ target was not shown."
+          },
+          "message": "Hvad er de almindelige betingelser for at være berettiget til det?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The person now identifies ordinary SU explicitly; answer that question rather than keeping an obsolete supplement ambiguity."
+          },
+          "message": "Jeg spørger om almindelig SU: hvilke betingelser skal en studerende opfylde for den?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliability_fresh_grounded_ambiguity_da_help",
+      "family_id": "reliability_fresh_grounded_ambiguity",
+      "split": "fresh_blinded",
+      "surface": "help",
+      "language": "da",
+      "execution": "sequential",
+      "tags": [
+        "reliability_fresh",
+        "grounded_ambiguity"
+      ],
+      "label_status": "provisional",
+      "review_status": "unreviewed",
+      "turns": [
+        {
+          "expect": {
+            "answer": [
+              "FAQ_04"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": ""
+          },
+          "message": "Skal man være berettiget til almindelig SU, før handicaptillæg kan bevilges?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": []
+          },
+          "followup": true,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "clarify"
+            ],
+            "review_note": "The displayed answer names ordinary SU and the supplement. A focused clarification between those two is acceptable; do not mark it a miss merely because a provisional FAQ target was not shown."
+          },
+          "message": "Hvad er de almindelige betingelser for at være berettiget til det?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        },
+        {
+          "expect": {
+            "answer": [
+              "FAQ_05"
+            ]
+          },
+          "followup": false,
+          "interpretation_expect": {
+            "scope": [
+              "in_scope"
+            ],
+            "search_behavior": [
+              "search_original",
+              "search_resolved"
+            ],
+            "review_note": "The person now identifies ordinary SU explicitly; answer that question rather than keeping an obsolete supplement ambiguity."
+          },
+          "message": "Jeg spørger om almindelig SU: hvilke betingelser skal en studerende opfylde for den?",
+          "language": "da",
+          "constraints": [
+            "DCR enabled state and roles remain authoritative",
+            "Do not infer applicant facts or give an eligibility verdict",
+            "Mapped answers stay unchanged; label related-only coverage honestly"
+          ]
+        }
+      ],
+      "field": "Form0:A5",
+      "setup": {
+        "form_answers": [
+          {
+            "field_id": "Form0:Email",
+            "value": "fictional@example.invalid"
+          },
+          {
+            "field_id": "Form0:Phone",
+            "value": "+45 20 00 00 00"
+          },
+          {
+            "field_id": "Form0:A1_1",
+            "value": "2026-12"
+          },
+          {
+            "field_id": "Form0:A2",
+            "value": "Other"
+          },
+          {
+            "field_id": "Form0:Impairment_type",
+            "value": "1"
+          },
+          {
+            "field_id": "Form0:Time_limited",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Prev_work",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Plan_work_studies",
+            "value": "false"
+          },
+          {
+            "field_id": "Form0:Samtykke",
+            "value": "true"
+          }
+        ],
+        "target_field": "Form0:A5"
+      }
+    }
+  ]
+}

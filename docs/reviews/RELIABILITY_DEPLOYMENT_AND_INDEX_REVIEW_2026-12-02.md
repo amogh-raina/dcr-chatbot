@@ -1,0 +1,47 @@
+# FAQ updates and invited-demo deployment review
+
+This is a local code review, not a deployment, index rebuild or production-readiness claim. No runtime, model, data, graph, effect or private configuration was changed. The reliability evaluation remains separate and its executable source stays frozen.
+
+## Can FAQ updates be incremental?
+
+**Yes in design; the current embedding script does not implement incremental updates.** Adding FAQs does not train the model or change its weights; it encodes question text into index vectors. `faq_search/embed_faq_data.py` collects every canonical question and question variant, encodes the complete list, then overwrites the NumPy matrix and row metadata. It does not load/reuse old vectors. It embeds questions only, not answers. The checked-in index contains 273 rows for 55 records, using Qwen3-Embedding-0.6B, 1,024 dimensions and normalized float32 vectors.
+
+| Content change | Necessary vector work | Other work |
+|---|---|---|
+| Add a phrasing variant | Encode that new text only | Add its row/FAQ-ID association and publish matching metadata |
+| Add a new FAQ | Encode its canonical question and variants | Add a stable ID, answer, citation, topic and reviewed source record |
+| Edit question wording | Encode changed text; discard the old row | Rebuild row ordering/metadata consistently |
+| Edit only an answer or citation | Existing question vectors can be reused unchanged | Publish the new catalogue and clear/restart loaded catalogue/query caches |
+| Reorder variants or remove a FAQ | Reuse surviving vectors; no new encoding needed | Reassign physical row positions and remove obsolete associations |
+| Change encoder, weights/revision or embedding configuration | Re-encode every row | Publish a new homogeneous index; never mix old/new vector spaces |
+
+A suitable incremental builder would cache each vector by **exact normalized embedding input plus a pinned encoder/configuration fingerprint**, then assemble the complete new matrix and metadata in the desired order. `variant_index` and physical `row` cannot be the cache key: inserting/reordering variants changes them. Existing metadata records model name/dimension/normalization, but not a pinned weight/tokenizer revision or complete encoding configuration; that provenance needs strengthening before reuse is guaranteed. Duplicate text can reuse a vector while retaining separate FAQ associations. The current encoder silently falls back to multilingual MiniLM if Qwen fails; an incremental builder must reject mixed-model reuse or explicitly rebuild the entire index with the recorded actual model.
+
+The records builder is also source-oriented, not an admin CRUD service. It rebuilds all records from the source DOCX, the selected practical FAQs in the Markdown source, curated variant mappings and exact-match answer edits. New practical entries require adding their selection/configuration mapping; new guideline IDs require variants. Editing generated JSON alone will be overwritten by a later build. Preserve IDs rather than renumbering existing content, especially the duplicated source FAQ that receives the `05b` suffix.
+
+## Version, cache and graph consequences
+
+The V3 retrieval effect carries compact IDs/scores plus catalogue/index digests. The app checks both digests before loading full mapped answers. An answer-only edit changes the catalogue digest, even though vectors remain valid; it does **not inherently require changing the index digest** if row metadata is unchanged. If status/metadata changes, its index digest must match in both services as well. The current catalogue digest also includes record dates/status and other record fields, so a full records rebuild can change it even for unchanged question text.
+
+Retrieval loads records/vectors/metadata into a process singleton and caches responses by query and candidate count; those caches do not automatically notice files changing. The app reads the hydration catalogue/metadata from disk but caches example titles. Therefore release the catalogue, matrix and metadata as one immutable version and restart both processes into it; do not overwrite files under active traffic. Current script writes are not an atomic multi-file release. Add matrix/row-count/dimension and text-provenance validation: startup currently loads files but does not establish that each vector still represents its current question text. A matching version envelope alone cannot detect a consistently deployed yet stale matrix.
+
+A new **plain FAQ answer** normally needs no DCR routing-map or graph event: retrieval is generic and the app records the answered ID/question through DCR. However, examples, related-question links and modeled determinations are separate. The clean graph currently models four determinations (`FAQ_05b`, `FAQ_09`, `FAQ_31`, `FAQ_42`); its selector labels use catalogue canonical questions, and outcome text comes from `determinations.json`. A new determination, changed determination wording, removal of a referenced ID or changed scope needs coordinated builder/graph review and live Portal checks. Changing a canonical title can also affect selector exact-title matching. This assessment used the bundled DCR semantic references; it does not claim a changed graph was imported or tested.
+
+## What is needed for a small invited live demo?
+
+**The existing architecture can support a controlled fictional demo, but the repository is not yet a streamlined production service.** Keep one app process and a separate warmed retrieval process behind stable HTTPS endpoints. The main Docker image includes the prebuilt React bundle and main Python dependencies; it does not install the retrieval/model dependencies. Compose is a local development setup with a checkout bind mount and `.env`, not a complete hosted stack. Secrets are excluded by `.dockerignore`; provide them privately at runtime. No hosting provider, price or region has been selected or verified in this review.
+
+Before invitations, make these concrete:
+
+- Put real access control in front of **all app/API routes**. Simulated MitID and client-supplied `X-Session-ID` are not authentication. Restrict deployment graph IDs; the app's organization credentials must not become a general graph-access proxy. Bind sessions to invited identities if private per-person continuity is needed.
+- Give DCR a stable retrieval URL with its existing noninteractive API-key authentication. An interactive browser access gate must not block the DCR effect. Verify both FAQ and Help effect paths; changing an existing shared organization effect can affect the local baseline, so coordinate or isolate that deployment configuration.
+- Use one application process/replica initially and explicitly accept session loss on restart. Sessions, locks, request-deduplication cache and recovery state are in memory. Multiple independent workers/replicas or arbitrary serverless instance changes require a tested shared-state/session design. The 32-result replay cache is bounded and process-local, not durable idempotency.
+- Preload the existing embedding model and measure cold-start, warm latency and peak memory on the target host. Retrieval `/health` is only liveness; authenticated search and a fictional end-to-end DCR canary establish readiness. The app needs explicit operational health/readiness checks and external supervision; its diagnostic status endpoint is not a complete readiness check.
+- Define trace access and deletion/retention before inviting users. Existing JSONL and snapshots contain verbatim text; ignoring them in Git is not a retention policy. Use fictional data while the service retains simulated login/application behaviour. Record provider usage limits and alert on unavailable/timeout/recovery rates.
+- Pin and record one tested profile, graph/effect revision, catalogue/index version, model routes and frontend build. Reliability is still a separate flag; `.env.example` leaves it off. Publish a restart/rollback procedure and demonstrate timeout/recovery and both browser surfaces on the actual hosted stack.
+
+The code intentionally retains legacy FAQ/application paths, V2/V3 switches, direct-OpenAI rollback and experimental comparators. `app.py` still includes review endpoints and optionally calls `external_scripts/graph_parser.py`; that review utility is not DCR routing authority and is still included in the image. A later focused packaging pass can remove review-only routes/tools from the invited deployment and select one supported configuration. Broad deletion now would obscure the comparison baseline and is outside this assessment.
+
+Independent content/language review and the remaining conversation-quality findings still matter after transport fixes. A stable URL, passed unit tests or a completed synthetic run does not establish correct policy answers, authenticated applicant handling or production reliability.
+
+Sources inspected: [embedding builder](../../faq_search/embed_faq_data.py), [records builder](../../faq_search/build_faq_data.py), [retriever](../../faq_search/retriever.py), [version contract](../../faq_search/contract.py), [deployment guide](../guides/DEPLOY.md), [reliability guide](../guides/CONVERSATION.md), [Dockerfile](../../Dockerfile), [Compose](../../docker-compose.yml), [trace policy](../../traces/README.md), and the clean graph builder/runtime. No public provider/deployment claims were researched or selected.

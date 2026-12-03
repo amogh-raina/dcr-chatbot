@@ -1,0 +1,2 @@
+# Hosted retrieval and bundle tooling; install alongside root requirements.txt.
+numpy==2.5.5

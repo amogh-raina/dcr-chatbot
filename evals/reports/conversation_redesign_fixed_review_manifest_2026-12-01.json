@@ -1,0 +1,61 @@
+{
+  "policy": "Fixed small live review batch. Do not tune prompts or settings from held-out outcomes. Provisional labels; family/category selected before execution.",
+  "configuration": {
+    "base": "http://127.0.0.1:8085",
+    "graph": "2014118",
+    "candidate_count": 10,
+    "document_guard": false,
+    "model_timeout_seconds": 15
+  },
+  "batches": [
+    {
+      "split": "calibration",
+      "cases": "evals/cases/staged_synthetic_v1/standalone.json",
+      "ids": [
+        "stg_s_12_1",
+        "stg_s_19_2"
+      ],
+      "output": "/tmp/redesign-fixed-review-0.json"
+    },
+    {
+      "split": "calibration",
+      "cases": "evals/cases/staged_synthetic_v1/negative_edge.json",
+      "ids": [
+        "stg_n_out_of_scope_09",
+        "stg_n_out_of_scope_04"
+      ],
+      "output": "/tmp/redesign-fixed-review-1.json"
+    },
+    {
+      "split": "heldout",
+      "cases": "evals/cases/staged_synthetic_v1/standalone.json",
+      "ids": [
+        "stg_s_07_1",
+        "stg_s_09_2"
+      ],
+      "output": "/tmp/redesign-fixed-review-2.json"
+    },
+    {
+      "split": "heldout",
+      "cases": "evals/cases/staged_synthetic_v1/negative_edge.json",
+      "ids": [
+        "stg_n_out_of_scope_03",
+        "stg_n_out_of_scope_08"
+      ],
+      "output": "/tmp/redesign-fixed-review-3.json"
+    }
+  ],
+  "frozen_source_sha256": {
+    "app.py": "893b8a271b27b1b68c6f35b2d7e5321657622cd9592068c1938f3d22b1654b11",
+    "dcrai/chat/conversation.py": "5fd8fc6a18a5b39b33a9489f2fa8d39c48e6d8ba601d2a289b29daacb7c8a7d2",
+    "dcrai/chat/conversation_runtime_v3.py": "539fe3adbedd1028a4de6fabbcfe78621703df0f0f96802dcb6cbe76a0645b40",
+    "dcrai/chat/retrieval_runtime.py": "a38a639c82bff2f2c4a2f86f50810e8c39cf147f9e5c6030bb908010e0172362",
+    "dcrai/application/application_runtime.py": "cfe2f2037deb51ea7d65204decece619de9bf7bc350f5ece57a84e94312ef4fc",
+    "dcrai/llm/conversation_llm.py": "909ef1500ab951571d8efbf58eb545635d090a629aefef490429e0bf09b2361d",
+    "dcrai/llm/retrieval_llm.py": "a42337b2b74b18d2ccbe8b5115caad604464317e60f650f1234a66de29b9b1b9",
+    "dcrai/registry.py": "ad7f8c1eaad13be7a4d2bc619f0ccf630120b5a0cf2acf5d073fc6f5a653a001",
+    "faq_search/api.py": "5186218511939055df08c81551b4688ce7bc32dda0f8c0c09703488cad9484af",
+    "faq_search/contract.py": "87859593ddf0d3392ce88e22ed685a23f5b0e45ba674dec7027ee17a35175aeb",
+    "prompts/conversation/interpret_v3.txt": "56d6f593ca32c5a99a3515af45625e0506b36cfc3259296eaf500ccd67ca77e3"
+  }
+}

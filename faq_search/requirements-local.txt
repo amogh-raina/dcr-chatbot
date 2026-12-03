@@ -1,0 +1,3 @@
+# Optional legacy local embedding maintenance and baseline only.
+-r requirements.txt
+sentence-transformers>=6.1,<7

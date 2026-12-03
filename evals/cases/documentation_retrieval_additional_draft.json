@@ -1,0 +1,12 @@
+{
+  "description": "Additional fictional probes authored after inspecting draft variants; provisional expected IDs, not independently reviewed or a legal assessment.",
+  "cases": [
+    {"id": "extra01", "query": "What must a doctor describe in my medical records?", "candidate_id": "FAQ_23"},
+    {"id": "extra02", "query": "Kan jeg sende gamle journaler når jeg ikke har nyere?", "candidate_id": "FAQ_P04"},
+    {"id": "extra03", "query": "Does my own account replace the medical records?", "candidate_id": "FAQ_P05"},
+    {"id": "extra04", "query": "Can I redact details about someone else in my records?", "candidate_id": "FAQ_P06"},
+    {"id": "extra05", "query": "Hvilke oplysninger skal jeg som minimum vedlægge?", "candidate_id": "FAQ_21"},
+    {"id": "extra06", "query": "Why would SU seek additional medical evidence?", "candidate_id": "FAQ_27"},
+    {"id": "extra07", "query": "Can I pay for faster processing?", "candidate_id": null}
+  ]
+}

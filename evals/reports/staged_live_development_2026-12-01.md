@@ -1,0 +1,13 @@
+# Staged development live exploration — 1 December 2026
+
+The existing app and Portal graph 2014118 were used with fictional development cases. App flags, running code and graph revision were not independently verified. These are exploratory single runs, not a paired mode comparison, complete dataset evaluation or estimate of answer quality. The running app had not been restarted after the local context-guard edit.
+
+Four multi-turn cases (`stg_m_03_1_1` through `_4`) were attempted. In each FAQ case, the first expected FAQ_15 was displayed after an explicit confirmation. The following English or Danish work-capacity question received related FAQ options but did not establish the expected next answer; the remaining turn was therefore inconclusive. Both Help cases returned no match for their first Danish question; the driver could not verify the form field after the Help response, so their full sequences are inconclusive. Labels and answer coverage require review.
+
+Four negative scenarios were each run as independent English and Danish alternatives. The FAQ pasta-recipe questions were classified out of scope. The English unsupported font question was classified out of scope; the Danish version went through scope confirmation and ended in no match. Help returned related or no-match outcomes for the unsupported and unrelated prompts; however all four Help alternatives are marked inconclusive because post-turn form-field state could not be verified. Observed status alone is not a semantic grade.
+
+Captures are in `/private/tmp/staged-live-dev-20261201.json` and `/private/tmp/staged-live-negative-20261201.json`. The runner may select only an explicitly displayed provisional expected FAQ, which is a guided interaction rather than a blind scoring procedure. The Help fixture covers only a provisional initial email field; it cannot establish documentation-field behavior or preservation of the full application state.
+
+An offline diagnostic of the earlier “How much can I earn?” topic switch ranked FAQ_38 first for the exact standalone text, but its answer gives qualitative information and not a numerical amount. The observed live search input and checker result are unavailable, so neither context contamination nor a retrieval miss is established. FAQ_38 could be useful as related information; assess this separately from a direct answer.
+
+The existing flag-gated conversation paths contain a narrow guard for the earlier two-document ambiguity. Local tests exercise that guard, but cannot prove why the live app did not clarify. Compare separately verified settings after restart, then replay full clarification, selection and subsequent turns. Improve evidence for form state before interpreting Help runs. Do not tune on held-out cases.

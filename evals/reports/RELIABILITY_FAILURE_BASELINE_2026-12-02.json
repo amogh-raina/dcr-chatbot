@@ -1,0 +1,1165 @@
+{
+  "schema_version": 1,
+  "kind": "safe_observed_baseline_projection",
+  "dataset": "evals/cases/reliability_failure_regressions_dev_2026_12_02.json",
+  "dataset_sha256": "896c037e33bcba8ed12c9c8fcb3974f31dfe72b8e97cf3f69632825393960d5a",
+  "policy": "No messages, response bodies, form values or session IDs; descriptive observations only, not correctness grades. Null baseline marks edited controls that have not been run.",
+  "cases": [
+    {
+      "case_id": "failure_dev_complete_da_help",
+      "original_case_id": "reliability_fresh_complete_replacement_da_help",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "f44691d9043e62380dbeb80ac300e7180815831bd60ffa5a0ab9926827cde300",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "faq_reference_clarify",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "clarify"
+          },
+          "search_freshness": null,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "faq_none",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "correction",
+            "scope": "in_scope",
+            "search_behavior": "clarify",
+            "correction_scope": "subject_only"
+          },
+          "search_freshness": null,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_complete_en_help",
+      "original_case_id": "reliability_fresh_complete_replacement_en_help",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "010bc27432d806fc017b5d9ded38713a3c59dff12cdf8b8e7053ebf6578259cb",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "faq_reference_clarify",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "clarify"
+          },
+          "search_freshness": null,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_25",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "correction",
+            "scope": "in_scope",
+            "search_behavior": "search_original",
+            "correction_scope": "complete_request"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_subject_da_help",
+      "original_case_id": "reliability_fresh_subject_only_correction_da_help",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "eba7e17e6e1e735b94b7d8b117aa28f35c58d7c97b7246d3b5680d1ca1272beb",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "faq_none",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "clarify"
+          },
+          "search_freshness": null,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "faq_none",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "clarification_reply",
+            "scope": "in_scope",
+            "search_behavior": "clarify"
+          },
+          "search_freshness": null,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 3,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_P05",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_subject_en_help",
+      "original_case_id": "reliability_fresh_subject_only_correction_en_help",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "257a9b4b459b864974048c87847291757af99f8a80387340cf2c076adb144698",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "faq_reference_clarify",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "clarify"
+          },
+          "search_freshness": null,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "faq_none",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "correction",
+            "scope": "in_scope",
+            "search_behavior": "clarify",
+            "correction_scope": "subject_only"
+          },
+          "search_freshness": null,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 3,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_P05",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_meaning_en_help",
+      "original_case_id": "reliability_fresh_phrase_meaning_en_help",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "930f45b4c0aa84362d12460c52986e3e032d9f3b25ddc7b47337efa73a2858de",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_23",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "faq_related",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_meaning_da_help",
+      "original_case_id": "reliability_fresh_phrase_meaning_da_help",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "15db6b5dbcffa921685c48456a0d4a59cb0841ea83b704b74775abdfcf9292d5",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_23",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "faq_related",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_return_en_faq",
+      "original_case_id": "reliability_fresh_return_to_topic_en_faq",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "303792c26f050fbd6480df99d32cfceb5c5c6d5e99803f34a9d0d8807b63baf9",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "answer",
+              "mapped_faq_id": "FAQ_21",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "answer",
+              "mapped_faq_id": "FAQ_36",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        },
+        {
+          "turn_index": 3,
+          "typed_outcomes": [
+            {
+              "status": "options",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_return_da_faq",
+      "original_case_id": "reliability_fresh_return_to_topic_da_faq",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "3f156bdeed6285b3e0017bcd1f4e84394d535533b69a179808500387aad17843",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "answer",
+              "mapped_faq_id": "FAQ_21",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "answer",
+              "mapped_faq_id": "FAQ_36",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "topic_switch",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        },
+        {
+          "turn_index": 3,
+          "typed_outcomes": [
+            {
+              "status": "answer",
+              "mapped_faq_id": "FAQ_21",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_return_en_help",
+      "original_case_id": "reliability_fresh_return_to_topic_en_help",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "614030f41478ed0c2914a8b14b3dbbb5e228953a89dc9da18eff42959c3d5ea1",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_21",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_36",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "topic_switch",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 3,
+          "typed_outcomes": [
+            {
+              "status": "faq_related",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_return_da_help",
+      "original_case_id": "reliability_fresh_return_to_topic_da_help",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "1af2f73a5e98350f1a3ce3aca2a30065894aa85544484554a7ecb17e66ecbdce",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_21",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_36",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "topic_switch",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 3,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_21",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_ordinary_su_review",
+      "original_case_id": "reliability_fresh_grounded_ambiguity_da_faq",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "6f145b83ae7bc1e32345640cd16e36456812a5f774253a9302def683c17a4574",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "answer",
+              "mapped_faq_id": "FAQ_04",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "answer",
+              "mapped_faq_id": "FAQ_03",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        },
+        {
+          "turn_index": 3,
+          "typed_outcomes": [
+            {
+              "status": "out_of_scope",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "topic_switch",
+            "scope": "out_of_scope",
+            "search_behavior": "no_search"
+          },
+          "search_freshness": false,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_explicit_supplement_control",
+      "baseline": null,
+      "reason": "New minimal control; not executed and not claimed observed healthy."
+    },
+    {
+      "case_id": "failure_dev_contact_da_faq",
+      "original_case_id": "reliability_fresh_domain_followup_da_faq",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "5b40f3696cf8771c8c58094d1e32a9ed01035dff9aa6450efa88e47fbb1f4932",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "answer",
+              "mapped_faq_id": "FAQ_36",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "answer",
+              "mapped_faq_id": "FAQ_37",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        },
+        {
+          "turn_index": 3,
+          "typed_outcomes": [
+            {
+              "status": "rephrase",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "topic_switch",
+            "scope": "uncertain",
+            "search_behavior": "clarify"
+          },
+          "search_freshness": false,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_contact_explicit_faq",
+      "baseline": null,
+      "reason": "New minimal control; not executed and not claimed observed healthy."
+    },
+    {
+      "case_id": "failure_dev_contact_da_help",
+      "original_case_id": "reliability_fresh_domain_followup_da_help",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "486b99d695340a6a9b59593edc039152cd01d27a585033e73307ae9ec4ce4d6e",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_36",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_37",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 3,
+          "typed_outcomes": [
+            {
+              "status": "faq_none",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "follow_up",
+            "scope": "uncertain",
+            "search_behavior": "clarify"
+          },
+          "search_freshness": false,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_contact_explicit_help",
+      "baseline": null,
+      "reason": "New minimal control; not executed and not claimed observed healthy."
+    },
+    {
+      "case_id": "failure_dev_missing_prerequisite_complete",
+      "original_case_id": "reliability_fresh_complete_replacement_en_faq",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "7022cda15b8bb2ff4e11759e276afa18b39294002a23eaaecd26427f79362c33",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "unavailable",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": "invalid_json",
+              "failure_stage": "model_json",
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "unavailable"
+          },
+          "search_freshness": null,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "answer",
+              "mapped_faq_id": "FAQ_25",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "correction",
+            "scope": "in_scope",
+            "search_behavior": "search_original",
+            "correction_scope": "complete_request"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_missing_prerequisite_subject",
+      "original_case_id": "reliability_fresh_subject_only_correction_en_faq",
+      "capture_identifier": "dcr-reliability-fresh-24.json",
+      "capture_sha256": "59b1daa3155b6b5585f9c0ef87f2d5416dae0e59c7f7e6808bd01fefc200af04",
+      "source_case_sha256": "92d2da0734a0e4894047d115b8d2f675086d7fa2ecf6d01b51164752e7eae37d",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "unavailable",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": "invalid_json",
+              "failure_stage": "model_json",
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "unavailable"
+          },
+          "search_freshness": null,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "rephrase",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "correction",
+            "scope": "uncertain",
+            "search_behavior": "clarify"
+          },
+          "search_freshness": null,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        },
+        {
+          "turn_index": 3,
+          "typed_outcomes": [
+            {
+              "status": "answer",
+              "mapped_faq_id": "FAQ_P05",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "clarification_reply",
+            "scope": "in_scope",
+            "search_behavior": "search_resolved"
+          },
+          "search_freshness": true,
+          "field_unchanged": null,
+          "application_marking_unchanged": null
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_full_contact_da_help",
+      "original_case_id": "stg_m_06_3_4",
+      "capture_identifier": "dcr-reliability-full-dev.json",
+      "capture_sha256": "192abbb79feea372dac6a6a0fe76c0692d5269c5688aaeef645497f77d1fa828",
+      "source_case_sha256": "65af444412a54ee76b9d68f3017b54c103c8df399f78cabeb5d32d865ca9accb",
+      "evaluation_source_sha256": "4531c5d8d19d91b868d354a9648112b1730f8758b8ce58edb48db9cae3c97072",
+      "baseline_sequence_status": "complete",
+      "semantic_grade": null,
+      "turns": [
+        {
+          "turn_index": 1,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_41",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "new_question",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 2,
+          "typed_outcomes": [
+            {
+              "status": "question",
+              "mapped_faq_id": "FAQ_42",
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "topic_switch",
+            "scope": "in_scope",
+            "search_behavior": "search_original"
+          },
+          "search_freshness": true,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        },
+        {
+          "turn_index": 3,
+          "typed_outcomes": [
+            {
+              "status": "faq_out_of_scope",
+              "mapped_faq_id": null,
+              "related": false,
+              "failure_code": null,
+              "failure_stage": null,
+              "recovery_required": false
+            }
+          ],
+          "interpretation": {
+            "status": "ok",
+            "intent": "topic_switch",
+            "scope": "out_of_scope",
+            "search_behavior": "no_search"
+          },
+          "search_freshness": false,
+          "field_unchanged": true,
+          "application_marking_unchanged": true
+        }
+      ]
+    },
+    {
+      "case_id": "failure_dev_full_contact_explicit_help",
+      "baseline": null,
+      "reason": "New minimal control; not executed and not claimed observed healthy."
+    }
+  ]
+}
