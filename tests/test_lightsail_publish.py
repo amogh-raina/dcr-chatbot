@@ -18,7 +18,7 @@ class LightsailPublishTests(unittest.TestCase):
         conditions = statement['Condition']['StringEquals']
         self.assertEqual(conditions['token.actions.githubusercontent.com:ref'], 'refs/heads/main')
         self.assertEqual(conditions['token.actions.githubusercontent.com:sub'],
-                         'repo:amogh-raina/dcr-chatbot:environment:production')
+                         'repo:amogh-raina@46671307/dcr-chatbot@1367837453:environment:production')
 
     def test_uses_version_returned_by_lightsail(self):
         with patch.object(publish, 'aws', return_value={'containerService': {'nextDeployment': {'version': 17}}}) as call:
