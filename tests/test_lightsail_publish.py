@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import tempfile
 from types import SimpleNamespace
 import unittest
 import urllib.error
@@ -22,9 +23,22 @@ class LightsailPublishTests(unittest.TestCase):
             with self.subTest(category=category), patch.object(
                     publish.subprocess, 'run', return_value=SimpleNamespace(returncode=1, stderr=stderr)):
                 with self.assertRaises(RuntimeError) as error:
-                    publish.aws('lightsail', 'create-container-service-deployment', payload={})
+                    publish.aws('lightsail', 'create-container-service-deployment')
                 self.assertIn(category, str(error.exception))
                 self.assertNotIn('fictional', str(error.exception))
+
+    def test_payload_is_sent_via_seekable_anonymous_input(self):
+        with tempfile.TemporaryFile() as backing:
+            def run(command, *, stdin, **kwargs):
+                self.assertEqual(json.load(stdin), {'test': 'fictional'})
+                stdin.seek(0)
+                self.assertEqual(json.load(stdin), {'test': 'fictional'})
+                self.assertIn('file:///dev/stdin', command)
+                return SimpleNamespace(returncode=0, stdout='{}')
+            with patch.object(publish.os, 'memfd_create', return_value=os.dup(backing.fileno()), create=True), \
+                    patch.object(publish.subprocess, 'run', side_effect=run):
+                self.assertEqual(publish.aws('lightsail', 'create-container-service-deployment',
+                                             payload={'test': 'fictional'}), {})
 
     def test_github_trust_is_restricted_to_main_and_production(self):
         path = Path('deploy/lightsail/github-oidc-trust.json')
