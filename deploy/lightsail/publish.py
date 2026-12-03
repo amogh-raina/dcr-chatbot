@@ -30,11 +30,33 @@ def aws(*args, payload=None):
     command = ['aws', '--region', REGION, '--output', 'json', '--no-cli-pager', *args]
     if payload is not None:
         command += ['--cli-input-json', 'file:///dev/stdin']
-    process = subprocess.run(command, input=json.dumps(payload) if payload is not None else None,
-                             capture_output=True, text=True, timeout=120)
+        if not hasattr(os, 'memfd_create'):
+            raise RuntimeError('Deployment requires a Linux runner with anonymous memory files.')
+        # The CLI reads its input file twice. A pipe is consumed on the first read;
+        # a seekable anonymous file keeps credential-bearing JSON out of disk and argv.
+        with os.fdopen(os.memfd_create('lightsail-deployment'), 'w+') as data:
+            json.dump(payload, data)
+            data.flush()
+            data.seek(0)
+            process = subprocess.run(command, stdin=data, capture_output=True, text=True, timeout=120)
+    else:
+        process = subprocess.run(command, capture_output=True, text=True, timeout=120)
     if process.returncode:
         # AWS errors can echo request parameters containing credentials.
-        raise RuntimeError('AWS operation failed: ' + ' '.join(args[:2]))
+        category = 'unknown error'
+        match = re.search(r'An error occurred \(([A-Za-z0-9]+)\)', process.stderr)
+        known_errors = {'AccessDeniedException', 'AccessDenied', 'InvalidInputException',
+                        'NotFoundException', 'ServiceException', 'ThrottlingException',
+                        'UnrecognizedClientException', 'ValidationException'}
+        if match and match.group(1) in known_errors:
+            category = match.group(1)
+        elif 'Parameter validation failed' in process.stderr:
+            category = 'parameter validation failed'
+        elif 'Error parsing parameter' in process.stderr:
+            category = 'parameter parsing failed'
+        elif 'Invalid JSON' in process.stderr:
+            category = 'invalid JSON'
+        raise RuntimeError('AWS operation failed: ' + ' '.join(args[:2]) + ' (' + category + ')')
     return json.loads(process.stdout or '{}')
 
 
